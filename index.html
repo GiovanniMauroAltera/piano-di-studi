@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Piano di studi - Data Science</title>
+<link rel="icon" type="image/png" href="icona.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root {
+    color-scheme: light only;
+    --sfondo: #f6f7fb;
+    --carta: #ffffff;
+    --testo: #1f2430;
+    --grigio: #6b7280;
+    --linea: #e3e6ee;
+    --blu: #2f5bd3;
+
+    --rosso: #d23f3f;
+    --rosso-chiaro: #fdeeee;
+    --verde: #23935a;
+    --verde-chiaro: #e7f6ee;
+    --viola: #7a4cc9;
+    --viola-chiaro: #f2ecfc;
+    --giallo: #b7791f;
+    --giallo-chiaro: #fdf5e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--sfondo);
+    color: var(--testo);
+    font-size: 15px;
+  }
+  button, input, select, textarea { font: inherit; }
+
+  /* ---------- testata ---------- */
+  header {
+    background: var(--carta);
+    border-bottom: 1px solid var(--linea);
+    padding: 18px 28px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .riga-testata {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 22px; margin: 0; }
+  .sottotitolo { color: var(--grigio); font-size: 13px; margin-top: 2px; }
+  .totale {
+    margin-left: auto;
+    min-width: 260px;
+  }
+  .totale-numeri { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+  .totale-numeri b { font-size: 18px; }
+  .barra { height: 10px; background: #edf0f6; border-radius: 6px; overflow: hidden; display: flex; }
+  .barra span { display: block; height: 100%; }
+  .bottoni-testata { display: flex; gap: 8px; flex-wrap: wrap; }
+  .legenda { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--grigio); flex-wrap: wrap; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .pallino { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .voti {
+    display: flex;
+    gap: 18px;
+    padding: 6px 14px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: #fbfcfe;
+    font-size: 13px;
+    color: var(--grigio);
+  }
+  .voti div { text-align: center; }
+  .voti b { display: block; font-size: 17px; color: var(--testo); }
+
+  .bottone {
+    border: 1px solid var(--linea);
+    background: var(--carta);
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    color: var(--testo);
+  }
+  .bottone:hover { background: #f0f3fa; }
+  .bottone.pieno { background: var(--blu); color: #fff; border-color: var(--blu); }
+  .bottone.pieno:hover { background: #244bb5; }
+  .bottone.pericolo { color: var(--rosso); }
+
+  /* ---------- struttura ---------- */
+  main {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 22px;
+    padding: 22px 28px 40px;
+    align-items: start;
+  }
+  .pannello {
+    background: var(--carta);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .pannello h2 { font-size: 16px; margin: 0 0 10px; }
+
+  /* ---------- catalogo ---------- */
+  #catalogo {
+    position: sticky;
+    top: 130px;
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+  }
+  .cerca {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .sezione-catalogo { margin-top: 14px; }
+  .titolo-sezione {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 2px;
+  }
+  .regola-sezione { font-size: 12px; color: var(--grigio); margin-bottom: 6px; }
+  .voce {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 10px;
+    border-radius: 9px;
+    border-left: 4px solid var(--linea);
+    background: #fafbfd;
+    margin-bottom: 5px;
+  }
+  .voce.rosso { border-left-color: var(--rosso); }
+  .voce.verde { border-left-color: var(--verde); }
+  .voce.viola { border-left-color: var(--viola); }
+  .voce.nel-piano { background: #f1f4f9; }
+  .voce-testo { flex: 1; min-width: 0; cursor: pointer; }
+  .voce-nome { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+  .voce-nome:hover { text-decoration: underline; }
+  .voce-dati { font-size: 12px; color: var(--grigio); margin-top: 2px; }
+  .aggiungi {
+    border: 1px solid var(--linea);
+    background: var(--carta);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .aggiungi:hover { background: #eef2fb; }
+  .aggiungi.messo { background: #e9edf5; color: var(--grigio); }
+  .fisso { font-size: 12px; color: var(--grigio); white-space: nowrap; }
+  .stella {
+    border: none;
+    background: none;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    color: #c9ccd4;
+    padding: 2px;
+  }
+  .stella:hover { color: #e3a008; }
+  .stella.accesa { color: #e3a008; }
+  .voce.consigliato { background: #fffaeb; }
+  .solo-consigliati { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--grigio); font-weight: 400; margin: 0 0 4px; cursor: pointer; }
+
+  /* ---------- regole ---------- */
+  .regole {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .regola {
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .regola b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .regola.ok { background: var(--verde-chiaro); border-color: #bfe5cf; }
+  .regola.manca { background: var(--giallo-chiaro); border-color: #f0dbb4; }
+  .regola.troppo { background: var(--rosso-chiaro); border-color: #f3c3c3; }
+  .regola .stato { float: right; font-weight: 700; }
+
+  /* ---------- piano ---------- */
+  .anno { margin-top: 22px; }
+  .titolo-anno {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .titolo-anno h2 { margin: 0; font-size: 19px; }
+  .titolo-anno span { color: var(--grigio); font-size: 14px; }
+  .semestri { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .semestre {
+    background: var(--carta);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    padding: 13px;
+    min-height: 140px;
+  }
+  .titolo-semestre {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #374151;
+  }
+  .titolo-semestre span { color: var(--grigio); font-weight: 600; }
+  .vuoto { color: var(--grigio); font-size: 13px; font-style: italic; padding: 8px 2px; }
+  .carta {
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-left-width: 5px;
+    transition: transform .08s;
+  }
+  .carta:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(30, 40, 70, .08); }
+  .carta.rosso { background: var(--rosso-chiaro); border-color: #f5cccc; border-left-color: var(--rosso); }
+  .carta.verde { background: var(--verde-chiaro); border-color: #c5e8d4; border-left-color: var(--verde); }
+  .carta.viola { background: var(--viola-chiaro); border-color: #ddd0f5; border-left-color: var(--viola); }
+  .carta-alto { display: flex; justify-content: space-between; gap: 10px; }
+  .carta-nome { font-weight: 600; font-size: 13.5px; line-height: 1.3; }
+  .carta-cfu { font-weight: 700; white-space: nowrap; font-size: 13.5px; }
+  .carta-basso { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; align-items: center; }
+  .etichetta {
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 1px 8px;
+    background: rgba(255, 255, 255, .75);
+  }
+  .rosso .etichetta { color: var(--rosso); }
+  .verde .etichetta { color: var(--verde); }
+  .viola .etichetta { color: var(--viola); }
+  .carta.fatto .carta-nome::before { content: "✓ "; color: #1f7a4a; }
+  .etichetta.voto { background: #1f2430; color: #fff !important; }
+  .etichetta.consiglio { background: #fff3cd; color: #8a5a00 !important; }
+  .carta-nota {
+    font-size: 12px;
+    color: #4b5563;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(0, 0, 0, .12);
+    white-space: pre-wrap;
+  }
+
+  footer { color: var(--grigio); font-size: 12px; padding: 0 28px 30px; line-height: 1.5; }
+  footer a { color: var(--grigio); }
+
+  /* ---------- finestre ---------- */
+  dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    width: min(520px, 94vw);
+    box-shadow: 0 20px 60px rgba(20, 30, 60, .25);
+    color: var(--testo);
+  }
+  dialog { max-height: 92vh; overflow-y: auto; }
+  dialog::backdrop { background: rgba(30, 36, 50, .35); }
+  .finestra-testa { padding: 18px 20px 12px; border-bottom: 1px solid var(--linea); }
+  .finestra-testa h3 { margin: 0 0 4px; font-size: 17px; }
+  .finestra-corpo { padding: 14px 20px; }
+  .finestra-piede {
+    padding: 12px 20px 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .finestra-piede .sinistra { margin-right: auto; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    background: #fff;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .due { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .info { font-size: 13px; color: var(--grigio); }
+  .riquadro {
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    padding: 4px 12px 10px;
+    margin-top: 12px;
+    background: #fbfcfe;
+  }
+  .spunta { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 8px 0 2px; cursor: pointer; }
+  .spunta input { width: 17px; height: 17px; }
+  .riga-voto { display: flex; gap: 12px; align-items: center; margin-top: 6px; }
+  .riga-voto select { width: 110px; }
+  .riga-voto .spunta { margin: 0; font-weight: 400; }
+  .avviso { font-size: 12.5px; background: var(--giallo-chiaro); border-radius: 8px; padding: 7px 10px; margin-top: 8px; }
+
+  .schede-telefono { display: none; }
+  .solo-stampa { display: none; }
+
+  @media screen and (max-width: 980px) {
+    main { grid-template-columns: 1fr; }
+    #catalogo { position: static; max-height: none; }
+    header { position: static; }
+  }
+
+  /* telefono: in basso due schede, «Il mio piano» e «Tutti gli esami» */
+  @media screen and (max-width: 760px) {
+    body { padding-bottom: 76px; }
+    header { padding: 14px 14px 10px; }
+    h1 { font-size: 20px; }
+    .riga-testata { gap: 12px; }
+    .voti { width: 100%; justify-content: space-between; gap: 6px; padding: 6px 10px; }
+    .voti b { font-size: 16px; }
+    .totale { margin-left: 0; width: 100%; min-width: 0; }
+    .bottoni-testata .bottone { padding: 6px 10px; font-size: 14px; }
+    .legenda { gap: 6px 12px; font-size: 12px; }
+    main { padding: 14px 12px 20px; gap: 14px; }
+    .semestri { grid-template-columns: 1fr; }
+    footer { padding: 0 14px 20px; }
+    #catalogo { display: none; }
+    body.vista-esami #catalogo { display: block; }
+    body.vista-esami #parte-piano { display: none; }
+    .schede-telefono {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--carta);
+      border-top: 1px solid var(--linea);
+      box-shadow: 0 -4px 16px rgba(30, 40, 70, .06);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+      z-index: 10;
+    }
+    .schede-telefono button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 600;
+      background: #f0f2f7;
+      color: var(--grigio);
+    }
+    .schede-telefono button.attiva { background: var(--blu); color: #fff; }
+    .regole { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .regola { padding: 7px 9px; font-size: 12px; }
+    .regola b { font-size: 13px; }
+    .voce { padding: 9px 6px 9px 10px; }
+    .stella { font-size: 22px; padding: 4px; }
+  }
+
+  /* stampa e PDF */
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 12px; }
+    header { position: static; border: none; padding: 0 0 8px; }
+    #catalogo, .bottoni-testata, footer, .schede-telefono, dialog { display: none !important; }
+    main { display: block; padding: 0; }
+    .pannello { padding: 10px; }
+    .anno { margin-top: 12px; break-inside: avoid; }
+    .semestri { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .semestre { min-height: 0; padding: 9px; }
+    .carta { break-inside: avoid; padding: 6px 9px; margin-bottom: 6px; }
+    .carta:hover { transform: none; box-shadow: none; }
+    .legenda span:last-child { display: none; }
+    h1 { font-size: 19px; }
+    .legenda { margin-top: 6px; font-size: 11px; }
+    .pannello h2 { font-size: 13px; margin-bottom: 6px; }
+    .regole { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .regola { padding: 5px 7px; font-size: 10px; }
+    .regola b { font-size: 11.5px; }
+    .titolo-anno { margin-bottom: 6px; }
+    .titolo-anno h2 { font-size: 16px; }
+    .titolo-semestre { font-size: 12px; margin-bottom: 6px; }
+    .carta-nome, .carta-cfu { font-size: 11.5px; }
+    .carta-basso { margin-top: 3px; }
+    .etichetta { font-size: 9.5px; }
+    .carta-nota { font-size: 10.5px; margin-top: 4px; padding-top: 3px; }
+    .solo-stampa { display: block; color: var(--grigio); font-size: 11px; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="riga-testata">
+    <div>
+      <h1>Il mio piano di studi</h1>
+      <div class="sottotitolo">Laurea magistrale in Data Science · Sapienza · coorte 2026/2027</div>
+    </div>
+    <div class="voti" id="voti"></div>
+    <div class="totale">
+      <div class="totale-numeri"><span>CFU nel piano</span><span><b id="cfu-totali">0</b> / 120</span></div>
+      <div class="barra" id="barra-totale"></div>
+    </div>
+    <div class="bottoni-testata">
+      <button class="bottone" onclick="apriNuovaMateria()">+ Aggiungi una materia</button>
+      <button class="bottone" onclick="scaricaPdf()">Scarica PDF</button>
+      <button class="bottone" onclick="salvaCopia()">Salva copia</button>
+      <button class="bottone" onclick="document.getElementById('file-copia').click()">Ripristina copia</button>
+      <input type="file" id="file-copia" accept=".json" style="display:none" onchange="ripristinaCopia(this)">
+    </div>
+  </div>
+  <div class="legenda">
+    <span><i class="pallino" style="background:var(--rosso)"></i> Obbligatori</span>
+    <span><i class="pallino" style="background:var(--verde)"></i> A scelta (gruppi A, B, C, D)</span>
+    <span><i class="pallino" style="background:var(--viola)"></i> Scelta libera (12 CFU, qualsiasi esame della Sapienza)</span>
+    <span>✓ esame superato</span>
+    <span><span style="color:#e3a008">★</span> consigliato dagli amici</span>
+    <span>Clicca su una materia per note, voto e consigli</span>
+  </div>
+</header>
+
+<main>
+  <aside class="pannello" id="catalogo">
+    <h2>Tutti gli esami</h2>
+    <input class="cerca" type="text" id="cerca" placeholder="Cerca un esame..." oninput="disegnaCatalogo()">
+    <label class="solo-consigliati"><input type="checkbox" id="solo-consigliati" onchange="disegnaCatalogo()"> Mostra solo i consigliati <span style="color:#e3a008">★</span></label>
+    <div id="lista-catalogo"></div>
+  </aside>
+
+  <section id="parte-piano">
+    <div class="pannello">
+      <h2>Regole del piano</h2>
+      <div class="regole" id="regole"></div>
+    </div>
+    <div id="piano"></div>
+    <div class="solo-stampa" id="data-stampa"></div>
+  </section>
+</main>
+
+<nav class="schede-telefono">
+  <button id="scheda-piano" class="attiva" onclick="mostraVista('piano')">📋 Il mio piano</button>
+  <button id="scheda-esami" onclick="mostraVista('esami')">📚 Tutti gli esami</button>
+</nav>
+
+<footer>
+  Esami, CFU, anno e semestre presi dal catalogo ufficiale Sapienza, corso 33519, coorte 2026/2027
+  (<a href="https://corsidilaurea.uniroma1.it/it/timeview/2026/33519/attendance/lessons-plan" target="_blank">Insegnamenti</a>);
+  gruppi e regole dalle «Study plan guidelines» del corso
+  (<a href="https://corsidilaurea.uniroma1.it/it/timeview/2026/33519/attendance/instructions" target="_blank">Come compilare il piano di studi</a>).
+  I dati restano salvati in questo browser: usa «Salva copia» per tenerne una copia.
+</footer>
+
+<!-- finestra di una materia -->
+<dialog id="finestra-esame">
+  <div class="finestra-testa">
+    <h3 id="fe-nome"></h3>
+    <div class="info" id="fe-info"></div>
+  </div>
+  <div class="finestra-corpo">
+    <div id="fe-modifica"></div>
+    <div id="fe-conta"></div>
+    <div id="fe-esito"></div>
+    <div id="fe-consiglio"></div>
+    <label for="fe-nota">Note</label>
+    <textarea id="fe-nota" placeholder="Professore, modalità d'esame, quando darlo, cosa ne pensi..."></textarea>
+  </div>
+  <div class="finestra-piede">
+    <button class="bottone pericolo sinistra" id="fe-elimina" onclick="eliminaMiaMateria()">Elimina materia</button>
+    <button class="bottone" id="fe-piano" onclick="cambiaNelPiano()"></button>
+    <button class="bottone pieno" onclick="salvaFinestraEsame()">Salva</button>
+  </div>
+</dialog>
+
+<!-- finestra per aggiungere una materia mia -->
+<dialog id="finestra-nuova">
+  <div class="finestra-testa">
+    <h3>Aggiungi una materia</h3>
+    <div class="info">Va nei 12 CFU a scelta libera (in viola). Può essere un esame di qualsiasi corso della Sapienza.</div>
+  </div>
+  <div class="finestra-corpo">
+    <label for="fn-nome">Nome della materia</label>
+    <input type="text" id="fn-nome" placeholder="Es. Machine Learning for Finance">
+    <div class="due">
+      <div>
+        <label for="fn-cfu">CFU</label>
+        <input type="number" id="fn-cfu" min="1" max="30" value="6">
+      </div>
+      <div>
+        <label for="fn-anno">Anno</label>
+        <select id="fn-anno"><option value="1">1° anno</option><option value="2">2° anno</option></select>
+      </div>
+      <div>
+        <label for="fn-sem">Semestre</label>
+        <select id="fn-sem"><option value="1">1° semestre</option><option value="2">2° semestre</option></select>
+      </div>
+    </div>
+    <label for="fn-nota">Note</label>
+    <textarea id="fn-nota" placeholder="Corso di laurea, professore, ..."></textarea>
+  </div>
+  <div class="finestra-piede">
+    <button class="bottone" onclick="document.getElementById('finestra-nuova').close()">Annulla</button>
+    <button class="bottone pieno" onclick="salvaNuovaMateria()">Aggiungi al piano</button>
+  </div>
+</dialog>
+
+<script>
+// ------------------------------------------------------------------
+// Esami del corso (catalogo Sapienza 2026/2027, corso 33519)
+// tipo: "obbligatorio", "A", "B", "C", "D"
+// sem: 1, 2 oppure "annuale"
+// ------------------------------------------------------------------
+var ESAMI = [
+  // obbligatori (39 CFU)
+  { id: "10628014", nome: "Algorithmic Methods of Data Mining and Laboratory", cfu: 9, anno: 1, sem: 1, tipo: "obbligatorio" },
+  { id: "10629400", nome: "Fundamentals of Data Science", cfu: 9, anno: 1, sem: 1, tipo: "obbligatorio" },
+  { id: "10631198", nome: "Fundamentals of Statistical Learning", cfu: 12, anno: 1, sem: "annuale", tipo: "obbligatorio" },
+  { id: "10629278", nome: "Fundamentals of Networking and Signal Processing", cfu: 9, anno: 1, sem: 2, tipo: "obbligatorio" },
+
+  // gruppo A: uno a scelta (6 CFU)
+  { id: "10628766", nome: "Optimization Methods for Data Science", cfu: 6, anno: 1, sem: 1, tipo: "A" },
+  { id: "10627257", nome: "Stochastic Processes for Data Science", cfu: 6, anno: 1, sem: 2, tipo: "A" },
+  { id: "10629145", nome: "Statistical Machine Learning", cfu: 6, anno: 1, sem: 2, tipo: "A" },
+
+  // gruppo B: tre a scelta (18 CFU)
+  { id: "10632153", nome: "Data Management for Data Science", cfu: 6, anno: 1, sem: 2, tipo: "B" },
+  { id: "10626985", nome: "Cloud Computing", cfu: 6, anno: 1, sem: 2, tipo: "B" },
+  { id: "10629620", nome: "Natural Language Processing and Text Mining", cfu: 6, anno: 1, sem: 2, tipo: "B" },
+  { id: "1047214", nome: "Data Privacy and Security", cfu: 6, anno: 2, sem: 1, tipo: "B" },
+  { id: "10621189", nome: "Advanced Machine Learning and Computer Vision", cfu: 6, anno: 2, sem: 1, tipo: "B" },
+  { id: "10621190", nome: "Network Science and Complex Systems", cfu: 6, anno: 2, sem: 1, tipo: "B" },
+  { id: "1044406", nome: "Big Data Computing", cfu: 6, anno: 2, sem: 1, tipo: "B" },
+  { id: "10610252", nome: "Signal Processing for Machine Learning", cfu: 6, anno: 2, sem: 1, tipo: "B" },
+  { id: "10621435", nome: "Smart Environments and Cyber Physical Spaces", cfu: 6, anno: 2, sem: 2, tipo: "B" },
+  { id: "10616533", nome: "Graph Mining and Applications", cfu: 6, anno: 2, sem: 2, tipo: "B" },
+  { id: "10616532", nome: "Economics and Computation", cfu: 6, anno: 2, sem: 2, tipo: "B", lingua: "in italiano" },
+
+  // gruppo C: uno a scelta (6 CFU)
+  { id: "10626986", nome: "Quantitative Models for Economic Analysis and Management", cfu: 6, anno: 1, sem: 2, tipo: "C" },
+  { id: "10629042", nome: "Data Driven Economics", cfu: 6, anno: 1, sem: 2, tipo: "C" },
+
+  // gruppo D: due a scelta (12 CFU)
+  { id: "10593052", nome: "Bioinformatics and Network Medicine", cfu: 6, anno: 2, sem: 1, tipo: "D" },
+  { id: "1056085", nome: "Big Data for Official Statistics", cfu: 6, anno: 2, sem: 1, tipo: "D" },
+  { id: "10593053", nome: "Digital Epidemiology and Precision Medicine", cfu: 6, anno: 2, sem: 1, tipo: "D" },
+  { id: "10621175", nome: "Neural Networks for Data Science", cfu: 6, anno: 2, sem: 1, tipo: "D" },
+  { id: "10621659", nome: "Economics of Network Industries", cfu: 6, anno: 2, sem: 2, tipo: "D" },
+  { id: "1047218", nome: "Earth Observation Data Analysis", cfu: 6, anno: 2, sem: 2, tipo: "D" },
+  { id: "10589730", nome: "Geomatics and Geoinformation", cfu: 6, anno: 2, sem: 2, tipo: "D" },
+  { id: "1047222", nome: "Efficiency and Productivity Analysis", cfu: 6, anno: 2, sem: 2, tipo: "D" },
+  { id: "10621177", nome: "European Data Law in a Global Digital Economy", cfu: 6, anno: 2, sem: 2, tipo: "D",
+    dubbio: "Nel documento delle regole il gruppo D ha un esame di diritto (Intellectual property, competition and data protection law): nel catalogo 2026 al suo posto c'è questo. Il gruppo è da confermare." },
+  { id: "10621176", nome: "Generative Models for Audio", cfu: 6, anno: 2, sem: 2, tipo: "D",
+    dubbio: "È nel catalogo 2026 ma non nel documento delle regole: l'ho messo nel gruppo D come Neural Networks for Data Science (stesso settore). Il gruppo è da confermare." },
+
+  // attività finali (obbligatorie)
+  { id: "AAF2607", nome: "Additional Skills for Career Development (AAF)", cfu: 3, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true },
+  { id: "AAF2606", nome: "Final Exam - Tesi", cfu: 24, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true }
+];
+
+var GRUPPI = [
+  { tipo: "A", quanti: 1, testo: "Scegline 1 (6 CFU)" },
+  { tipo: "B", quanti: 3, testo: "Scegline 3 (18 CFU)" },
+  { tipo: "C", quanti: 1, testo: "Scegline 1 (6 CFU)" },
+  { tipo: "D", quanti: 2, testo: "Scegline 2 (12 CFU)" }
+];
+
+var CFU_LIBERI = 12;
+var CHIAVE = "piano_di_studi_dati";
+
+// ------------------------------------------------------------------
+// Dati salvati nel browser
+//   scelti: { id: "gruppo" oppure "libera" }   esami a scelta messi nel piano
+//   note:   { id: "testo" }
+//   miei:   [ { id, nome, cfu, anno, sem, nelPiano } ]   materie aggiunte a mano
+//   esiti:  { id: { voto: 28, lode: false } }   esami superati (voto null = idoneità)
+//   consigli: { id: { da: "Marco" } }           esami consigliati dagli amici
+// ------------------------------------------------------------------
+function datiVuoti() {
+  return { versione: 2, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {} };
+}
+
+// i dati vecchi non hanno esiti e consigli: li aggiungo vuoti
+function completaDati(letti) {
+  var vuoti = datiVuoti();
+  if (!letti.scelti) { letti.scelti = vuoti.scelti; }
+  if (!letti.note) { letti.note = vuoti.note; }
+  if (!letti.miei) { letti.miei = vuoti.miei; }
+  if (!letti.esiti) { letti.esiti = vuoti.esiti; }
+  if (!letti.consigli) { letti.consigli = vuoti.consigli; }
+  return letti;
+}
+
+function caricaDati() {
+  var testo = localStorage.getItem(CHIAVE);
+  if (!testo) {
+    return datiVuoti();
+  }
+  try {
+    return completaDati(JSON.parse(testo));
+  } catch (errore) {
+    return datiVuoti();
+  }
+}
+
+function salvaDati() {
+  localStorage.setItem(CHIAVE, JSON.stringify(dati));
+}
+
+var dati = caricaDati();
+var esameAperto = null;
+
+// ------------------------------------------------------------------
+// Funzioni di aiuto
+// ------------------------------------------------------------------
+function tuttiGliEsami() {
+  var lista = [];
+  for (var i = 0; i < ESAMI.length; i++) {
+    lista.push(ESAMI[i]);
+  }
+  for (var j = 0; j < dati.miei.length; j++) {
+    var mio = dati.miei[j];
+    lista.push({ id: mio.id, nome: mio.nome, cfu: mio.cfu, anno: mio.anno, sem: mio.sem, tipo: "mio" });
+  }
+  return lista;
+}
+
+function trovaEsame(id) {
+  var lista = tuttiGliEsami();
+  for (var i = 0; i < lista.length; i++) {
+    if (lista[i].id === id) {
+      return lista[i];
+    }
+  }
+  return null;
+}
+
+function trovaMio(id) {
+  for (var i = 0; i < dati.miei.length; i++) {
+    if (dati.miei[i].id === id) {
+      return dati.miei[i];
+    }
+  }
+  return null;
+}
+
+function eNelPiano(esame) {
+  if (esame.tipo === "obbligatorio") {
+    return true;
+  }
+  if (esame.tipo === "mio") {
+    return trovaMio(esame.id).nelPiano;
+  }
+  if (dati.scelti[esame.id]) {
+    return true;
+  }
+  return false;
+}
+
+// come conta l'esame nel piano: "obbligatorio", "gruppo" o "libera"
+function comeConta(esame) {
+  if (esame.tipo === "obbligatorio") {
+    return "obbligatorio";
+  }
+  if (esame.tipo === "mio") {
+    return "libera";
+  }
+  return dati.scelti[esame.id];
+}
+
+function colore(esame) {
+  if (esame.tipo === "obbligatorio") {
+    return "rosso";
+  }
+  if (esame.tipo === "mio") {
+    return "viola";
+  }
+  if (dati.scelti[esame.id] === "libera") {
+    return "viola";
+  }
+  return "verde";
+}
+
+function etichetta(esame) {
+  if (esame.tipo === "obbligatorio") {
+    return "Obbligatorio";
+  }
+  if (esame.tipo === "mio") {
+    return "Scelta libera";
+  }
+  if (dati.scelti[esame.id] === "libera") {
+    return "Scelta libera (dal gruppo " + esame.tipo + ")";
+  }
+  return "Gruppo " + esame.tipo;
+}
+
+function testoSemestre(esame) {
+  if (esame.sem === "annuale") {
+    return esame.anno + "° anno, annuale";
+  }
+  return esame.anno + "° anno, " + esame.sem + "° sem";
+}
+
+function scelteNelGruppo(tipo) {
+  var conta = 0;
+  for (var i = 0; i < ESAMI.length; i++) {
+    if (ESAMI[i].tipo === tipo && dati.scelti[ESAMI[i].id] === "gruppo") {
+      conta = conta + 1;
+    }
+  }
+  return conta;
+}
+
+function quantiNelGruppo(tipo) {
+  for (var i = 0; i < GRUPPI.length; i++) {
+    if (GRUPPI[i].tipo === tipo) {
+      return GRUPPI[i].quanti;
+    }
+  }
+  return 0;
+}
+
+function cfuLiberi() {
+  var somma = 0;
+  var lista = tuttiGliEsami();
+  for (var i = 0; i < lista.length; i++) {
+    if (eNelPiano(lista[i]) && comeConta(lista[i]) === "libera") {
+      somma = somma + lista[i].cfu;
+    }
+  }
+  return somma;
+}
+
+function superato(esame) {
+  if (!eNelPiano(esame)) {
+    return false;
+  }
+  if (dati.esiti[esame.id]) {
+    return true;
+  }
+  return false;
+}
+
+function testoVoto(esito) {
+  if (esito.voto === null) {
+    return "idoneo";
+  }
+  if (esito.lode) {
+    return "30 e lode";
+  }
+  return String(esito.voto);
+}
+
+function consigliato(esame) {
+  if (dati.consigli[esame.id]) {
+    return true;
+  }
+  return false;
+}
+
+function testoConsiglio(esame) {
+  var da = dati.consigli[esame.id].da;
+  if (da) {
+    return "Consigliato da " + da;
+  }
+  return "Consigliato";
+}
+
+function scriviNumero(numero) {
+  return numero.toFixed(2).replace(".", ",");
+}
+
+// CFU superati, media semplice, media pesata sui CFU e base di laurea in 110
+function calcolaVoti() {
+  var lista = tuttiGliEsami();
+  var cfuFatti = 0;
+  var esamiConVoto = 0;
+  var sommaVoti = 0;
+  var sommaPesata = 0;
+  var cfuConVoto = 0;
+  for (var i = 0; i < lista.length; i++) {
+    var esame = lista[i];
+    if (superato(esame)) {
+      cfuFatti = cfuFatti + esame.cfu;
+      var esito = dati.esiti[esame.id];
+      if (esito.voto !== null) {
+        esamiConVoto = esamiConVoto + 1;
+        sommaVoti = sommaVoti + esito.voto;
+        sommaPesata = sommaPesata + esito.voto * esame.cfu;
+        cfuConVoto = cfuConVoto + esame.cfu;
+      }
+    }
+  }
+  var risultato = { cfuFatti: cfuFatti, esami: esamiConVoto, media: 0, mediaPesata: 0, base: 0 };
+  if (esamiConVoto > 0) {
+    risultato.media = sommaVoti / esamiConVoto;
+    risultato.mediaPesata = sommaPesata / cfuConVoto;
+    risultato.base = risultato.mediaPesata * 110 / 30;
+  }
+  return risultato;
+}
+
+function cambiaConsiglio(id) {
+  if (dati.consigli[id]) {
+    delete dati.consigli[id];
+  } else {
+    dati.consigli[id] = { da: "" };
+  }
+  salvaDati();
+  disegnaTutto();
+}
+
+function proteggi(testo) {
+  var div = document.createElement("div");
+  div.textContent = testo;
+  return div.innerHTML;
+}
+
+// ------------------------------------------------------------------
+// Aggiungere e togliere
+// ------------------------------------------------------------------
+function aggiungiAlPiano(id) {
+  var esame = trovaEsame(id);
+  if (esame.tipo === "mio") {
+    trovaMio(id).nelPiano = true;
+  } else if (scelteNelGruppo(esame.tipo) < quantiNelGruppo(esame.tipo)) {
+    dati.scelti[id] = "gruppo";
+  } else {
+    // il gruppo è già pieno: l'esame va nella scelta libera
+    dati.scelti[id] = "libera";
+  }
+  salvaDati();
+  disegnaTutto();
+}
+
+function togliDalPiano(id) {
+  var esame = trovaEsame(id);
+  if (esame.tipo === "mio") {
+    trovaMio(id).nelPiano = false;
+  } else {
+    delete dati.scelti[id];
+  }
+  salvaDati();
+  disegnaTutto();
+}
+
+// ------------------------------------------------------------------
+// Disegno del catalogo
+// ------------------------------------------------------------------
+function voceCatalogo(esame) {
+  var dentro = eNelPiano(esame);
+  var classe = "voce " + colore(esame);
+  if (dentro) {
+    classe = classe + " nel-piano";
+  }
+  if (consigliato(esame)) {
+    classe = classe + " consigliato";
+  }
+  var dettagli = esame.cfu + " CFU · " + testoSemestre(esame);
+  if (esame.lingua) {
+    dettagli = dettagli + " · " + esame.lingua;
+  }
+  if (dati.note[esame.id]) {
+    dettagli = dettagli + " · 📝";
+  }
+  if (superato(esame)) {
+    dettagli = dettagli + " · <b>✓ " + testoVoto(dati.esiti[esame.id]) + "</b>";
+  }
+  if (consigliato(esame) && dati.consigli[esame.id].da) {
+    dettagli = dettagli + " · da " + proteggi(dati.consigli[esame.id].da);
+  }
+  var stella = "";
+  if (esame.tipo !== "obbligatorio") {
+    if (consigliato(esame)) {
+      stella = '<button class="stella accesa" title="Consigliato: clicca per togliere" onclick="cambiaConsiglio(\'' + esame.id + '\')">★</button>';
+    } else {
+      stella = '<button class="stella" title="Segna come consigliato" onclick="cambiaConsiglio(\'' + esame.id + '\')">☆</button>';
+    }
+  }
+  var bottone = "";
+  if (esame.tipo === "obbligatorio") {
+    bottone = '<span class="fisso">nel piano</span>';
+  } else if (dentro) {
+    bottone = '<button class="aggiungi messo" title="Togli dal piano" onclick="togliDalPiano(\'' + esame.id + '\')">✓ Nel piano</button>';
+  } else {
+    bottone = '<button class="aggiungi" onclick="aggiungiAlPiano(\'' + esame.id + '\')">+ Aggiungi</button>';
+  }
+  return '<div class="' + classe + '">' +
+    '<div class="voce-testo" onclick="apriEsame(\'' + esame.id + '\')">' +
+    '<div class="voce-nome">' + proteggi(esame.nome) + '</div>' +
+    '<div class="voce-dati">' + dettagli + '</div>' +
+    '</div>' + stella + bottone + '</div>';
+}
+
+function passaIlFiltro(esame, filtro) {
+  if (document.getElementById("solo-consigliati").checked && !consigliato(esame)) {
+    return false;
+  }
+  if (filtro === "") {
+    return true;
+  }
+  return esame.nome.toLowerCase().indexOf(filtro) >= 0;
+}
+
+function sezioneCatalogo(titolo, coloreTitolo, regola, esami, filtro, extra) {
+  var righe = "";
+  for (var i = 0; i < esami.length; i++) {
+    if (passaIlFiltro(esami[i], filtro)) {
+      righe = righe + voceCatalogo(esami[i]);
+    }
+  }
+  if (righe === "" && (filtro !== "" || document.getElementById("solo-consigliati").checked)) {
+    return "";
+  }
+  return '<div class="sezione-catalogo">' +
+    '<div class="titolo-sezione" style="color:' + coloreTitolo + '">' + titolo + '</div>' +
+    '<div class="regola-sezione">' + regola + '</div>' + righe + extra + '</div>';
+}
+
+function disegnaCatalogo() {
+  var filtro = document.getElementById("cerca").value.trim().toLowerCase();
+  var html = "";
+
+  var obbligatori = [];
+  for (var i = 0; i < ESAMI.length; i++) {
+    if (ESAMI[i].tipo === "obbligatorio") {
+      obbligatori.push(ESAMI[i]);
+    }
+  }
+  html = html + sezioneCatalogo("Obbligatori", "var(--rosso)", "Sono già tutti nel piano (66 CFU con tesi e AAF)", obbligatori, filtro, "");
+
+  for (var g = 0; g < GRUPPI.length; g++) {
+    var delGruppo = [];
+    for (var k = 0; k < ESAMI.length; k++) {
+      if (ESAMI[k].tipo === GRUPPI[g].tipo) {
+        delGruppo.push(ESAMI[k]);
+      }
+    }
+    var regola = GRUPPI[g].testo + " · scelti " + scelteNelGruppo(GRUPPI[g].tipo) + " su " + GRUPPI[g].quanti;
+    html = html + sezioneCatalogo("Gruppo " + GRUPPI[g].tipo, "var(--verde)", regola, delGruppo, filtro, "");
+  }
+
+  var miei = [];
+  var lista = tuttiGliEsami();
+  for (var m = 0; m < lista.length; m++) {
+    if (lista[m].tipo === "mio") {
+      miei.push(lista[m]);
+    }
+  }
+  var testoLibera = "12 CFU tra tutti gli esami della Sapienza. Puoi aggiungere materie tue, oppure un esame dei gruppi in più: va qui da solo.";
+  var bottoneNuova = "";
+  if (filtro === "" && !document.getElementById("solo-consigliati").checked) {
+    bottoneNuova = '<button class="bottone" style="width:100%;margin-top:4px" onclick="apriNuovaMateria()">+ Aggiungi una materia</button>';
+  }
+  html = html + sezioneCatalogo("Scelta libera · le tue materie", "var(--viola)", testoLibera, miei, filtro, bottoneNuova);
+
+  if (html === "") {
+    html = '<div class="vuoto">Nessun esame trovato.</div>';
+  }
+  document.getElementById("lista-catalogo").innerHTML = html;
+}
+
+// ------------------------------------------------------------------
+// Disegno delle regole
+// ------------------------------------------------------------------
+function casellaRegola(titolo, valore, obiettivo, testo) {
+  var classe = "ok";
+  var stato = "✓";
+  if (valore < obiettivo) {
+    classe = "manca";
+    stato = valore + " / " + obiettivo;
+  } else if (valore > obiettivo) {
+    classe = "troppo";
+    stato = valore + " / " + obiettivo;
+  }
+  return '<div class="regola ' + classe + '"><span class="stato">' + stato + '</span><b>' + titolo + '</b>' + testo + '</div>';
+}
+
+function disegnaRegole() {
+  var html = casellaRegola("Obbligatori", 1, 1, "4 esami, 39 CFU + AAF e tesi");
+  for (var i = 0; i < GRUPPI.length; i++) {
+    html = html + casellaRegola("Gruppo " + GRUPPI[i].tipo, scelteNelGruppo(GRUPPI[i].tipo), GRUPPI[i].quanti, GRUPPI[i].testo);
+  }
+  html = html + casellaRegola("Scelta libera", cfuLiberi(), CFU_LIBERI, "12 CFU, qualsiasi esame");
+  document.getElementById("regole").innerHTML = html;
+}
+
+// ------------------------------------------------------------------
+// Disegno del piano (2 anni x 2 semestri)
+// ------------------------------------------------------------------
+function cartaPiano(esame) {
+  var nota = "";
+  if (dati.note[esame.id]) {
+    nota = '<div class="carta-nota">📝 ' + proteggi(dati.note[esame.id]) + '</div>';
+  }
+  var annuale = "";
+  if (esame.sem === "annuale") {
+    annuale = '<span class="etichetta">Annuale (I e II sem)</span>';
+  }
+  var voto = "";
+  var classe = "carta " + colore(esame);
+  if (superato(esame)) {
+    voto = '<span class="etichetta voto">✓ ' + testoVoto(dati.esiti[esame.id]) + '</span>';
+    classe = classe + " fatto";
+  }
+  var consiglio = "";
+  if (consigliato(esame)) {
+    consiglio = '<span class="etichetta consiglio">★ ' + proteggi(testoConsiglio(esame)) + '</span>';
+  }
+  return '<div class="' + classe + '" onclick="apriEsame(\'' + esame.id + '\')">' +
+    '<div class="carta-alto"><div class="carta-nome">' + proteggi(esame.nome) + '</div>' +
+    '<div class="carta-cfu">' + esame.cfu + ' CFU</div></div>' +
+    '<div class="carta-basso">' + voto + '<span class="etichetta">' + etichetta(esame) + '</span>' + annuale + consiglio + '</div>' +
+    nota + '</div>';
+}
+
+function ordine(esame) {
+  var come = comeConta(esame);
+  if (come === "obbligatorio") { return 0; }
+  if (come === "gruppo") { return 1; }
+  return 2;
+}
+
+function disegnaPiano() {
+  var lista = tuttiGliEsami();
+  var html = "";
+  var totale = 0;
+  var totaleRosso = 0;
+  var totaleVerde = 0;
+  var totaleViola = 0;
+
+  for (var anno = 1; anno <= 2; anno++) {
+    var semestri = "";
+    var cfuAnno = 0;
+    for (var sem = 1; sem <= 2; sem++) {
+      var dentro = [];
+      for (var i = 0; i < lista.length; i++) {
+        var e = lista[i];
+        var semVero = e.sem;
+        if (semVero === "annuale") {
+          semVero = 1;
+        }
+        if (e.anno === anno && semVero === sem && eNelPiano(e)) {
+          dentro.push(e);
+        }
+      }
+      // ordine: obbligatori, gruppi, scelta libera
+      for (var a = 0; a < dentro.length; a++) {
+        for (var b = a + 1; b < dentro.length; b++) {
+          if (ordine(dentro[b]) < ordine(dentro[a])) {
+            var scambio = dentro[a];
+            dentro[a] = dentro[b];
+            dentro[b] = scambio;
+          }
+        }
+      }
+      var carte = "";
+      var cfuSem = 0;
+      var cfuSemFatti = 0;
+      for (var c = 0; c < dentro.length; c++) {
+        carte = carte + cartaPiano(dentro[c]);
+        cfuSem = cfuSem + dentro[c].cfu;
+        if (superato(dentro[c])) {
+          cfuSemFatti = cfuSemFatti + dentro[c].cfu;
+        }
+        var col = colore(dentro[c]);
+        if (col === "rosso") { totaleRosso = totaleRosso + dentro[c].cfu; }
+        if (col === "verde") { totaleVerde = totaleVerde + dentro[c].cfu; }
+        if (col === "viola") { totaleViola = totaleViola + dentro[c].cfu; }
+      }
+      if (carte === "") {
+        carte = '<div class="vuoto">Nessun esame. Aggiungili dall\'elenco a sinistra.</div>';
+      }
+      cfuAnno = cfuAnno + cfuSem;
+      var testoCfu = cfuSem + " CFU";
+      if (cfuSemFatti > 0) {
+        testoCfu = "✓ " + cfuSemFatti + " su " + cfuSem + " CFU";
+      }
+      semestri = semestri + '<div class="semestre"><div class="titolo-semestre">' + sem + '° semestre<span>' +
+        testoCfu + '</span></div>' + carte + '</div>';
+    }
+    totale = totale + cfuAnno;
+    html = html + '<div class="anno"><div class="titolo-anno"><h2>' + anno + '° anno</h2><span>' + cfuAnno +
+      ' CFU</span></div><div class="semestri">' + semestri + '</div></div>';
+  }
+  document.getElementById("piano").innerHTML = html;
+
+  document.getElementById("cfu-totali").textContent = totale;
+  var base = totale;
+  if (base < 120) {
+    base = 120;
+  }
+  document.getElementById("barra-totale").innerHTML =
+    '<span style="width:' + (totaleRosso * 100 / base) + '%;background:var(--rosso)"></span>' +
+    '<span style="width:' + (totaleVerde * 100 / base) + '%;background:var(--verde)"></span>' +
+    '<span style="width:' + (totaleViola * 100 / base) + '%;background:var(--viola)"></span>';
+}
+
+function disegnaVoti() {
+  var v = calcolaVoti();
+  var media = "-";
+  var mediaPesata = "-";
+  var base = "-";
+  if (v.esami > 0) {
+    media = scriviNumero(v.media);
+    mediaPesata = scriviNumero(v.mediaPesata);
+    base = scriviNumero(v.base);
+  }
+  document.getElementById("voti").innerHTML =
+    '<div><b>' + v.cfuFatti + '</b>CFU fatti</div>' +
+    '<div><b>' + media + '</b>media</div>' +
+    '<div title="Media pesata sui CFU: è quella che conta per la laurea"><b>' + mediaPesata + '</b>media pesata</div>' +
+    '<div title="Media pesata × 110 / 30"><b>' + base + '</b>base in 110</div>';
+}
+
+function disegnaTutto() {
+  disegnaCatalogo();
+  disegnaRegole();
+  disegnaPiano();
+  disegnaVoti();
+}
+
+// ------------------------------------------------------------------
+// Finestra di una materia (note, come conta, togli)
+// ------------------------------------------------------------------
+function opzione(valore, testo, scelto) {
+  var sel = "";
+  if (String(valore) === String(scelto)) {
+    sel = " selected";
+  }
+  return '<option value="' + valore + '"' + sel + '>' + testo + '</option>';
+}
+
+function apriEsame(id) {
+  var esame = trovaEsame(id);
+  esameAperto = id;
+  document.getElementById("fe-nome").textContent = esame.nome;
+
+  var info = esame.cfu + " CFU · " + testoSemestre(esame) + " · " + etichetta(esame);
+  if (esame.tipo !== "mio") {
+    info = info + " · codice " + esame.id;
+  }
+  if (esame.lingua) {
+    info = info + " · " + esame.lingua;
+  }
+  document.getElementById("fe-info").textContent = info;
+
+  // le materie mie si possono modificare
+  var modifica = "";
+  if (esame.tipo === "mio") {
+    modifica = '<label for="fe-nome-mio">Nome</label><input type="text" id="fe-nome-mio" value="' + proteggi(esame.nome).replace(/"/g, "&quot;") + '">' +
+      '<div class="due"><div><label for="fe-cfu">CFU</label><input type="number" id="fe-cfu" min="1" max="30" value="' + esame.cfu + '"></div>' +
+      '<div><label for="fe-anno">Anno</label><select id="fe-anno">' + opzione(1, "1° anno", esame.anno) + opzione(2, "2° anno", esame.anno) + '</select></div>' +
+      '<div><label for="fe-sem">Semestre</label><select id="fe-sem">' + opzione(1, "1° semestre", esame.sem) + opzione(2, "2° semestre", esame.sem) + '</select></div></div>';
+  }
+  if (esame.dubbio) {
+    modifica = modifica + '<div class="avviso">' + proteggi(esame.dubbio) + '</div>';
+  }
+  document.getElementById("fe-modifica").innerHTML = modifica;
+
+  // gli esami dei gruppi nel piano possono contare nel gruppo o nella scelta libera
+  var conta = "";
+  if (esame.tipo !== "obbligatorio" && esame.tipo !== "mio" && eNelPiano(esame)) {
+    conta = '<label for="fe-come">Conta come</label><select id="fe-come">' +
+      opzione("gruppo", "Esame del gruppo " + esame.tipo + " (verde)", dati.scelti[id]) +
+      opzione("libera", "Scelta libera (viola)", dati.scelti[id]) + '</select>';
+  }
+  document.getElementById("fe-conta").innerHTML = conta;
+
+  // esame superato e voto (solo per gli esami nel piano)
+  var esito = "";
+  if (eNelPiano(esame)) {
+    var fatto = dati.esiti[id];
+    var spunta = "";
+    if (fatto) {
+      spunta = " checked";
+    }
+    esito = '<div class="riquadro"><label class="spunta"><input type="checkbox" id="fe-superato" onchange="aggiornaEsito()"' + spunta + '> Esame superato</label>';
+    if (esame.senzaVoto) {
+      esito = esito + '<div class="info">Senza voto: conta solo per i CFU.</div>';
+    } else {
+      var votoAttuale = 30;
+      var lode = "";
+      if (fatto && fatto.voto !== null) {
+        votoAttuale = fatto.voto;
+        if (fatto.lode) {
+          lode = " checked";
+        }
+      }
+      var voti = "";
+      for (var v = 18; v <= 30; v++) {
+        voti = voti + opzione(v, String(v), votoAttuale);
+      }
+      esito = esito + '<div class="riga-voto" id="fe-riga-voto"><span>Voto</span><select id="fe-voto" onchange="aggiornaEsito()">' + voti + '</select>' +
+        '<label class="spunta"><input type="checkbox" id="fe-lode"' + lode + '> e lode</label></div>';
+    }
+    esito = esito + '</div>';
+  }
+  document.getElementById("fe-esito").innerHTML = esito;
+
+  // consigliato dagli amici (non per gli obbligatori)
+  var consiglio = "";
+  if (esame.tipo !== "obbligatorio") {
+    var segnato = "";
+    var da = "";
+    if (dati.consigli[id]) {
+      segnato = " checked";
+      da = dati.consigli[id].da;
+    }
+    consiglio = '<div class="riquadro"><label class="spunta"><input type="checkbox" id="fe-consigliato" onchange="aggiornaEsito()"' + segnato + '> <span style="color:#e3a008">★</span> Consigliato dagli amici</label>' +
+      '<div id="fe-riga-da"><label for="fe-da">Da chi?</label><input type="text" id="fe-da" placeholder="Es. Marco, Giulia" value="' + proteggi(da).replace(/"/g, "&quot;") + '"></div></div>';
+  }
+  document.getElementById("fe-consiglio").innerHTML = consiglio;
+  aggiornaEsito();
+
+  var nota = dati.note[id];
+  if (!nota) {
+    nota = "";
+  }
+  document.getElementById("fe-nota").value = nota;
+
+  var bottonePiano = document.getElementById("fe-piano");
+  if (esame.tipo === "obbligatorio") {
+    bottonePiano.style.display = "none";
+  } else {
+    bottonePiano.style.display = "";
+    if (eNelPiano(esame)) {
+      bottonePiano.textContent = "Togli dal piano";
+    } else {
+      bottonePiano.textContent = "Aggiungi al piano";
+    }
+  }
+  if (esame.tipo === "mio") {
+    document.getElementById("fe-elimina").style.display = "";
+  } else {
+    document.getElementById("fe-elimina").style.display = "none";
+  }
+  document.getElementById("finestra-esame").showModal();
+}
+
+// mostra il voto solo se l'esame è superato, la lode solo con 30, "da chi" solo se consigliato
+function aggiornaEsito() {
+  var superatoSi = document.getElementById("fe-superato");
+  var rigaVoto = document.getElementById("fe-riga-voto");
+  if (superatoSi && rigaVoto) {
+    if (superatoSi.checked) {
+      rigaVoto.style.display = "";
+    } else {
+      rigaVoto.style.display = "none";
+    }
+    var lode = document.getElementById("fe-lode");
+    if (document.getElementById("fe-voto").value === "30") {
+      lode.disabled = false;
+    } else {
+      lode.disabled = true;
+      lode.checked = false;
+    }
+  }
+  var consigliatoSi = document.getElementById("fe-consigliato");
+  if (consigliatoSi) {
+    if (consigliatoSi.checked) {
+      document.getElementById("fe-riga-da").style.display = "";
+    } else {
+      document.getElementById("fe-riga-da").style.display = "none";
+    }
+  }
+}
+
+function salvaNotaEModifiche() {
+  var id = esameAperto;
+  var esame = trovaEsame(id);
+  var nota = document.getElementById("fe-nota").value.trim();
+  if (nota === "") {
+    delete dati.note[id];
+  } else {
+    dati.note[id] = nota;
+  }
+  if (esame.tipo === "mio") {
+    var mio = trovaMio(id);
+    var nome = document.getElementById("fe-nome-mio").value.trim();
+    if (nome !== "") {
+      mio.nome = nome;
+    }
+    var cfu = parseInt(document.getElementById("fe-cfu").value, 10);
+    if (cfu > 0) {
+      mio.cfu = cfu;
+    }
+    mio.anno = parseInt(document.getElementById("fe-anno").value, 10);
+    mio.sem = parseInt(document.getElementById("fe-sem").value, 10);
+  }
+  var come = document.getElementById("fe-come");
+  if (come && dati.scelti[id]) {
+    dati.scelti[id] = come.value;
+  }
+
+  var superatoSi = document.getElementById("fe-superato");
+  if (superatoSi) {
+    if (!superatoSi.checked) {
+      delete dati.esiti[id];
+    } else if (esame.senzaVoto) {
+      dati.esiti[id] = { voto: null, lode: false };
+    } else {
+      dati.esiti[id] = {
+        voto: parseInt(document.getElementById("fe-voto").value, 10),
+        lode: document.getElementById("fe-lode").checked
+      };
+    }
+  }
+
+  var consigliatoSi = document.getElementById("fe-consigliato");
+  if (consigliatoSi) {
+    if (consigliatoSi.checked) {
+      dati.consigli[id] = { da: document.getElementById("fe-da").value.trim() };
+    } else {
+      delete dati.consigli[id];
+    }
+  }
+}
+
+function salvaFinestraEsame() {
+  salvaNotaEModifiche();
+  salvaDati();
+  document.getElementById("finestra-esame").close();
+  disegnaTutto();
+}
+
+function cambiaNelPiano() {
+  salvaNotaEModifiche();
+  var esame = trovaEsame(esameAperto);
+  document.getElementById("finestra-esame").close();
+  if (eNelPiano(esame)) {
+    togliDalPiano(esame.id);
+  } else {
+    aggiungiAlPiano(esame.id);
+  }
+}
+
+function eliminaMiaMateria() {
+  var mio = trovaMio(esameAperto);
+  if (!confirm("Eliminare «" + mio.nome + "» con la sua nota e il suo voto?")) {
+    return;
+  }
+  var rimasti = [];
+  for (var i = 0; i < dati.miei.length; i++) {
+    if (dati.miei[i].id !== esameAperto) {
+      rimasti.push(dati.miei[i]);
+    }
+  }
+  dati.miei = rimasti;
+  delete dati.note[esameAperto];
+  delete dati.esiti[esameAperto];
+  delete dati.consigli[esameAperto];
+  salvaDati();
+  document.getElementById("finestra-esame").close();
+  disegnaTutto();
+}
+
+// ------------------------------------------------------------------
+// Nuova materia
+// ------------------------------------------------------------------
+function apriNuovaMateria() {
+  document.getElementById("fn-nome").value = "";
+  document.getElementById("fn-cfu").value = "6";
+  document.getElementById("fn-anno").value = "1";
+  document.getElementById("fn-sem").value = "2";
+  document.getElementById("fn-nota").value = "";
+  document.getElementById("finestra-nuova").showModal();
+  document.getElementById("fn-nome").focus();
+}
+
+function salvaNuovaMateria() {
+  var nome = document.getElementById("fn-nome").value.trim();
+  if (nome === "") {
+    alert("Scrivi il nome della materia.");
+    return;
+  }
+  var cfu = parseInt(document.getElementById("fn-cfu").value, 10);
+  if (!(cfu > 0)) {
+    alert("Scrivi quanti CFU vale.");
+    return;
+  }
+  var id = "mio_" + Date.now();
+  dati.miei.push({
+    id: id,
+    nome: nome,
+    cfu: cfu,
+    anno: parseInt(document.getElementById("fn-anno").value, 10),
+    sem: parseInt(document.getElementById("fn-sem").value, 10),
+    nelPiano: true
+  });
+  var nota = document.getElementById("fn-nota").value.trim();
+  if (nota !== "") {
+    dati.note[id] = nota;
+  }
+  salvaDati();
+  document.getElementById("finestra-nuova").close();
+  disegnaTutto();
+}
+
+// ------------------------------------------------------------------
+// Copia di sicurezza
+// ------------------------------------------------------------------
+// ------------------------------------------------------------------
+// PDF: si apre la stampa e si sceglie «Salva come PDF»
+// ------------------------------------------------------------------
+function scaricaPdf() {
+  var oggi = new Date();
+  var giorno = oggi.toLocaleDateString("it-IT");
+  document.getElementById("data-stampa").textContent = "Piano di studi aggiornato al " + giorno + " · Data Science, Sapienza";
+  var titoloVero = document.title;
+  // il titolo diventa il nome del file PDF
+  document.title = "Piano di studi " + oggi.toISOString().substring(0, 10);
+  window.print();
+  document.title = titoloVero;
+}
+
+// ------------------------------------------------------------------
+// Telefono: scheda «Il mio piano» o «Tutti gli esami»
+// ------------------------------------------------------------------
+function mostraVista(quale) {
+  if (quale === "esami") {
+    document.body.classList.add("vista-esami");
+    document.getElementById("scheda-esami").classList.add("attiva");
+    document.getElementById("scheda-piano").classList.remove("attiva");
+  } else {
+    document.body.classList.remove("vista-esami");
+    document.getElementById("scheda-piano").classList.add("attiva");
+    document.getElementById("scheda-esami").classList.remove("attiva");
+  }
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------------
+// Primo avvio sul sito: se non ci sono dati, prendo copia.json dal sito
+// ------------------------------------------------------------------
+function caricaCopiaDelSito() {
+  if (location.protocol === "file:") {
+    return;
+  }
+  if (localStorage.getItem(CHIAVE) !== null) {
+    return;
+  }
+  var richiesta = new XMLHttpRequest();
+  richiesta.open("GET", "copia.json?v=" + Date.now());
+  richiesta.onload = copiaDelSitoArrivata;
+  richiesta.send();
+}
+
+function copiaDelSitoArrivata(evento) {
+  var richiesta = evento.target;
+  if (richiesta.status !== 200) {
+    return;
+  }
+  // se nel frattempo è stato cambiato qualcosa, non tocco niente
+  if (localStorage.getItem(CHIAVE) !== null) {
+    return;
+  }
+  try {
+    var letti = JSON.parse(richiesta.responseText);
+    if (!letti.scelti) {
+      return;
+    }
+    dati = completaDati(letti);
+    salvaDati();
+    disegnaTutto();
+  } catch (errore) {
+    return;
+  }
+}
+
+function salvaCopia() {
+  var blob = new Blob([JSON.stringify(dati, null, 2)], { type: "application/json" });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  var oggi = new Date().toISOString().substring(0, 10);
+  link.download = "piano_di_studi_" + oggi + ".json";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function ripristinaCopia(campo) {
+  var file = campo.files[0];
+  if (!file) {
+    return;
+  }
+  var lettore = new FileReader();
+  lettore.onload = copiaLetta;
+  lettore.readAsText(file);
+  campo.value = "";
+}
+
+function copiaLetta(evento) {
+  try {
+    var letti = JSON.parse(evento.target.result);
+    if (!letti.scelti || !letti.note || !letti.miei) {
+      alert("Questo file non sembra una copia del piano di studi.");
+      return;
+    }
+    if (!confirm("Sostituire il piano attuale con quello della copia?")) {
+      return;
+    }
+    dati = completaDati(letti);
+    salvaDati();
+    disegnaTutto();
+  } catch (errore) {
+    alert("Non riesco a leggere il file.");
+  }
+}
+
+disegnaTutto();
+caricaCopiaDelSito();
+</script>
+</body>
+</html>
