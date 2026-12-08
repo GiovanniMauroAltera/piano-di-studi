@@ -344,6 +344,20 @@
 
   .schede-telefono { display: none; }
 
+  /* benvenuto */
+  #benvenuto { position: fixed; inset: 0; background: var(--sfondo); z-index: 21; overflow-y: auto; display: none; }
+  #benvenuto.aperto { display: block; }
+  .benvenuto-dentro { max-width: 440px; margin: 0 auto; padding: 40px 18px 50px; }
+  .benvenuto-logo { display: block; width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 18px; }
+  .benvenuto-dentro h1 { text-align: center; font-size: 27px; margin: 0; }
+  .benvenuto-sotto { text-align: center; margin: 6px 0 18px; font-size: 14.5px; }
+  .benvenuto-carta h2 { font-size: 17px; margin-bottom: 12px; }
+  .bottone-senza-account { display: block; width: 100%; padding: 12px; font-size: 15px; font-weight: 600; background: var(--carta); }
+  .benvenuto-nota { text-align: center; margin-top: 8px; font-size: 13px; }
+  @media screen and (max-width: 760px) {
+    .benvenuto-dentro { padding: calc(36px + env(safe-area-inset-top)) 16px 40px; }
+  }
+
   /* account */
   .bottone-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px; border: 1px solid #dadce0; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: #3c4043; cursor: pointer; }
   .bottone-google:hover { background: #f8f9fa; }
@@ -355,7 +369,7 @@
   .messaggio-account:empty { display: none; }
   .account-chi { display: flex; gap: 12px; align-items: center; }
   .account-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blu); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex: none; }
-  #finestra-account input[type=email], #finestra-account input[type=password] { width: 100%; padding: 9px 10px; border: 1px solid var(--linea); border-radius: 8px; font: inherit; }
+  #finestra-account input[type=email], #finestra-account input[type=password], #benvenuto input[type=email], #benvenuto input[type=password] { width: 100%; padding: 9px 10px; border: 1px solid var(--linea); border-radius: 8px; font: inherit; }
 
   /* nuova versione: home e statistiche */
   #home, #statistiche { display: none; padding: 22px 28px 40px; max-width: 1200px; margin: 0 auto; }
@@ -930,6 +944,22 @@
   <span id="fonti"></span>
   I dati restano salvati in questo browser: accedi con il tuo account (☰ Menu → 👤) per averli su ogni dispositivo.
 </footer>
+
+<!-- benvenuto: la prima pagina per chi entra la prima volta -->
+<div id="benvenuto">
+  <div class="benvenuto-dentro">
+    <img src="icona-192.png" alt="" class="benvenuto-logo">
+    <h1>La mia università</h1>
+    <div class="info benvenuto-sotto">Piano di studi, voti, diario e orario delle lezioni della Sapienza, su tutti i tuoi dispositivi.</div>
+    <div class="pannello benvenuto-carta">
+      <h2>Accedi o crea un account</h2>
+      <div id="benvenuto-account"></div>
+    </div>
+    <div class="separatore">oppure</div>
+    <button class="bottone bottone-senza-account" onclick="continuaSenzaAccount()">Continua senza account</button>
+    <div class="info benvenuto-nota">Senza account i dati restano solo su questo dispositivo. Puoi accedere quando vuoi dal ☰ Menu.</div>
+  </div>
+</div>
 
 <!-- scelta del corso (al primo avvio e con «cambia corso») -->
 <div id="scelta-corso">
@@ -1741,8 +1771,15 @@ function disegnaVoti() {
 
 function disegnaTutto() {
   if (!dati.corso) {
+    if (deveVedereBenvenuto()) {
+      mostraBenvenuto();
+      return;
+    }
     mostraSceltaCorso(false);
     return;
+  }
+  if (benvenutoAperto()) {
+    chiudiBenvenuto();
   }
   impostaCorso(dati.corso);
   disegnaTestiCorso();
@@ -5251,7 +5288,7 @@ function ripristinaCopiaPrecedente() {
   dati = completaDati(copia.dati);
   salvaDati();
   disegnaTutto();
-  if (document.getElementById("finestra-account").open) {
+  if (accountVisibile()) {
     disegnaAccount();
   }
   avviso("Ho rimesso il piano di prima: ora va anche nell'account");
@@ -5438,6 +5475,9 @@ function libreriaAccountNonCaricata() {
   // senza internet l'app funziona lo stesso, solo senza account
   statoAccount.disponibile = false;
   aggiornaBottoneSync();
+  if (benvenutoAperto()) {
+    disegnaAccount();
+  }
 }
 
 function libreriaAccountCaricata() {
@@ -5456,6 +5496,9 @@ function libreriaAccountCaricata() {
   });
   statoAccount.client.auth.onAuthStateChange(cambioAccount);
   aggiornaBottoneSync();
+  if (benvenutoAperto()) {
+    disegnaAccount();
+  }
 }
 
 // la libreria avvisa qui di ogni accesso, uscita o recupero della password
@@ -5484,10 +5527,14 @@ function cambioAccount(evento, sessione) {
     if (location.hash.indexOf("access_token") >= 0) {
       history.replaceState(null, "", location.pathname);
     }
+    if (benvenutoAperto()) {
+      chiudiBenvenuto();
+      disegnaTutto();
+    }
     setTimeout(sincronizza, 0);
   }
   aggiornaBottoneSync();
-  if (document.getElementById("finestra-account").open) {
+  if (accountVisibile()) {
     disegnaAccount();
   }
 }
@@ -5565,7 +5612,7 @@ async function sincronizzaAccount() {
   }
   statoAccount.inCorso = false;
   aggiornaBottoneSync();
-  if (document.getElementById("finestra-account").open) {
+  if (accountVisibile()) {
     disegnaAccount();
   }
   if (statoAccount.ancora) {
@@ -5575,7 +5622,50 @@ async function sincronizzaAccount() {
 }
 
 // ---------- finestra dell'account ----------
+// ---------- schermata di benvenuto ----------
+var CHIAVE_BENVENUTO = "universita_benvenuto_visto";
+
+function benvenutoAperto() {
+  return document.getElementById("benvenuto").classList.contains("aperto");
+}
+
+function accountVisibile() {
+  return benvenutoAperto() || document.getElementById("finestra-account").open;
+}
+
+function contenitoreAccount() {
+  if (benvenutoAperto()) {
+    return document.getElementById("benvenuto-account");
+  }
+  return document.getElementById("fa-corpo");
+}
+
+// la vede solo chi entra la prima volta: senza corso, senza accesso e senza aver scelto «senza account»
+function deveVedereBenvenuto() {
+  return !dati.corso && !statoAccount.utente && localStorage.getItem(CHIAVE_BENVENUTO) !== "1";
+}
+
+function mostraBenvenuto() {
+  chiudiSceltaCorso();
+  document.getElementById("fa-corpo").innerHTML = "";
+  document.getElementById("benvenuto").classList.add("aperto");
+  disegnaAccount();
+  window.scrollTo(0, 0);
+}
+
+function chiudiBenvenuto() {
+  document.getElementById("benvenuto").classList.remove("aperto");
+  document.getElementById("benvenuto-account").innerHTML = "";
+}
+
+function continuaSenzaAccount() {
+  localStorage.setItem(CHIAVE_BENVENUTO, "1");
+  chiudiBenvenuto();
+  disegnaTutto();
+}
+
 function apriAccount() {
+  document.getElementById("benvenuto-account").innerHTML = "";
   eliminaAccountArmato = false;
   esciCancellandoArmato = false;
   disegnaAccount();
@@ -5634,7 +5724,7 @@ function disegnaAccount() {
   var html = "";
   if (!statoAccount.disponibile) {
     html = '<div class="info">Ora l\'accesso non è disponibile. Gli account funzionano dal sito <a href="' + SITO + '">' + SITO + '</a> e serve internet: senza, l\'app funziona lo stesso con i dati di questo dispositivo.</div>' + bloccoCodice();
-  } else if (!statoAccount.client) {
+  } else if (!statoAccount.client || (!statoAccount.utente && location.hash.indexOf("access_token") >= 0)) {
     html = '<div class="info">Un attimo, sto preparando l\'accesso...</div>';
   } else if (statoAccount.recupero) {
     html = '<div class="info">Scegli la nuova password del tuo account.</div>' +
@@ -5696,9 +5786,14 @@ function disegnaAccount() {
         '<button class="bottone pieno largo" onclick="accedi()">Accedi</button>' +
         '<div style="margin-top:8px"><button class="link-piccolo" onclick="passwordDimenticata()">Password dimenticata?</button></div>';
     }
-    html = html + '<div id="fa-messaggio" class="messaggio-account"></div>' + bloccoCodice();
+    html = html + '<div id="fa-messaggio" class="messaggio-account"></div>';
+    if (benvenutoAperto()) {
+      html = html + '<div style="margin-top:12px"><button class="link-piccolo" onclick="apriSincronizzazione()">Ho un codice di sincronizzazione</button></div>';
+    } else {
+      html = html + bloccoCodice();
+    }
   }
-  document.getElementById("fa-corpo").innerHTML = html;
+  contenitoreAccount().innerHTML = html;
 }
 
 function messaggioAccount(testo) {
@@ -5862,6 +5957,7 @@ async function esciECancella() {
   await statoAccount.client.auth.signOut({ scope: "local" });
   localStorage.removeItem(CHIAVE);
   localStorage.removeItem(CHIAVE_SYNC);
+  localStorage.removeItem(CHIAVE_BENVENUTO);
   location.replace(location.pathname);
 }
 
