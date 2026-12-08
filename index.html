@@ -2306,7 +2306,10 @@ function avviso(testo) {
 // ------------------------------------------------------------------
 // Telefono: scheda «Il mio piano» o «Tutti gli esami»
 // ------------------------------------------------------------------
+var vistaAttuale = "piano";
+
 function mostraVista(quale) {
+  vistaAttuale = quale;
   document.body.classList.remove("vista-esami");
   document.body.classList.remove("vista-calendario");
   document.body.classList.remove("vista-orario");
@@ -4353,14 +4356,83 @@ function scegliCorso(id) {
   disegnaTutto();
 }
 
+// ------------------------------------------------------------------
+// Aggiornamento dell'app: il browser tiene la pagina per 10 minuti,
+// quindi chiedo al sito (senza memoria) quando è stata pubblicata l'ultima versione.
+// Se è più nuova di quella aperta, ricarico la pagina con un indirizzo nuovo.
+// ------------------------------------------------------------------
+var ultimoControlloVersione = 0;
+
+async function controllaAggiornamento() {
+  if (location.protocol === "file:") {
+    return;
+  }
+  // al massimo un controllo al minuto
+  if (Date.now() - ultimoControlloVersione < 60000) {
+    return;
+  }
+  ultimoControlloVersione = Date.now();
+  var sulSito = 0;
+  try {
+    var risposta = await fetch(location.pathname, { method: "HEAD", cache: "no-store" });
+    var testo = risposta.headers.get("Last-Modified");
+    if (!testo) {
+      return;
+    }
+    sulSito = new Date(testo).getTime();
+  } catch (errore) {
+    return;
+  }
+  var aperta = new Date(document.lastModified).getTime();
+  if (!(sulSito > aperta + 5000)) {
+    return;
+  }
+  // mai due volte per la stessa versione (se qualcosa va storto non ricarica all'infinito)
+  if (sessionStorage.getItem("piano_versione_ricaricata") === String(sulSito)) {
+    return;
+  }
+  // non ricarico mentre stai scrivendo: ci riprovo più tardi
+  if (staiScrivendo() || document.getElementById("finestra-sync").open) {
+    ultimoControlloVersione = 0;
+    return;
+  }
+  sessionStorage.setItem("piano_versione_ricaricata", String(sulSito));
+  sessionStorage.setItem("piano_vista", vistaAttuale);
+  location.replace(location.pathname + "?v=" + sulSito);
+}
+
+function controllaAggiornamentoSeVisibile() {
+  if (document.visibilityState === "visible") {
+    controllaAggiornamento();
+  }
+}
+
+// dopo un aggiornamento: tolgo ?v= dall'indirizzo e torno nella pagina dove eri
+function dopoAggiornamento() {
+  if (location.search.indexOf("v=") >= 0) {
+    history.replaceState(null, "", location.pathname);
+  }
+  var vista = sessionStorage.getItem("piano_vista");
+  if (vista) {
+    sessionStorage.removeItem("piano_vista");
+    if (vista !== "piano" && dati.corso) {
+      mostraVista(vista);
+    }
+  }
+}
+
 // ---------- avvio ----------
 caricaCodice();
 disegnaTutto();
+dopoAggiornamento();
 aggiornaBottoneSync();
 sincronizza();
 setInterval(sincronizzaSeVisibile, OGNI_QUANTO);
 document.addEventListener("visibilitychange", sincronizzaSeVisibile);
 window.addEventListener("focus", sincronizza);
+controllaAggiornamento();
+setInterval(controllaAggiornamentoSeVisibile, 5 * 60000);
+document.addEventListener("visibilitychange", controllaAggiornamentoSeVisibile);
 </script>
 </body>
 </html>
