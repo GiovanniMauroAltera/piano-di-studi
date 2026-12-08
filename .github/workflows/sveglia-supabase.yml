@@ -1,0 +1,23 @@
+# Supabase gratuito mette in pausa i progetti fermi da una settimana.
+# Ogni 3 giorni questo controllo fa una richiesta al database,
+# così la sincronizzazione del piano di studi resta sempre accesa.
+name: Tieni sveglio Supabase
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  sveglia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Richiesta al database
+        run: |
+          codice=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "https://wnmnjggwifyxwajfvdfq.supabase.co/rest/v1/rpc/leggi_piano" \
+            -H "apikey: sb_publishable_-ZAsPBn82loDdjimCd6Sww_EIjVccaY" \
+            -H "Content-Type: application/json" \
+            -d '{"p_codice":"sveglia-sveglia-sveglia"}')
+          echo "Supabase ha risposto $codice"
+          test "$codice" = "200"

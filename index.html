@@ -312,7 +312,39 @@
   .avviso { font-size: 12.5px; background: var(--giallo-chiaro); border-radius: 8px; padding: 7px 10px; margin-top: 8px; }
 
   .schede-telefono { display: none; }
-  .solo-stampa { display: none; }
+  .bottone.sync-ok { color: #1f7a4a; border-color: #bfe5cf; background: var(--verde-chiaro); }
+  .bottone.sync-errore { color: #9a5b00; border-color: #f0dbb4; background: var(--giallo-chiaro); }
+  .codice-grande {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: min(24px, 5.4vw);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+    background: #f3f5fa;
+    border-radius: 10px;
+    padding: 12px 8px;
+    margin: 10px 0;
+    user-select: all;
+  }
+  .passi { margin: 6px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+  #fs-messaggio { font-size: 13px; margin-top: 8px; min-height: 18px; color: #9a5b00; }
+  #fs-codice { font-family: Consolas, "Courier New", monospace; font-size: 18px; letter-spacing: 1px; text-transform: lowercase; }
+  #avviso {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: #1f2430;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    z-index: 30;
+    display: none;
+    max-width: 90vw;
+    text-align: center;
+  }
 
   @media screen and (max-width: 980px) {
     main { grid-template-columns: 1fr; }
@@ -395,7 +427,6 @@
     .carta-basso { margin-top: 3px; }
     .etichetta { font-size: 9.5px; }
     .carta-nota { font-size: 10.5px; margin-top: 4px; padding-top: 3px; }
-    .solo-stampa { display: block; color: var(--grigio); font-size: 11px; margin-top: 10px; }
   }
 </style>
 </head>
@@ -413,6 +444,7 @@
       <div class="barra" id="barra-totale"></div>
     </div>
     <div class="bottoni-testata">
+      <button class="bottone" id="bottone-sync" onclick="apriSincronizzazione()">☁ Sincronizza</button>
       <button class="bottone" onclick="apriNuovaMateria()">+ Aggiungi una materia</button>
       <button class="bottone" onclick="scaricaPdf()">Scarica PDF</button>
       <button class="bottone" onclick="salvaCopia()">Salva copia</button>
@@ -444,9 +476,10 @@
       <div class="regole" id="regole"></div>
     </div>
     <div id="piano"></div>
-    <div class="solo-stampa" id="data-stampa"></div>
   </section>
 </main>
+
+<div id="avviso"></div>
 
 <nav class="schede-telefono">
   <button id="scheda-piano" class="attiva" onclick="mostraVista('piano')">📋 Il mio piano</button>
@@ -479,6 +512,18 @@
     <button class="bottone pericolo sinistra" id="fe-elimina" onclick="eliminaMiaMateria()">Elimina materia</button>
     <button class="bottone" id="fe-piano" onclick="cambiaNelPiano()"></button>
     <button class="bottone pieno" onclick="salvaFinestraEsame()">Salva</button>
+  </div>
+</dialog>
+
+<!-- finestra della sincronizzazione tra PC e telefono -->
+<dialog id="finestra-sync">
+  <div class="finestra-testa">
+    <h3>Sincronizza PC e telefono</h3>
+    <div class="info">Con lo stesso codice su tutti e due, il piano si aggiorna da solo: quello che cambi da una parte compare dall'altra.</div>
+  </div>
+  <div class="finestra-corpo" id="fs-corpo"></div>
+  <div class="finestra-piede">
+    <button class="bottone pieno" onclick="document.getElementById('finestra-sync').close()">Chiudi</button>
   </div>
 </dialog>
 
@@ -598,6 +643,7 @@ function completaDati(letti) {
   if (!letti.miei) { letti.miei = vuoti.miei; }
   if (!letti.esiti) { letti.esiti = vuoti.esiti; }
   if (!letti.consigli) { letti.consigli = vuoti.consigli; }
+  if (!letti.aggiornato) { letti.aggiornato = 0; }
   return letti;
 }
 
@@ -613,7 +659,14 @@ function caricaDati() {
   }
 }
 
+// ogni modifica ha la sua ora: tra PC e telefono vince la più recente
 function salvaDati() {
+  dati.aggiornato = Date.now();
+  salvaInLocale();
+  programmaInvio();
+}
+
+function salvaInLocale() {
   localStorage.setItem(CHIAVE, JSON.stringify(dati));
 }
 
@@ -1411,17 +1464,350 @@ function salvaNuovaMateria() {
 // Copia di sicurezza
 // ------------------------------------------------------------------
 // ------------------------------------------------------------------
-// PDF: si apre la stampa e si sceglie «Salva come PDF»
+// PDF: lo crea la libreria jsPDF (caricata solo quando serve) e si scarica
+// direttamente come file, sia sul PC sia sul telefono
 // ------------------------------------------------------------------
+var JSPDF_INDIRIZZO = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js";
+var JSPDF_IMPRONTA = "sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==";
+var COLORI_PDF = {
+  rosso: { pieno: [210, 63, 63], chiaro: [253, 238, 238] },
+  verde: { pieno: [35, 147, 90], chiaro: [231, 246, 238] },
+  viola: { pieno: [122, 76, 201], chiaro: [242, 236, 252] }
+};
+
 function scaricaPdf() {
+  if (window.jspdf) {
+    creaPdf();
+    return;
+  }
+  avviso("Preparo il PDF...");
+  var script = document.createElement("script");
+  script.src = JSPDF_INDIRIZZO;
+  script.integrity = JSPDF_IMPRONTA;
+  script.crossOrigin = "anonymous";
+  script.onload = creaPdf;
+  script.onerror = pdfNonRiuscito;
+  document.head.appendChild(script);
+}
+
+function pdfNonRiuscito() {
+  avviso("Non riesco a creare il PDF: controlla di essere connesso a internet.");
+}
+
+// il PDF usa i caratteri standard: tolgo quelli che non sa scrivere (emoji, simboli)
+function pulisciTesto(testo) {
+  var permessi = "–—‘’“”•…€";
+  var risultato = "";
+  for (var i = 0; i < testo.length; i++) {
+    var c = testo.charAt(i);
+    if (testo.charCodeAt(i) < 256 || permessi.indexOf(c) >= 0) {
+      risultato = risultato + c;
+    }
+  }
+  return risultato;
+}
+
+// le etichette di un esame nel PDF: [testo, colore del testo, colore dello sfondo]
+function etichettePdf(esame) {
+  var col = COLORI_PDF[colore(esame)];
+  var lista = [];
+  if (superato(esame)) {
+    lista.push(["Superato: " + testoVoto(dati.esiti[esame.id]), [255, 255, 255], [31, 36, 48]]);
+  }
+  lista.push([etichetta(esame), col.pieno, [255, 255, 255]]);
+  if (esame.sem === "annuale") {
+    lista.push(["Annuale (I e II sem)", col.pieno, [255, 255, 255]]);
+  }
+  if (consigliato(esame)) {
+    lista.push([pulisciTesto(testoConsiglio(esame)), [138, 90, 0], [255, 243, 205]]);
+  }
+  return lista;
+}
+
+// mette le etichette una dopo l'altra e va a capo se non c'è spazio;
+// se disegna è false calcola solo quante righe servono
+function etichetteInRiga(doc, lista, x, y, larghezza, disegna) {
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(6.5);
+  var cx = x;
+  var righe = 1;
+  for (var i = 0; i < lista.length; i++) {
+    var w = doc.getTextWidth(lista[i][0]) + 3;
+    if (cx + w > x + larghezza && cx > x) {
+      cx = x;
+      righe = righe + 1;
+    }
+    if (disegna) {
+      var ry = y + (righe - 1) * 4.6;
+      doc.setFillColor(lista[i][2][0], lista[i][2][1], lista[i][2][2]);
+      doc.roundedRect(cx, ry, w, 3.8, 1.9, 1.9, "F");
+      doc.setTextColor(lista[i][1][0], lista[i][1][1], lista[i][1][2]);
+      doc.text(lista[i][0], cx + 1.5, ry + 2.7);
+    }
+    cx = cx + w + 1.5;
+  }
+  return righe;
+}
+
+// disegna (o misura) la scheda di un esame e restituisce la sua altezza
+function cartaPdf(doc, esame, x, y, larghezza, disegna) {
+  var interno = larghezza - 8;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  var nome = doc.splitTextToSize(pulisciTesto(esame.nome), interno - 12);
+  var nota = [];
+  if (dati.note[esame.id]) {
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(7);
+    nota = doc.splitTextToSize(pulisciTesto(dati.note[esame.id]), interno);
+    if (nota.length > 3) {
+      nota = [nota[0], nota[1], nota[2] + " ..."];
+    }
+  }
+  var lista = etichettePdf(esame);
+  var righeEtichette = etichetteInRiga(doc, lista, 0, 0, interno, false);
+  var altezza = 3 + nome.length * 3.6 + 1 + righeEtichette * 4.6 + nota.length * 3 + 1.5;
+  if (!disegna) {
+    return altezza;
+  }
+
+  var col = COLORI_PDF[colore(esame)];
+  doc.setFillColor(col.chiaro[0], col.chiaro[1], col.chiaro[2]);
+  doc.roundedRect(x, y, larghezza, altezza, 2, 2, "F");
+  doc.setFillColor(col.pieno[0], col.pieno[1], col.pieno[2]);
+  doc.rect(x, y, 1.4, altezza, "F");
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(31, 36, 48);
+  doc.text(nome, x + 4, y + 5.2);
+  doc.text(esame.cfu + " CFU", x + larghezza - 3, y + 5.2, { align: "right" });
+
+  var yEtichette = y + 3 + nome.length * 3.6;
+  etichetteInRiga(doc, lista, x + 4, yEtichette, interno, true);
+
+  if (nota.length > 0) {
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(7);
+    doc.setTextColor(75, 85, 99);
+    doc.text(nota, x + 4, yEtichette + righeEtichette * 4.6 + 2.2);
+  }
+  return altezza;
+}
+
+function esamiDelSemestre(anno, sem) {
+  var lista = tuttiGliEsami();
+  var dentro = [];
+  for (var i = 0; i < lista.length; i++) {
+    var semVero = lista[i].sem;
+    if (semVero === "annuale") {
+      semVero = 1;
+    }
+    if (lista[i].anno === anno && semVero === sem && eNelPiano(lista[i])) {
+      dentro.push(lista[i]);
+    }
+  }
+  for (var a = 0; a < dentro.length; a++) {
+    for (var b = a + 1; b < dentro.length; b++) {
+      if (ordine(dentro[b]) < ordine(dentro[a])) {
+        var scambio = dentro[a];
+        dentro[a] = dentro[b];
+        dentro[b] = scambio;
+      }
+    }
+  }
+  return dentro;
+}
+
+// una colonna (un semestre): titolo e schede; restituisce dove finisce
+function semestrePdf(doc, anno, sem, x, y, larghezza, disegna) {
+  var esami = esamiDelSemestre(anno, sem);
+  var cfu = 0;
+  var fatti = 0;
+  for (var i = 0; i < esami.length; i++) {
+    cfu = cfu + esami[i].cfu;
+    if (superato(esami[i])) {
+      fatti = fatti + esami[i].cfu;
+    }
+  }
+  if (disegna) {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(55, 65, 81);
+    doc.text(sem + "° semestre", x, y + 3.5);
+    var testoCfu = cfu + " CFU";
+    if (fatti > 0) {
+      testoCfu = "fatti " + fatti + " su " + cfu + " CFU";
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(107, 114, 128);
+    doc.text(testoCfu, x + larghezza, y + 3.5, { align: "right" });
+  }
+  var cy = y + 6;
+  if (esami.length === 0 && disegna) {
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(8);
+    doc.setTextColor(107, 114, 128);
+    doc.text("Nessun esame", x, cy + 3);
+  }
+  if (esami.length === 0) {
+    cy = cy + 5;
+  }
+  for (var j = 0; j < esami.length; j++) {
+    var h = cartaPdf(doc, esami[j], x, cy, larghezza, disegna);
+    cy = cy + h + 2;
+  }
+  return cy;
+}
+
+function creaPdf() {
+  var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
+  var margine = 12;
+  var larghezzaPagina = 210;
+  var altezzaPagina = 297;
+  var colonna = (larghezzaPagina - 2 * margine - 6) / 2;
   var oggi = new Date();
-  var giorno = oggi.toLocaleDateString("it-IT");
-  document.getElementById("data-stampa").textContent = "Piano di studi aggiornato al " + giorno + " · Data Science, Sapienza";
-  var titoloVero = document.title;
-  // il titolo diventa il nome del file PDF
-  document.title = "Piano di studi " + oggi.toISOString().substring(0, 10);
-  window.print();
-  document.title = titoloVero;
+
+  // titolo
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.setTextColor(31, 36, 48);
+  doc.text("Il mio piano di studi", margine, 20);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(107, 114, 128);
+  doc.text("Laurea magistrale in Data Science · Sapienza · coorte 2026/2027", margine, 25.5);
+  doc.text("Aggiornato al " + oggi.toLocaleDateString("it-IT"), larghezzaPagina - margine, 20, { align: "right" });
+
+  // numeri
+  var lista = tuttiGliEsami();
+  var totale = 0;
+  for (var i = 0; i < lista.length; i++) {
+    if (eNelPiano(lista[i])) {
+      totale = totale + lista[i].cfu;
+    }
+  }
+  var v = calcolaVoti();
+  var media = "-";
+  var mediaPesata = "-";
+  var base = "-";
+  if (v.esami > 0) {
+    media = scriviNumero(v.media);
+    mediaPesata = scriviNumero(v.mediaPesata);
+    base = scriviNumero(v.base);
+  }
+  var caselle = [
+    ["CFU nel piano", totale + " / 120"],
+    ["CFU fatti", String(v.cfuFatti)],
+    ["Media", media],
+    ["Media pesata", mediaPesata],
+    ["Base in 110", base]
+  ];
+  var larghezzaCasella = (larghezzaPagina - 2 * margine - 4 * 3) / 5;
+  for (var k = 0; k < caselle.length; k++) {
+    var cx = margine + k * (larghezzaCasella + 3);
+    doc.setFillColor(246, 247, 251);
+    doc.roundedRect(cx, 30, larghezzaCasella, 12, 2, 2, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.setTextColor(31, 36, 48);
+    doc.text(caselle[k][1], cx + larghezzaCasella / 2, 36, { align: "center" });
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.setTextColor(107, 114, 128);
+    doc.text(caselle[k][0], cx + larghezzaCasella / 2, 40, { align: "center" });
+  }
+
+  // regole
+  var regole = [["Obbligatori", 1, 1]];
+  for (var g = 0; g < GRUPPI.length; g++) {
+    regole.push(["Gruppo " + GRUPPI[g].tipo, scelteNelGruppo(GRUPPI[g].tipo), GRUPPI[g].quanti]);
+  }
+  regole.push(["Scelta libera (CFU)", cfuLiberi(), CFU_LIBERI]);
+  var rx = margine;
+  doc.setFontSize(7.5);
+  for (var r = 0; r < regole.length; r++) {
+    var testo = regole[r][0] + ": ok";
+    var sfondo = [231, 246, 238];
+    var scritta = [35, 147, 90];
+    if (regole[r][1] !== regole[r][2]) {
+      testo = regole[r][0] + ": " + regole[r][1] + " su " + regole[r][2];
+      sfondo = [253, 245, 230];
+      scritta = [183, 121, 31];
+    }
+    doc.setFont("helvetica", "bold");
+    var w = doc.getTextWidth(testo) + 4;
+    doc.setFillColor(sfondo[0], sfondo[1], sfondo[2]);
+    doc.roundedRect(rx, 45, w, 5, 2.5, 2.5, "F");
+    doc.setTextColor(scritta[0], scritta[1], scritta[2]);
+    doc.text(testo, rx + 2, 48.4);
+    rx = rx + w + 2;
+  }
+
+  // legenda
+  var legenda = [["Obbligatori", "rosso"], ["A scelta (gruppi)", "verde"], ["Scelta libera", "viola"]];
+  var lx = margine;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  for (var l = 0; l < legenda.length; l++) {
+    var colL = COLORI_PDF[legenda[l][1]].pieno;
+    doc.setFillColor(colL[0], colL[1], colL[2]);
+    doc.roundedRect(lx, 52.6, 3, 3, 0.8, 0.8, "F");
+    doc.setTextColor(107, 114, 128);
+    doc.text(legenda[l][0], lx + 4.5, 55.2);
+    lx = lx + doc.getTextWidth(legenda[l][0]) + 10;
+  }
+
+  // i due anni
+  var y = 62;
+  for (var anno = 1; anno <= 2; anno++) {
+    var x1 = margine;
+    var x2 = margine + colonna + 6;
+    var fine1 = semestrePdf(doc, anno, 1, x1, y + 7, colonna, false);
+    var fine2 = semestrePdf(doc, anno, 2, x2, y + 7, colonna, false);
+    var fine = Math.max(fine1, fine2);
+    if (fine > altezzaPagina - margine && y > 62) {
+      doc.addPage();
+      y = margine + 4;
+      fine = Math.max(semestrePdf(doc, anno, 1, x1, y + 7, colonna, false), semestrePdf(doc, anno, 2, x2, y + 7, colonna, false));
+    }
+    var cfuAnno = 0;
+    for (var s2 = 1; s2 <= 2; s2++) {
+      var esami = esamiDelSemestre(anno, s2);
+      for (var e = 0; e < esami.length; e++) {
+        cfuAnno = cfuAnno + esami[e].cfu;
+      }
+    }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(13);
+    doc.setTextColor(31, 36, 48);
+    doc.text(anno + "° anno", margine, y + 4);
+    var larghezzaTitolo = doc.getTextWidth(anno + "° anno");
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(107, 114, 128);
+    doc.text(cfuAnno + " CFU", margine + larghezzaTitolo + 3, y + 4);
+    semestrePdf(doc, anno, 1, x1, y + 7, colonna, true);
+    semestrePdf(doc, anno, 2, x2, y + 7, colonna, true);
+    y = fine + 5;
+  }
+
+  doc.save("Piano di studi " + oggi.toISOString().substring(0, 10) + ".pdf");
+  avviso("PDF scaricato");
+}
+
+var tempoAvviso = null;
+
+function nascondiAvviso() {
+  document.getElementById("avviso").style.display = "none";
+}
+
+function avviso(testo) {
+  var riquadro = document.getElementById("avviso");
+  riquadro.textContent = testo;
+  riquadro.style.display = "block";
+  clearTimeout(tempoAvviso);
+  tempoAvviso = setTimeout(nascondiAvviso, 3500);
 }
 
 // ------------------------------------------------------------------
@@ -1450,6 +1836,10 @@ function caricaCopiaDelSito() {
   if (localStorage.getItem(CHIAVE) !== null) {
     return;
   }
+  // se il dispositivo è collegato, il piano arriva dalla sincronizzazione
+  if (statoSync.codice) {
+    return;
+  }
   var richiesta = new XMLHttpRequest();
   richiesta.open("GET", "copia.json?v=" + Date.now());
   richiesta.onload = copiaDelSitoArrivata;
@@ -1471,7 +1861,8 @@ function copiaDelSitoArrivata(evento) {
       return;
     }
     dati = completaDati(letti);
-    salvaDati();
+    dati.aggiornato = 0;
+    salvaInLocale();
     disegnaTutto();
   } catch (errore) {
     return;
@@ -1518,8 +1909,271 @@ function copiaLetta(evento) {
   }
 }
 
+// ------------------------------------------------------------------
+// Sincronizzazione tra PC e telefono (Supabase)
+// Il piano sta sul server sotto un codice segreto di 16 caratteri.
+// Ogni dispositivo collegato manda le sue modifiche e prende quelle nuove:
+// vince sempre la versione modificata per ultima.
+// ------------------------------------------------------------------
+var SUPABASE_INDIRIZZO = "https://wnmnjggwifyxwajfvdfq.supabase.co";
+var SUPABASE_CHIAVE = "sb_publishable_-ZAsPBn82loDdjimCd6Sww_EIjVccaY";
+var CHIAVE_SYNC = "piano_di_studi_sync";
+var LETTERE_CODICE = "abcdefghjkmnpqrstuvwxyz23456789";
+var OGNI_QUANTO = 30000;
+
+var statoSync = { codice: null, ultimo: null, errore: false, inCorso: false, ancora: false };
+var tempoInvio = null;
+
+function caricaCodice() {
+  var codice = localStorage.getItem(CHIAVE_SYNC);
+  if (codice) {
+    statoSync.codice = codice;
+  }
+}
+
+async function chiamaSupabase(funzione, parametri) {
+  var risposta = await fetch(SUPABASE_INDIRIZZO + "/rest/v1/rpc/" + funzione, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": SUPABASE_CHIAVE },
+    body: JSON.stringify(parametri),
+    cache: "no-store"
+  });
+  if (!risposta.ok) {
+    throw new Error("Supabase ha risposto " + risposta.status);
+  }
+  return await risposta.json();
+}
+
+// mentre scrivi in una finestra non cambio il piano sotto i tuoi occhi
+function staiScrivendo() {
+  if (document.getElementById("finestra-esame").open) {
+    return true;
+  }
+  if (document.getElementById("finestra-nuova").open) {
+    return true;
+  }
+  return false;
+}
+
+function prendiDalServer(datiServer, aggiornato) {
+  dati = completaDati(datiServer);
+  dati.aggiornato = aggiornato;
+  salvaInLocale();
+  disegnaTutto();
+}
+
+async function inviaAlServer() {
+  var risposta = await chiamaSupabase("salva_piano", {
+    p_codice: statoSync.codice,
+    p_dati: dati,
+    p_aggiornato: dati.aggiornato
+  });
+  if (!risposta.salvato && risposta.aggiornato > dati.aggiornato) {
+    prendiDalServer(risposta.dati, risposta.aggiornato);
+  }
+}
+
+async function sincronizza() {
+  if (!statoSync.codice) {
+    return;
+  }
+  if (statoSync.inCorso) {
+    statoSync.ancora = true;
+    return;
+  }
+  if (staiScrivendo()) {
+    return;
+  }
+  statoSync.inCorso = true;
+  try {
+    var server = await chiamaSupabase("leggi_piano", { p_codice: statoSync.codice });
+    if (server && server.aggiornato > dati.aggiornato) {
+      if (!staiScrivendo()) {
+        prendiDalServer(server.dati, server.aggiornato);
+      }
+    } else if (!server || dati.aggiornato > server.aggiornato) {
+      await inviaAlServer();
+    }
+    statoSync.ultimo = new Date();
+    statoSync.errore = false;
+  } catch (errore) {
+    statoSync.errore = true;
+  }
+  statoSync.inCorso = false;
+  aggiornaBottoneSync();
+  if (document.getElementById("finestra-sync").open) {
+    disegnaSync();
+  }
+  if (statoSync.ancora) {
+    statoSync.ancora = false;
+    sincronizza();
+  }
+}
+
+// dopo una modifica aspetto un attimo, così più modifiche vicine partono insieme
+function programmaInvio() {
+  if (!statoSync.codice) {
+    return;
+  }
+  clearTimeout(tempoInvio);
+  tempoInvio = setTimeout(sincronizza, 1500);
+}
+
+function sincronizzaSeVisibile() {
+  if (document.visibilityState === "visible") {
+    sincronizza();
+  }
+}
+
+function aggiornaBottoneSync() {
+  var bottone = document.getElementById("bottone-sync");
+  bottone.classList.remove("sync-ok");
+  bottone.classList.remove("sync-errore");
+  if (!statoSync.codice) {
+    bottone.textContent = "☁ Sincronizza";
+  } else if (statoSync.errore) {
+    bottone.textContent = "⚠ Non sincronizzato";
+    bottone.classList.add("sync-errore");
+  } else if (statoSync.ultimo) {
+    bottone.textContent = "☁ Sincronizzato";
+    bottone.classList.add("sync-ok");
+  } else {
+    bottone.textContent = "☁ Sincronizzo...";
+  }
+}
+
+// ---------- codice ----------
+function nuovoCodice() {
+  var numeri = new Uint32Array(16);
+  crypto.getRandomValues(numeri);
+  var codice = "";
+  for (var i = 0; i < numeri.length; i++) {
+    codice = codice + LETTERE_CODICE.charAt(numeri[i] % LETTERE_CODICE.length);
+  }
+  return codice;
+}
+
+function codiceInGruppi(codice) {
+  return codice.substring(0, 4) + "-" + codice.substring(4, 8) + "-" + codice.substring(8, 12) + "-" + codice.substring(12, 16);
+}
+
+// tiene solo lettere e numeri, in minuscolo (trattini e spazi si possono scrivere o no)
+function pulisciCodice(testo) {
+  var pulito = "";
+  var minuscolo = testo.toLowerCase();
+  for (var i = 0; i < minuscolo.length; i++) {
+    var c = minuscolo.charAt(i);
+    if ((c >= "a" && c <= "z") || (c >= "0" && c <= "9")) {
+      pulito = pulito + c;
+    }
+  }
+  return pulito;
+}
+
+// ---------- finestra ----------
+function apriSincronizzazione() {
+  disegnaSync();
+  document.getElementById("finestra-sync").showModal();
+}
+
+function disegnaSync() {
+  var html = "";
+  if (statoSync.codice) {
+    var stato = "In attesa della prima sincronizzazione...";
+    if (statoSync.errore) {
+      stato = "⚠ Ora non riesco a sincronizzare (sei offline?). Le modifiche restano qui e partono appena torna la connessione.";
+    } else if (statoSync.ultimo) {
+      stato = "✓ Sincronizzato alle " + statoSync.ultimo.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    }
+    html = '<div class="info">Il codice di questo piano:</div>' +
+      '<div class="codice-grande">' + codiceInGruppi(statoSync.codice) + '</div>' +
+      '<div class="info">' + stato + '</div>' +
+      '<div class="riquadro"><b style="display:block;margin-top:8px">Per collegare l\'altro dispositivo</b>' +
+      '<ol class="passi"><li>apri il piano di studi sull\'altro dispositivo;</li>' +
+      '<li>premi <b>☁ Sincronizza</b>;</li>' +
+      '<li>scrivi questo codice in «Ho già un codice» e premi <b>Collega</b>.</li></ol></div>' +
+      '<div class="info" style="margin-top:12px">Tieni il codice per te: chi lo conosce può vedere e cambiare il piano.</div>' +
+      '<button class="bottone pericolo" style="margin-top:12px" onclick="scollega()">Scollega questo dispositivo</button>';
+  } else {
+    html = '<div class="riquadro"><b style="display:block;margin-top:8px">Primo dispositivo</b>' +
+      '<div class="info" style="margin:4px 0 8px">Crea il codice qui, poi lo scrivi sull\'altro dispositivo.</div>' +
+      '<button class="bottone pieno" onclick="creaCodice()">Crea un codice</button></div>' +
+      '<div class="riquadro"><b style="display:block;margin-top:8px">Ho già un codice</b>' +
+      '<div class="info" style="margin:4px 0 8px">L\'hai creato sull\'altro dispositivo. Il piano più recente dei due prende il posto dell\'altro.</div>' +
+      '<input type="text" id="fs-codice" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="none" spellcheck="false">' +
+      '<button class="bottone pieno" style="margin-top:8px" onclick="collegaCodice()">Collega</button>' +
+      '<div id="fs-messaggio"></div></div>';
+  }
+  document.getElementById("fs-corpo").innerHTML = html;
+}
+
+async function creaCodice() {
+  statoSync.codice = nuovoCodice();
+  statoSync.ultimo = null;
+  localStorage.setItem(CHIAVE_SYNC, statoSync.codice);
+  // il piano di questo dispositivo diventa quello di partenza
+  if (!dati.aggiornato) {
+    dati.aggiornato = Date.now();
+    salvaInLocale();
+  }
+  aggiornaBottoneSync();
+  disegnaSync();
+  await sincronizza();
+}
+
+async function collegaCodice() {
+  var messaggio = document.getElementById("fs-messaggio");
+  var codice = pulisciCodice(document.getElementById("fs-codice").value);
+  if (codice.length !== 16) {
+    messaggio.textContent = "Il codice ha 16 caratteri (senza contare i trattini): ne ho letti " + codice.length + ".";
+    return;
+  }
+  messaggio.textContent = "Controllo il codice...";
+  var server = null;
+  try {
+    server = await chiamaSupabase("leggi_piano", { p_codice: codice });
+  } catch (errore) {
+    messaggio.textContent = "Non riesco a collegarmi: controlla la connessione e riprova.";
+    return;
+  }
+  if (!server) {
+    messaggio.textContent = "Codice non trovato: controlla di averlo scritto bene.";
+    return;
+  }
+  statoSync.codice = codice;
+  localStorage.setItem(CHIAVE_SYNC, codice);
+  if (server.aggiornato >= dati.aggiornato) {
+    prendiDalServer(server.dati, server.aggiornato);
+    statoSync.ultimo = new Date();
+    statoSync.errore = false;
+    avviso("Collegato: ora vedi il piano dell'altro dispositivo");
+  } else {
+    await sincronizza();
+    avviso("Collegato: il piano di questo dispositivo era il più recente");
+  }
+  aggiornaBottoneSync();
+  disegnaSync();
+}
+
+function scollega() {
+  localStorage.removeItem(CHIAVE_SYNC);
+  statoSync.codice = null;
+  statoSync.ultimo = null;
+  statoSync.errore = false;
+  aggiornaBottoneSync();
+  disegnaSync();
+  avviso("Dispositivo scollegato: il piano resta qui, ma non si aggiorna più");
+}
+
+// ---------- avvio ----------
+caricaCodice();
 disegnaTutto();
+aggiornaBottoneSync();
 caricaCopiaDelSito();
+sincronizza();
+setInterval(sincronizzaSeVisibile, OGNI_QUANTO);
+document.addEventListener("visibilitychange", sincronizzaSeVisibile);
+window.addEventListener("focus", sincronizza);
 </script>
 </body>
 </html>
