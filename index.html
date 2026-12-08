@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Piano di studi - Data Science</title>
+<title>Piano di studi Sapienza</title>
 <link rel="icon" type="image/png" href="icona.png">
 <link rel="apple-touch-icon" href="icona-192.png">
 <link rel="manifest" href="manifest.json">
@@ -312,6 +312,60 @@
   .avviso { font-size: 12.5px; background: var(--giallo-chiaro); border-radius: 8px; padding: 7px 10px; margin-top: 8px; }
 
   .schede-telefono { display: none; }
+
+  /* scelta del corso */
+  #scelta-corso {
+    position: fixed;
+    inset: 0;
+    background: var(--sfondo);
+    z-index: 20;
+    overflow-y: auto;
+    display: none;
+    padding: 30px 18px 40px;
+  }
+  #scelta-corso.aperta { display: block; }
+  .scelta-dentro { max-width: 760px; margin: 0 auto; }
+  .scelta-dentro h1 { font-size: 26px; margin-bottom: 6px; }
+  .scelta-laurea { margin: 22px 0 8px; font-size: 13px; font-weight: 700; color: var(--grigio); text-transform: uppercase; letter-spacing: .04em; }
+  .scelte { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .scelta {
+    text-align: left;
+    background: var(--carta);
+    border: 1px solid var(--linea);
+    border-left: 5px solid var(--blu);
+    border-radius: 12px;
+    padding: 14px 14px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--testo);
+  }
+  .scelta:hover { box-shadow: 0 3px 12px rgba(30, 40, 70, .08); transform: translateY(-1px); }
+  .scelta b { display: block; font-size: 16px; }
+  .scelta span { display: block; font-size: 12.5px; color: var(--grigio); margin-top: 3px; }
+  .scelta.attuale { border-left-color: var(--verde); background: var(--verde-chiaro); }
+  .link-piccolo { background: none; border: none; color: var(--blu); cursor: pointer; font: inherit; font-size: 13px; padding: 0; text-decoration: underline; }
+  .avviso-corso { font-size: 12.5px; background: var(--giallo-chiaro); border: 1px solid #f0dbb4; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+
+  /* esami degli altri corsi nella scelta libera */
+  .elenco-liberi { max-height: 240px; overflow-y: auto; border: 1px solid var(--linea); border-radius: 10px; margin-top: 6px; }
+  .libero {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-bottom: 1px solid var(--linea);
+    padding: 8px 10px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--testo);
+  }
+  .libero:hover { background: var(--viola-chiaro); }
+  .libero b { font-size: 13.5px; font-weight: 600; }
+  .libero span { display: block; font-size: 12px; color: var(--grigio); }
+  .libero.scelto { background: var(--viola-chiaro); }
+  .separatore { display: flex; align-items: center; gap: 10px; color: var(--grigio); font-size: 12.5px; margin: 14px 0 4px; }
+  .separatore::before, .separatore::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
   .bottone.sync-ok { color: #1f7a4a; border-color: #bfe5cf; background: var(--verde-chiaro); }
   .bottone.sync-errore { color: #9a5b00; border-color: #f0dbb4; background: var(--giallo-chiaro); }
   .codice-grande {
@@ -436,7 +490,7 @@
   <div class="riga-testata">
     <div>
       <h1>Il mio piano di studi</h1>
-      <div class="sottotitolo">Laurea magistrale in Data Science · Sapienza · coorte 2026/2027</div>
+      <div class="sottotitolo"><span id="sottotitolo"></span> · <button class="link-piccolo" onclick="mostraSceltaCorso(true)">cambia corso</button></div>
     </div>
     <div class="voti" id="voti"></div>
     <div class="totale">
@@ -454,8 +508,8 @@
   </div>
   <div class="legenda">
     <span><i class="pallino" style="background:var(--rosso)"></i> Obbligatori</span>
-    <span><i class="pallino" style="background:var(--verde)"></i> A scelta (gruppi A, B, C, D)</span>
-    <span><i class="pallino" style="background:var(--viola)"></i> Scelta libera (12 CFU, qualsiasi esame della Sapienza)</span>
+    <span><i class="pallino" style="background:var(--verde)"></i> A scelta (gruppi)</span>
+    <span><i class="pallino" style="background:var(--viola)"></i> <em style="font-style:normal">Scelta libera (<i id="legenda-liberi" style="font-style:normal">12</i> CFU, qualsiasi esame della Sapienza)</em></span>
     <span>✓ esame superato</span>
     <span><span style="color:#e3a008">★</span> consigliato dagli amici</span>
     <span>Clicca su una materia per note, voto e consigli</span>
@@ -473,6 +527,7 @@
   <section id="parte-piano">
     <div class="pannello">
       <h2>Regole del piano</h2>
+      <div id="avviso-corso"></div>
       <div class="regole" id="regole"></div>
     </div>
     <div id="piano"></div>
@@ -487,12 +542,24 @@
 </nav>
 
 <footer>
-  Esami, CFU, anno e semestre presi dal catalogo ufficiale Sapienza, corso 33519, coorte 2026/2027
-  (<a href="https://corsidilaurea.uniroma1.it/it/timeview/2026/33519/attendance/lessons-plan" target="_blank">Insegnamenti</a>);
-  gruppi e regole dalle «Study plan guidelines» del corso
-  (<a href="https://corsidilaurea.uniroma1.it/it/timeview/2026/33519/attendance/instructions" target="_blank">Come compilare il piano di studi</a>).
-  I dati restano salvati in questo browser: usa «Salva copia» per tenerne una copia.
+  <span id="fonti"></span>
+  I dati restano salvati in questo browser: usa «☁ Sincronizza» per averli anche sull'altro dispositivo.
 </footer>
+
+<!-- scelta del corso (al primo avvio e con «cambia corso») -->
+<div id="scelta-corso">
+  <div class="scelta-dentro">
+    <h1>Qual è il tuo corso?</h1>
+    <div class="info">Lauree magistrali della Sapienza, iscritti nel 2026/2027. Puoi cambiarlo quando vuoi.</div>
+    <div id="elenco-corsi"></div>
+    <div class="riquadro" style="margin-top:22px">
+      <b style="display:block;margin-top:8px">Hai già il piano su un altro dispositivo?</b>
+      <div class="info" style="margin:4px 0 8px">Collegalo con il codice di sincronizzazione: il piano arriva da solo, con il suo corso.</div>
+      <button class="bottone" onclick="apriSincronizzazione()">☁ Ho un codice</button>
+    </div>
+    <button class="bottone" id="annulla-scelta" style="margin-top:16px" onclick="chiudiSceltaCorso()">Annulla</button>
+  </div>
+</div>
 
 <!-- finestra di una materia -->
 <dialog id="finestra-esame">
@@ -531,9 +598,13 @@
 <dialog id="finestra-nuova">
   <div class="finestra-testa">
     <h3>Aggiungi una materia</h3>
-    <div class="info">Va nei 12 CFU a scelta libera (in viola). Può essere un esame di qualsiasi corso della Sapienza.</div>
+    <div class="info">Va nei <span id="fn-liberi">12</span> CFU a scelta libera (in viola). Può essere un esame di qualsiasi corso della Sapienza.</div>
   </div>
   <div class="finestra-corpo">
+    <label for="fn-cerca">Scegli un esame degli altri corsi</label>
+    <input type="text" id="fn-cerca" placeholder="Cerca per nome..." oninput="disegnaElencoLiberi()" autocomplete="off">
+    <div class="elenco-liberi" id="fn-elenco"></div>
+    <div class="separatore">oppure scrivila tu</div>
     <label for="fn-nome">Nome della materia</label>
     <input type="text" id="fn-nome" placeholder="Es. Machine Learning for Finance">
     <div class="due">
@@ -559,68 +630,42 @@
   </div>
 </dialog>
 
+<script src="corsi.js?v=1"></script>
 <script>
 // ------------------------------------------------------------------
-// Esami del corso (catalogo Sapienza 2026/2027, corso 33519)
-// tipo: "obbligatorio", "A", "B", "C", "D"
-// sem: 1, 2 oppure "annuale"
+// Il corso scelto: i dati di tutti i corsi sono in corsi.js (CORSI)
 // ------------------------------------------------------------------
-var ESAMI = [
-  // obbligatori (39 CFU)
-  { id: "10628014", nome: "Algorithmic Methods of Data Mining and Laboratory", cfu: 9, anno: 1, sem: 1, tipo: "obbligatorio" },
-  { id: "10629400", nome: "Fundamentals of Data Science", cfu: 9, anno: 1, sem: 1, tipo: "obbligatorio" },
-  { id: "10631198", nome: "Fundamentals of Statistical Learning", cfu: 12, anno: 1, sem: "annuale", tipo: "obbligatorio" },
-  { id: "10629278", nome: "Fundamentals of Networking and Signal Processing", cfu: 9, anno: 1, sem: 2, tipo: "obbligatorio" },
-
-  // gruppo A: uno a scelta (6 CFU)
-  { id: "10628766", nome: "Optimization Methods for Data Science", cfu: 6, anno: 1, sem: 1, tipo: "A" },
-  { id: "10627257", nome: "Stochastic Processes for Data Science", cfu: 6, anno: 1, sem: 2, tipo: "A" },
-  { id: "10629145", nome: "Statistical Machine Learning", cfu: 6, anno: 1, sem: 2, tipo: "A" },
-
-  // gruppo B: tre a scelta (18 CFU)
-  { id: "10632153", nome: "Data Management for Data Science", cfu: 6, anno: 1, sem: 2, tipo: "B" },
-  { id: "10626985", nome: "Cloud Computing", cfu: 6, anno: 1, sem: 2, tipo: "B" },
-  { id: "10629620", nome: "Natural Language Processing and Text Mining", cfu: 6, anno: 1, sem: 2, tipo: "B" },
-  { id: "1047214", nome: "Data Privacy and Security", cfu: 6, anno: 2, sem: 1, tipo: "B" },
-  { id: "10621189", nome: "Advanced Machine Learning and Computer Vision", cfu: 6, anno: 2, sem: 1, tipo: "B" },
-  { id: "10621190", nome: "Network Science and Complex Systems", cfu: 6, anno: 2, sem: 1, tipo: "B" },
-  { id: "1044406", nome: "Big Data Computing", cfu: 6, anno: 2, sem: 1, tipo: "B" },
-  { id: "10610252", nome: "Signal Processing for Machine Learning", cfu: 6, anno: 2, sem: 1, tipo: "B" },
-  { id: "10621435", nome: "Smart Environments and Cyber Physical Spaces", cfu: 6, anno: 2, sem: 2, tipo: "B" },
-  { id: "10616533", nome: "Graph Mining and Applications", cfu: 6, anno: 2, sem: 2, tipo: "B" },
-  { id: "10616532", nome: "Economics and Computation", cfu: 6, anno: 2, sem: 2, tipo: "B", lingua: "in italiano" },
-
-  // gruppo C: uno a scelta (6 CFU)
-  { id: "10626986", nome: "Quantitative Models for Economic Analysis and Management", cfu: 6, anno: 1, sem: 2, tipo: "C" },
-  { id: "10629042", nome: "Data Driven Economics", cfu: 6, anno: 1, sem: 2, tipo: "C" },
-
-  // gruppo D: due a scelta (12 CFU)
-  { id: "10593052", nome: "Bioinformatics and Network Medicine", cfu: 6, anno: 2, sem: 1, tipo: "D" },
-  { id: "1056085", nome: "Big Data for Official Statistics", cfu: 6, anno: 2, sem: 1, tipo: "D" },
-  { id: "10593053", nome: "Digital Epidemiology and Precision Medicine", cfu: 6, anno: 2, sem: 1, tipo: "D" },
-  { id: "10621175", nome: "Neural Networks for Data Science", cfu: 6, anno: 2, sem: 1, tipo: "D" },
-  { id: "10621659", nome: "Economics of Network Industries", cfu: 6, anno: 2, sem: 2, tipo: "D" },
-  { id: "1047218", nome: "Earth Observation Data Analysis", cfu: 6, anno: 2, sem: 2, tipo: "D" },
-  { id: "10589730", nome: "Geomatics and Geoinformation", cfu: 6, anno: 2, sem: 2, tipo: "D" },
-  { id: "1047222", nome: "Efficiency and Productivity Analysis", cfu: 6, anno: 2, sem: 2, tipo: "D" },
-  { id: "10621177", nome: "European Data Law in a Global Digital Economy", cfu: 6, anno: 2, sem: 2, tipo: "D",
-    dubbio: "Nel documento delle regole il gruppo D ha un esame di diritto (Intellectual property, competition and data protection law): nel catalogo 2026 al suo posto c'è questo. Il gruppo è da confermare." },
-  { id: "10621176", nome: "Generative Models for Audio", cfu: 6, anno: 2, sem: 2, tipo: "D",
-    dubbio: "È nel catalogo 2026 ma non nel documento delle regole: l'ho messo nel gruppo D come Neural Networks for Data Science (stesso settore). Il gruppo è da confermare." },
-
-  // attività finali (obbligatorie)
-  { id: "AAF2607", nome: "Additional Skills for Career Development (AAF)", cfu: 3, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true },
-  { id: "AAF2606", nome: "Final Exam - Tesi", cfu: 24, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true }
-];
-
-var GRUPPI = [
-  { tipo: "A", quanti: 1, testo: "Scegline 1 (6 CFU)" },
-  { tipo: "B", quanti: 3, testo: "Scegline 3 (18 CFU)" },
-  { tipo: "C", quanti: 1, testo: "Scegline 1 (6 CFU)" },
-  { tipo: "D", quanti: 2, testo: "Scegline 2 (12 CFU)" }
-];
-
+var CORSO = null;
+var ESAMI = [];
+var GRUPPI = [];
 var CFU_LIBERI = 12;
+
+function trovaCorso(id) {
+  for (var i = 0; i < CORSI.length; i++) {
+    if (CORSI[i].id === id) {
+      return CORSI[i];
+    }
+  }
+  return null;
+}
+
+function impostaCorso(id) {
+  CORSO = trovaCorso(id);
+  if (!CORSO) {
+    CORSO = CORSI[0];
+  }
+  ESAMI = CORSO.esami;
+  GRUPPI = CORSO.gruppi;
+  CFU_LIBERI = CORSO.cfuLiberi;
+}
+
+function nomeCorso(corso) {
+  if (corso.laurea === corso.nome) {
+    return corso.nome;
+  }
+  return corso.laurea + " – " + corso.nome;
+}
+
 var CHIAVE = "piano_di_studi_dati";
 
 // ------------------------------------------------------------------
@@ -632,7 +677,7 @@ var CHIAVE = "piano_di_studi_dati";
 //   consigli: { id: { da: "Marco" } }           esami consigliati dagli amici
 // ------------------------------------------------------------------
 function datiVuoti() {
-  return { versione: 2, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {} };
+  return { versione: 3, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {} };
 }
 
 // i dati vecchi non hanno esiti e consigli: li aggiungo vuoti
@@ -644,6 +689,8 @@ function completaDati(letti) {
   if (!letti.esiti) { letti.esiti = vuoti.esiti; }
   if (!letti.consigli) { letti.consigli = vuoti.consigli; }
   if (!letti.aggiornato) { letti.aggiornato = 0; }
+  // i piani fatti prima della scelta del corso sono di Data Science
+  if (letti.corso === undefined) { letti.corso = "ds"; }
   return letti;
 }
 
@@ -764,23 +811,45 @@ function testoSemestre(esame) {
   return esame.anno + "° anno, " + esame.sem + "° sem";
 }
 
-function scelteNelGruppo(tipo) {
-  var conta = 0;
+// CFU già scelti in un gruppo
+function cfuNelGruppo(tipo) {
+  var somma = 0;
   for (var i = 0; i < ESAMI.length; i++) {
     if (ESAMI[i].tipo === tipo && dati.scelti[ESAMI[i].id] === "gruppo") {
+      somma = somma + ESAMI[i].cfu;
+    }
+  }
+  return somma;
+}
+
+// CFU da scegliere in un gruppo
+function cfuDelGruppo(tipo) {
+  for (var i = 0; i < GRUPPI.length; i++) {
+    if (GRUPPI[i].tipo === tipo) {
+      return GRUPPI[i].cfu;
+    }
+  }
+  return 0;
+}
+
+function cfuObbligatori() {
+  var somma = 0;
+  for (var i = 0; i < ESAMI.length; i++) {
+    if (ESAMI[i].tipo === "obbligatorio") {
+      somma = somma + ESAMI[i].cfu;
+    }
+  }
+  return somma;
+}
+
+function quantiObbligatori() {
+  var conta = 0;
+  for (var i = 0; i < ESAMI.length; i++) {
+    if (ESAMI[i].tipo === "obbligatorio") {
       conta = conta + 1;
     }
   }
   return conta;
-}
-
-function quantiNelGruppo(tipo) {
-  for (var i = 0; i < GRUPPI.length; i++) {
-    if (GRUPPI[i].tipo === tipo) {
-      return GRUPPI[i].quanti;
-    }
-  }
-  return 0;
 }
 
 function cfuLiberi() {
@@ -886,7 +955,7 @@ function aggiungiAlPiano(id) {
   var esame = trovaEsame(id);
   if (esame.tipo === "mio") {
     trovaMio(id).nelPiano = true;
-  } else if (scelteNelGruppo(esame.tipo) < quantiNelGruppo(esame.tipo)) {
+  } else if (cfuNelGruppo(esame.tipo) + esame.cfu <= cfuDelGruppo(esame.tipo)) {
     dati.scelti[id] = "gruppo";
   } else {
     // il gruppo è già pieno: l'esame va nella scelta libera
@@ -990,7 +1059,7 @@ function disegnaCatalogo() {
       obbligatori.push(ESAMI[i]);
     }
   }
-  html = html + sezioneCatalogo("Obbligatori", "var(--rosso)", "Sono già tutti nel piano (66 CFU con tesi e AAF)", obbligatori, filtro, "");
+  html = html + sezioneCatalogo("Obbligatori", "var(--rosso)", "Sono già tutti nel piano (" + cfuObbligatori() + " CFU)", obbligatori, filtro, "");
 
   for (var g = 0; g < GRUPPI.length; g++) {
     var delGruppo = [];
@@ -999,7 +1068,7 @@ function disegnaCatalogo() {
         delGruppo.push(ESAMI[k]);
       }
     }
-    var regola = GRUPPI[g].testo + " · scelti " + scelteNelGruppo(GRUPPI[g].tipo) + " su " + GRUPPI[g].quanti;
+    var regola = GRUPPI[g].testo + " · scelti " + cfuNelGruppo(GRUPPI[g].tipo) + " su " + GRUPPI[g].cfu + " CFU";
     html = html + sezioneCatalogo("Gruppo " + GRUPPI[g].tipo, "var(--verde)", regola, delGruppo, filtro, "");
   }
 
@@ -1010,7 +1079,7 @@ function disegnaCatalogo() {
       miei.push(lista[m]);
     }
   }
-  var testoLibera = "12 CFU tra tutti gli esami della Sapienza. Puoi aggiungere materie tue, oppure un esame dei gruppi in più: va qui da solo.";
+  var testoLibera = CFU_LIBERI + " CFU tra tutti gli esami della Sapienza. Puoi aggiungere materie tue, oppure un esame dei gruppi in più: va qui da solo.";
   var bottoneNuova = "";
   if (filtro === "" && !document.getElementById("solo-consigliati").checked) {
     bottoneNuova = '<button class="bottone" style="width:100%;margin-top:4px" onclick="apriNuovaMateria()">+ Aggiungi una materia</button>';
@@ -1040,11 +1109,11 @@ function casellaRegola(titolo, valore, obiettivo, testo) {
 }
 
 function disegnaRegole() {
-  var html = casellaRegola("Obbligatori", 1, 1, "4 esami, 39 CFU + AAF e tesi");
+  var html = casellaRegola("Obbligatori", 1, 1, quantiObbligatori() + " esami, " + cfuObbligatori() + " CFU");
   for (var i = 0; i < GRUPPI.length; i++) {
-    html = html + casellaRegola("Gruppo " + GRUPPI[i].tipo, scelteNelGruppo(GRUPPI[i].tipo), GRUPPI[i].quanti, GRUPPI[i].testo);
+    html = html + casellaRegola("Gruppo " + GRUPPI[i].tipo, cfuNelGruppo(GRUPPI[i].tipo), GRUPPI[i].cfu, GRUPPI[i].testo);
   }
-  html = html + casellaRegola("Scelta libera", cfuLiberi(), CFU_LIBERI, "12 CFU, qualsiasi esame");
+  html = html + casellaRegola("Scelta libera", cfuLiberi(), CFU_LIBERI, CFU_LIBERI + " CFU, qualsiasi esame");
   document.getElementById("regole").innerHTML = html;
 }
 
@@ -1177,6 +1246,12 @@ function disegnaVoti() {
 }
 
 function disegnaTutto() {
+  if (!dati.corso) {
+    mostraSceltaCorso(false);
+    return;
+  }
+  impostaCorso(dati.corso);
+  disegnaTestiCorso();
   disegnaCatalogo();
   disegnaRegole();
   disegnaPiano();
@@ -1421,14 +1496,97 @@ function eliminaMiaMateria() {
 // ------------------------------------------------------------------
 // Nuova materia
 // ------------------------------------------------------------------
+// tutti gli esami degli altri corsi (senza laboratori e prova finale), una volta sola ciascuno
+function esamiDegliAltriCorsi() {
+  var lista = [];
+  var perCodice = {};
+  for (var c = 0; c < CORSI.length; c++) {
+    if (CORSI[c].id === CORSO.id) {
+      continue;
+    }
+    for (var e = 0; e < CORSI[c].esami.length; e++) {
+      var esame = CORSI[c].esami[e];
+      if (esame.id.indexOf("AAF") === 0 || trovaEsame(esame.id)) {
+        continue;
+      }
+      if (perCodice[esame.id]) {
+        perCodice[esame.id].corsi.push(CORSI[c].nome);
+        continue;
+      }
+      var voce = { id: esame.id, nome: esame.nome, cfu: esame.cfu, anno: esame.anno, sem: esame.sem, corsi: [CORSI[c].nome] };
+      perCodice[esame.id] = voce;
+      lista.push(voce);
+    }
+  }
+  // in ordine alfabetico
+  for (var a = 0; a < lista.length; a++) {
+    for (var b = a + 1; b < lista.length; b++) {
+      if (lista[b].nome.toLowerCase() < lista[a].nome.toLowerCase()) {
+        var scambio = lista[a];
+        lista[a] = lista[b];
+        lista[b] = scambio;
+      }
+    }
+  }
+  return lista;
+}
+
+var LIBERI_ALTRI = [];
+var liberoScelto = null;
+
+function disegnaElencoLiberi() {
+  var filtro = document.getElementById("fn-cerca").value.trim().toLowerCase();
+  var html = "";
+  for (var i = 0; i < LIBERI_ALTRI.length; i++) {
+    var voce = LIBERI_ALTRI[i];
+    if (filtro !== "" && voce.nome.toLowerCase().indexOf(filtro) < 0) {
+      continue;
+    }
+    var semestre = voce.sem + "° sem";
+    if (voce.sem === "annuale") {
+      semestre = "annuale";
+    }
+    var classe = "libero";
+    if (liberoScelto === i) {
+      classe = classe + " scelto";
+    }
+    html = html + '<button class="' + classe + '" onclick="scegliLibero(' + i + ')"><b>' + proteggi(voce.nome) + '</b>' +
+      '<span>' + voce.cfu + ' CFU · ' + voce.anno + '° anno, ' + semestre + ' · ' + proteggi(voce.corsi.join(", ")) + '</span></button>';
+  }
+  if (html === "") {
+    html = '<div class="vuoto" style="padding:10px">Nessun esame trovato: scrivilo qui sotto.</div>';
+  }
+  document.getElementById("fn-elenco").innerHTML = html;
+}
+
+// un esame dell'elenco riempie i campi qui sotto: poi basta premere «Aggiungi al piano»
+function scegliLibero(posizione) {
+  var voce = LIBERI_ALTRI[posizione];
+  liberoScelto = posizione;
+  document.getElementById("fn-nome").value = voce.nome;
+  document.getElementById("fn-cfu").value = String(voce.cfu);
+  document.getElementById("fn-anno").value = String(voce.anno);
+  var sem = voce.sem;
+  if (sem === "annuale") {
+    sem = 1;
+  }
+  document.getElementById("fn-sem").value = String(sem);
+  document.getElementById("fn-nota").value = "Dal corso: " + voce.corsi.join(", ") + " (codice " + voce.id + ")";
+  disegnaElencoLiberi();
+}
+
 function apriNuovaMateria() {
+  LIBERI_ALTRI = esamiDegliAltriCorsi();
+  liberoScelto = null;
+  document.getElementById("fn-cerca").value = "";
+  document.getElementById("fn-liberi").textContent = String(CFU_LIBERI);
+  disegnaElencoLiberi();
   document.getElementById("fn-nome").value = "";
   document.getElementById("fn-cfu").value = "6";
   document.getElementById("fn-anno").value = "1";
   document.getElementById("fn-sem").value = "2";
   document.getElementById("fn-nota").value = "";
   document.getElementById("finestra-nuova").showModal();
-  document.getElementById("fn-nome").focus();
 }
 
 function salvaNuovaMateria() {
@@ -1676,7 +1834,7 @@ function creaPdf() {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(107, 114, 128);
-  doc.text("Laurea magistrale in Data Science · Sapienza · coorte 2026/2027", margine, 25.5);
+  doc.text(pulisciTesto(testoSottotitolo()), margine, 25.5);
   doc.text("Aggiornato al " + oggi.toLocaleDateString("it-IT"), larghezzaPagina - margine, 20, { align: "right" });
 
   // numeri
@@ -1721,7 +1879,7 @@ function creaPdf() {
   // regole
   var regole = [["Obbligatori", 1, 1]];
   for (var g = 0; g < GRUPPI.length; g++) {
-    regole.push(["Gruppo " + GRUPPI[g].tipo, scelteNelGruppo(GRUPPI[g].tipo), GRUPPI[g].quanti]);
+    regole.push(["Gruppo " + GRUPPI[g].tipo + " (CFU)", cfuNelGruppo(GRUPPI[g].tipo), GRUPPI[g].cfu]);
   }
   regole.push(["Scelta libera (CFU)", cfuLiberi(), CFU_LIBERI]);
   var rx = margine;
@@ -1826,49 +1984,6 @@ function mostraVista(quale) {
   window.scrollTo(0, 0);
 }
 
-// ------------------------------------------------------------------
-// Primo avvio sul sito: se non ci sono dati, prendo copia.json dal sito
-// ------------------------------------------------------------------
-function caricaCopiaDelSito() {
-  if (location.protocol === "file:") {
-    return;
-  }
-  if (localStorage.getItem(CHIAVE) !== null) {
-    return;
-  }
-  // se il dispositivo è collegato, il piano arriva dalla sincronizzazione
-  if (statoSync.codice) {
-    return;
-  }
-  var richiesta = new XMLHttpRequest();
-  richiesta.open("GET", "copia.json?v=" + Date.now());
-  richiesta.onload = copiaDelSitoArrivata;
-  richiesta.send();
-}
-
-function copiaDelSitoArrivata(evento) {
-  var richiesta = evento.target;
-  if (richiesta.status !== 200) {
-    return;
-  }
-  // se nel frattempo è stato cambiato qualcosa, non tocco niente
-  if (localStorage.getItem(CHIAVE) !== null) {
-    return;
-  }
-  try {
-    var letti = JSON.parse(richiesta.responseText);
-    if (!letti.scelti) {
-      return;
-    }
-    dati = completaDati(letti);
-    dati.aggiornato = 0;
-    salvaInLocale();
-    disegnaTutto();
-  } catch (errore) {
-    return;
-  }
-}
-
 function salvaCopia() {
   var blob = new Blob([JSON.stringify(dati, null, 2)], { type: "application/json" });
   var link = document.createElement("a");
@@ -1959,6 +2074,7 @@ function prendiDalServer(datiServer, aggiornato) {
   dati = completaDati(datiServer);
   dati.aggiornato = aggiornato;
   salvaInLocale();
+  chiudiSceltaCorso();
   disegnaTutto();
 }
 
@@ -2142,7 +2258,7 @@ async function collegaCodice() {
   }
   statoSync.codice = codice;
   localStorage.setItem(CHIAVE_SYNC, codice);
-  if (server.aggiornato >= dati.aggiornato) {
+  if (server.aggiornato >= dati.aggiornato || pianoVuoto()) {
     prendiDalServer(server.dati, server.aggiornato);
     statoSync.ultimo = new Date();
     statoSync.errore = false;
@@ -2165,11 +2281,91 @@ function scollega() {
   avviso("Dispositivo scollegato: il piano resta qui, ma non si aggiorna più");
 }
 
+// ------------------------------------------------------------------
+// Scelta del corso
+// ------------------------------------------------------------------
+// un piano senza niente di scelto: collegandolo a un codice prende quello dell'altro dispositivo
+function pianoVuoto() {
+  var campi = [dati.scelti, dati.note, dati.esiti, dati.consigli];
+  for (var i = 0; i < campi.length; i++) {
+    for (var chiave in campi[i]) {
+      return false;
+    }
+  }
+  return dati.miei.length === 0;
+}
+
+function testoSottotitolo() {
+  return "Laurea magistrale in " + nomeCorso(CORSO) + " · Sapienza · coorte 2026/2027";
+}
+
+function disegnaTestiCorso() {
+  document.getElementById("sottotitolo").textContent = testoSottotitolo();
+  document.getElementById("legenda-liberi").textContent = String(CFU_LIBERI);
+  var avviso = "";
+  if (CORSO.avviso) {
+    avviso = '<div class="avviso-corso">⚠ ' + proteggi(CORSO.avviso) + '</div>';
+  }
+  document.getElementById("avviso-corso").innerHTML = avviso;
+  var indirizzo = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + CORSO.codice + "/attendance/lessons-plan";
+  document.getElementById("fonti").innerHTML = "Esami, CFU, anno, semestre e gruppi dal catalogo ufficiale Sapienza, corso " + CORSO.codice +
+    ", coorte 2026/2027 (<a href=\"" + indirizzo + "\" target=\"_blank\">Insegnamenti</a>).";
+}
+
+function mostraSceltaCorso(puoAnnullare) {
+  var lauree = [];
+  for (var i = 0; i < CORSI.length; i++) {
+    if (lauree.indexOf(CORSI[i].laurea) < 0) {
+      lauree.push(CORSI[i].laurea);
+    }
+  }
+  var html = "";
+  for (var l = 0; l < lauree.length; l++) {
+    var bottoni = "";
+    for (var c = 0; c < CORSI.length; c++) {
+      var corso = CORSI[c];
+      if (corso.laurea !== lauree[l]) {
+        continue;
+      }
+      var classe = "scelta";
+      if (dati.corso === corso.id) {
+        classe = classe + " attuale";
+      }
+      var sotto = "Laurea magistrale";
+      if (corso.laurea !== corso.nome) {
+        sotto = "Curriculum di " + corso.laurea;
+      }
+      bottoni = bottoni + '<button class="' + classe + '" onclick="scegliCorso(\'' + corso.id + '\')"><b>' + proteggi(corso.nome) + '</b><span>' + proteggi(sotto) + '</span></button>';
+    }
+    html = html + '<div class="scelta-laurea">' + proteggi(lauree[l]) + '</div><div class="scelte">' + bottoni + '</div>';
+  }
+  document.getElementById("elenco-corsi").innerHTML = html;
+  if (puoAnnullare) {
+    document.getElementById("annulla-scelta").style.display = "";
+  } else {
+    document.getElementById("annulla-scelta").style.display = "none";
+  }
+  document.getElementById("scelta-corso").classList.add("aperta");
+  window.scrollTo(0, 0);
+}
+
+function chiudiSceltaCorso() {
+  document.getElementById("scelta-corso").classList.remove("aperta");
+}
+
+function scegliCorso(id) {
+  chiudiSceltaCorso();
+  if (dati.corso !== id) {
+    dati.corso = id;
+    salvaDati();
+  }
+  disegnaTutto();
+}
+
 // ---------- avvio ----------
 caricaCodice();
 disegnaTutto();
 aggiornaBottoneSync();
-caricaCopiaDelSito();
 sincronizza();
 setInterval(sincronizzaSeVisibile, OGNI_QUANTO);
 document.addEventListener("visibilitychange", sincronizzaSeVisibile);
