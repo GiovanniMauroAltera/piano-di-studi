@@ -17,7 +17,7 @@
     --testo: #1f2430;
     --grigio: #6b7280;
     --linea: #e3e6ee;
-    --blu: #2f5bd3;
+    --blu: #822433;
 
     --rosso: #d23f3f;
     --rosso-chiaro: #fdeeee;
@@ -96,7 +96,7 @@
     color: var(--testo);
     cursor: pointer;
   }
-  .menu button:hover { background: #f0f3fa; }
+  .menu button:hover { background: #f6f1f2; }
   .menu button.sync-ok { color: #1f7a4a; }
   .menu button.sync-errore { color: #9a5b00; background: var(--giallo-chiaro); }
   .legenda { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--grigio); flex-wrap: wrap; }
@@ -123,9 +123,9 @@
     cursor: pointer;
     color: var(--testo);
   }
-  .bottone:hover { background: #f0f3fa; }
+  .bottone:hover { background: #f6f1f2; }
   .bottone.pieno { background: var(--blu); color: #fff; border-color: var(--blu); }
-  .bottone.pieno:hover { background: #244bb5; }
+  .bottone.pieno:hover { background: #6a1d2a; }
   .bottone.pericolo { color: var(--rosso); }
 
   /* ---------- struttura ---------- */
@@ -190,7 +190,7 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .aggiungi:hover { background: #eef2fb; }
+  .aggiungi:hover { background: #f8eef0; }
   .aggiungi.messo { background: #e9edf5; color: var(--grigio); }
   .fisso { font-size: 12px; color: var(--grigio); white-space: nowrap; }
   .stella {
@@ -379,7 +379,7 @@
   .testa-piano .legenda { margin-top: 10px; }
   .bottone-grande { display: block; width: 100%; margin-top: 22px; background: var(--blu); color: #fff; border: none; border-radius: 14px; padding: 16px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
   .bottone-grande span { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 2px; }
-  .bottone-grande:hover { background: #244bb5; }
+  .bottone-grande:hover { background: #6a1d2a; }
   .barra-grande { height: 16px; border-radius: 8px; }
   .legenda-cfu { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; color: #374151; }
   .legenda-cfu span { display: inline-flex; align-items: center; gap: 6px; }
@@ -387,17 +387,17 @@
   .grafico { width: 100%; height: auto; display: block; }
   .riga-fascia { display: grid; grid-template-columns: 76px 1fr 28px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13.5px; }
   .fascia-barra { background: #f0f2f7; border-radius: 6px; height: 18px; overflow: hidden; }
-  .fascia-barra i { display: block; height: 100%; background: #2f5bd3; border-radius: 6px; }
+  .fascia-barra i { display: block; height: 100%; background: #822433; border-radius: 6px; }
   .riga-fascia b { text-align: right; }
   .laurea-riga { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--linea); font-size: 14px; flex-wrap: wrap; }
   .laurea-riga b { font-size: 16px; }
   .laurea-totale b { font-size: 22px; color: var(--blu); }
   .input-piccolo { width: 70px !important; padding: 4px 6px !important; display: inline-block; margin: 0 4px; }
-  .esito-calcolo { background: #eef3ff; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
+  .esito-calcolo { background: #f8eef0; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
   .riga-simulazione { display: grid; grid-template-columns: 1fr 120px auto; gap: 6px; }
   .riga-simulata { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: #f5f3ff; border-radius: 8px; padding: 7px 10px; margin-top: 6px; font-size: 13.5px; }
   .confronto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .confronto div { background: #eef3ff; border-radius: 10px; padding: 8px 10px; }
+  .confronto div { background: #f8eef0; border-radius: 10px; padding: 8px 10px; }
   .confronto span { display: block; font-size: 12px; color: var(--grigio); }
   .confronto b { font-size: 17px; }
   .tabella-fatti { display: flex; flex-direction: column; }
@@ -477,7 +477,7 @@
   .orario-colonna.weekend { background: #fafbfd; }
   .fascia { position: absolute; left: 0; width: 100%; border: none; border-top: 1px solid #eef0f5; background: transparent; cursor: pointer; padding: 0; }
   .fascia:first-child { border-top: none; }
-  .fascia:hover { background: #eef3ff; }
+  .fascia:hover { background: #f8eef0; }
   .lezione {
     position: absolute;
     border: none;
@@ -792,9 +792,9 @@
       <input type="file" id="file-copia" accept=".json" style="display:none" onchange="ripristinaCopia(this)">
     </div>
     <div class="viste">
-      <button id="vista-home" class="attiva" onclick="mostraVista('home')">🏠 Home</button>
       <button id="vista-piano" onclick="mostraVista('piano')">📋 Piano di studi</button>
       <button id="vista-calendario" onclick="mostraVista('calendario')">📅 Calendario</button>
+      <button id="vista-home" class="attiva" onclick="mostraVista('home')">🏠 Home</button>
       <button id="vista-orario" onclick="mostraVista('orario')">🕘 Orario</button>
       <button id="vista-statistiche" onclick="mostraVista('statistiche')">📊 Statistiche</button>
     </div>
@@ -812,7 +812,6 @@
     <div class="pannello" id="prossimi-piano"></div>
     <div class="pannello" id="home-orario"></div>
   </div>
-  <div class="pannello" id="home-avvisi" style="margin-top:16px"></div>
 </section>
 
 <!-- statistiche -->
@@ -907,9 +906,9 @@
 <div id="avviso"></div>
 
 <nav class="schede-telefono">
-  <button id="scheda-home" class="attiva" onclick="mostraVista('home')"><b>🏠</b>Home</button>
   <button id="scheda-piano" onclick="mostraVista('piano')"><b>📋</b>Piano</button>
   <button id="scheda-calendario" onclick="mostraVista('calendario')"><b>📅</b>Calendario</button>
+  <button id="scheda-home" class="attiva" onclick="mostraVista('home')"><b>🏠</b>Home</button>
   <button id="scheda-orario" onclick="mostraVista('orario')"><b>🕘</b>Orario</button>
   <button id="scheda-statistiche" onclick="mostraVista('statistiche')"><b>📊</b>Statistiche</button>
 </nav>
@@ -2870,7 +2869,7 @@ function scollega() {
 // dataFine c'è solo per gli impegni che durano più giorni, e solo loro hanno le tappe.
 // ------------------------------------------------------------------
 var TIPI_IMPEGNO = [
-  { tipo: "esame", nome: "Esame", icona: "🎓", colore: "#2f5bd3", chiaro: "#e8eefc", data: "Data dell'esame", pdfColore: [47, 91, 211], pdfChiaro: [232, 238, 252] },
+  { tipo: "esame", nome: "Esame", icona: "🎓", colore: "#822433", chiaro: "#f6e9eb", data: "Data dell'esame", pdfColore: [130, 36, 51], pdfChiaro: [246, 233, 235] },
   { tipo: "esonero", nome: "Esonero", icona: "📝", colore: "#c2410c", chiaro: "#fdeee3", data: "Data dell'esonero", pdfColore: [194, 65, 12], pdfChiaro: [253, 238, 227] },
   { tipo: "classwork", nome: "Classwork", icona: "✏️", colore: "#0f766e", chiaro: "#e1f4f1", data: "Data del classwork", pdfColore: [15, 118, 110], pdfChiaro: [225, 244, 241] },
   { tipo: "progetto", nome: "Progetto", icona: "💻", colore: "#a21caf", chiaro: "#f8e8fa", data: "Scadenza del progetto", pdfColore: [162, 28, 175], pdfChiaro: [248, 232, 250] },
@@ -3999,7 +3998,7 @@ function aspettoProssimo(prossimo) {
 // Orario delle lezioni: settimana da lunedì a domenica, dalle 8 alle 20.
 // Un orario per ogni anno e semestre, così cambiando semestre non si perde niente:
 // dati.orari = { "1-1": [ { id, esame, giorno: 0-6, inizio: "08:15", fine: "10:00", aula } ], "1-2": [...], ... }
-// dati.coloriEsami = { idEsame: "#2f5bd3" }   (il colore scelto per ogni esame)
+// dati.coloriEsami = { idEsame: "#822433" }   (il colore scelto per ogni esame)
 // dati.semestreOrario = "1-1"                 (l'ultimo semestre guardato)
 // ------------------------------------------------------------------
 var ORA_INIZIO = 8;
@@ -4013,7 +4012,7 @@ var SEMESTRI_ORARIO = [
   { chiave: "2-1", nome: "2° anno · 1° semestre" },
   { chiave: "2-2", nome: "2° anno · 2° semestre" }
 ];
-var PALETTE_ORARIO = ["#2f5bd3", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
+var PALETTE_ORARIO = ["#822433", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
 
 var lezioneAperta = null;
 var esameLezione = "";
@@ -4530,7 +4529,7 @@ function barraCfu(fatti, nelPiano) {
   var verde = Math.min(100, fatti * 100 / 120);
   var azzurro = Math.max(0, Math.min(100 - verde, (nelPiano - fatti) * 100 / 120));
   return '<div class="barra kpi-barra"><span style="width:' + verde + '%;background:var(--verde)"></span>' +
-    '<span style="width:' + azzurro + '%;background:#bfd3f6"></span></div>';
+    '<span style="width:' + azzurro + '%;background:#e6c3c9"></span></div>';
 }
 
 function disegnaHome() {
@@ -4576,7 +4575,6 @@ function disegnaHome() {
   document.getElementById("home-kpi").innerHTML = html;
 
   disegnaMiniOrario();
-  disegnaAvvisiPiano();
 }
 
 // cosa manca nel piano: gruppi da completare, scelta libera, CFU
@@ -4809,10 +4807,10 @@ function disegnaStatistiche() {
   var nonScelti = Math.max(0, 120 - nelPiano);
   document.getElementById("st-cfu").innerHTML =
     '<div class="barra barra-grande"><span style="width:' + (v.cfuFatti * 100 / 120) + '%;background:var(--verde)"></span>' +
-    '<span style="width:' + (daFare * 100 / 120) + '%;background:#bfd3f6"></span>' +
+    '<span style="width:' + (daFare * 100 / 120) + '%;background:#e6c3c9"></span>' +
     '<span style="width:' + (nonScelti * 100 / 120) + '%;background:#e5e7eb"></span></div>' +
     '<div class="legenda-cfu"><span><i class="pallino" style="background:var(--verde)"></i> fatti <b>' + v.cfuFatti + '</b></span>' +
-    '<span><i class="pallino" style="background:#bfd3f6"></i> nel piano, da fare <b>' + daFare + '</b></span>' +
+    '<span><i class="pallino" style="background:#e6c3c9"></i> nel piano, da fare <b>' + daFare + '</b></span>' +
     '<span><i class="pallino" style="background:#e5e7eb"></i> ancora da scegliere <b>' + nonScelti + '</b></span></div>';
 
   disegnaGraficoVoti(fatti);
@@ -4840,7 +4838,12 @@ function disegnaGraficoVoti(fatti) {
   function yDi(voto) {
     return sotto - (voto - 17) / 14 * (sotto - sopra);
   }
-  var svg = '<svg viewBox="0 0 ' + larghezza + ' ' + alto + '" class="grafico" style="min-width:' + Math.min(larghezza, 900) + 'px">';
+  // scorre di lato solo quando gli esami sono tanti
+  var larghezzaMinima = 0;
+  if (larghezza > 560) {
+    larghezzaMinima = larghezza;
+  }
+  var svg = '<svg viewBox="0 0 ' + larghezza + ' ' + alto + '" class="grafico" style="min-width:' + larghezzaMinima + 'px">';
   var righe = [18, 21, 24, 27, 30];
   for (var r = 0; r < righe.length; r++) {
     svg = svg + '<line x1="34" x2="' + larghezza + '" y1="' + yDi(righe[r]) + '" y2="' + yDi(righe[r]) + '" stroke="#eef0f5"/>' +
@@ -4857,7 +4860,7 @@ function disegnaGraficoVoti(fatti) {
       disegnato = 31;
     }
     var x = 44 + i * passo + (passo - barra) / 2;
-    var colore = "#2f5bd3";
+    var colore = "#822433";
     if (esito.lode) {
       colore = "#e3a008";
     }
@@ -4872,16 +4875,16 @@ function disegnaGraficoVoti(fatti) {
     cfu = cfu + fatti[i].esame.cfu;
     punti = punti + (x + barra / 2) + "," + yDi(somma / cfu) + " ";
   }
-  svg = svg + '<polyline points="' + punti + '" fill="none" stroke="#d23f3f" stroke-width="2.5" stroke-linejoin="round"/>';
+  svg = svg + '<polyline points="' + punti + '" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round"/>';
   var ultimi = punti.trim().split(" ");
   for (var p = 0; p < ultimi.length; p++) {
     var xy = ultimi[p].split(",");
-    svg = svg + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3.5" fill="#d23f3f"/>';
+    svg = svg + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3.5" fill="#374151"/>';
   }
   svg = svg + '</svg>';
   document.getElementById("st-grafico-voti").innerHTML = '<div class="grafico-scorri">' + svg + '</div>' +
-    '<div class="legenda-cfu"><span><i class="pallino" style="background:#2f5bd3"></i> voto</span><span><i class="pallino" style="background:#e3a008"></i> 30 e lode</span>' +
-    '<span><i class="pallino" style="background:#d23f3f"></i> media pesata dopo ogni esame</span></div>';
+    '<div class="legenda-cfu"><span><i class="pallino" style="background:#822433"></i> voto</span><span><i class="pallino" style="background:#e3a008"></i> 30 e lode</span>' +
+    '<span><i class="pallino" style="background:#374151"></i> media pesata dopo ogni esame</span></div>';
 }
 
 // quanti voti in ogni fascia
