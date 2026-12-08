@@ -344,6 +344,19 @@
 
   .schede-telefono { display: none; }
 
+  /* account */
+  .bottone-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px; border: 1px solid #dadce0; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: #3c4043; cursor: pointer; }
+  .bottone-google:hover { background: #f8f9fa; }
+  .schede-account { display: flex; gap: 4px; background: #f1f1f4; border-radius: 10px; padding: 3px; margin-bottom: 4px; }
+  .schede-account button { flex: 1; border: none; background: none; padding: 7px; border-radius: 8px; font: inherit; font-weight: 600; color: var(--grigio); cursor: pointer; }
+  .schede-account button.attiva { background: #fff; color: var(--testo); box-shadow: 0 1px 3px rgba(30, 40, 70, .12); }
+  .bottone.largo { width: 100%; margin-top: 12px; padding: 10px; }
+  .messaggio-account { font-size: 13.5px; margin-top: 10px; color: #7a4a00; line-height: 1.4; }
+  .messaggio-account:empty { display: none; }
+  .account-chi { display: flex; gap: 12px; align-items: center; }
+  .account-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blu); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex: none; }
+  #finestra-account input[type=email], #finestra-account input[type=password] { width: 100%; padding: 9px 10px; border: 1px solid var(--linea); border-radius: 8px; font: inherit; }
+
   /* nuova versione: home e statistiche */
   #home, #statistiche { display: none; padding: 22px 28px 40px; max-width: 1200px; margin: 0 auto; }
   body.vista-home #home, body.vista-statistiche #statistiche { display: block; }
@@ -783,7 +796,7 @@
     <div class="menu-contenitore" id="menu-contenitore">
       <button class="bottone bottone-menu" id="bottone-menu" onclick="apriChiudiMenu()" aria-haspopup="true" aria-expanded="false">☰ Menu<i class="pallino-sync" id="pallino-sync"></i></button>
       <div class="menu" id="menu">
-        <button id="bottone-sync" onclick="dalMenu('sincronizza')">☁ Sincronizza</button>
+        <button id="bottone-sync" onclick="dalMenu('account')">👤 Accedi o registrati</button>
         <button onclick="dalMenu('materia')">➕ Aggiungi una materia</button>
         <button onclick="dalMenu('pdf')">📄 Scarica PDF</button>
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
@@ -915,7 +928,7 @@
 
 <footer>
   <span id="fonti"></span>
-  I dati restano salvati in questo browser: usa «☁ Sincronizza» per averli anche sull'altro dispositivo.
+  I dati restano salvati in questo browser: accedi con il tuo account (☰ Menu → 👤) per averli su ogni dispositivo.
 </footer>
 
 <!-- scelta del corso (al primo avvio e con «cambia corso») -->
@@ -925,9 +938,10 @@
     <div class="info">Lauree magistrali della Sapienza, iscritti nel 2026/2027. Puoi cambiarlo quando vuoi.</div>
     <div id="elenco-corsi"></div>
     <div class="riquadro" style="margin-top:22px">
-      <b style="display:block;margin-top:8px">Hai già il piano su un altro dispositivo?</b>
-      <div class="info" style="margin:4px 0 8px">Collegalo con il codice di sincronizzazione: il piano arriva da solo, con il suo corso.</div>
-      <button class="bottone" onclick="apriSincronizzazione()">☁ Ho un codice</button>
+      <b style="display:block;margin-top:8px">Hai già un account?</b>
+      <div class="info" style="margin:4px 0 8px">Accedi e il tuo piano arriva da solo, con il suo corso. Se non ce l'hai, puoi crearlo adesso.</div>
+      <button class="bottone pieno" onclick="apriAccount()">👤 Accedi o registrati</button>
+      <button class="link-piccolo" style="margin-left:10px" onclick="apriSincronizzazione()">uso un codice di sincronizzazione</button>
     </div>
     <button class="bottone" id="annulla-scelta" style="margin-top:16px" onclick="chiudiSceltaCorso()">Annulla</button>
   </div>
@@ -1039,6 +1053,17 @@
     <button class="bottone pericolo sinistra" id="fl-elimina" onclick="eliminaLezione()">Elimina</button>
     <button class="bottone" onclick="document.getElementById('finestra-lezione').close()">Annulla</button>
     <button class="bottone pieno" onclick="salvaLezione()">Salva</button>
+  </div>
+</dialog>
+
+<!-- finestra dell'account -->
+<dialog id="finestra-account">
+  <div class="finestra-testa">
+    <h3>👤 Il tuo account</h3>
+  </div>
+  <div class="finestra-corpo" id="fa-corpo"></div>
+  <div class="finestra-piede">
+    <button class="bottone pieno" onclick="document.getElementById('finestra-account').close()">Chiudi</button>
   </div>
 </dialog>
 
@@ -2624,7 +2649,13 @@ async function inviaAlServer() {
   }
 }
 
+// prima l'account, poi il vecchio codice (se c'è)
 async function sincronizza() {
+  await sincronizzaAccount();
+  await sincronizzaCodice();
+}
+
+async function sincronizzaCodice() {
   if (!statoSync.codice) {
     return;
   }
@@ -2663,7 +2694,7 @@ async function sincronizza() {
 
 // dopo una modifica aspetto un attimo, così più modifiche vicine partono insieme
 function programmaInvio() {
-  if (!statoSync.codice) {
+  if (!statoSync.codice && !statoAccount.utente) {
     return;
   }
   clearTimeout(tempoInvio);
@@ -2676,6 +2707,7 @@ function sincronizzaSeVisibile() {
   }
 }
 
+// la voce del menu e il pallino sul bottone ☰ Menu: prima l'account, poi il codice
 function aggiornaBottoneSync() {
   var bottone = document.getElementById("bottone-sync");
   var pallino = document.getElementById("pallino-sync");
@@ -2683,20 +2715,24 @@ function aggiornaBottoneSync() {
   bottone.classList.remove("sync-errore");
   pallino.className = "pallino-sync";
   pallino.title = "";
-  if (!statoSync.codice) {
-    bottone.textContent = "☁ Sincronizza";
-  } else if (statoSync.errore) {
-    bottone.textContent = "⚠ Non sincronizzato";
+  var stato = statoSync;
+  if (statoAccount.utente) {
+    stato = statoAccount;
+    bottone.textContent = "👤 " + (statoAccount.utente.email || "Il mio account");
+  } else {
+    bottone.textContent = "👤 Accedi o registrati";
+    if (!statoSync.codice) {
+      return;
+    }
+  }
+  if (stato.errore) {
     bottone.classList.add("sync-errore");
     pallino.className = "pallino-sync errore";
     pallino.title = "Non sincronizzato";
-  } else if (statoSync.ultimo) {
-    bottone.textContent = "☁ Sincronizzato";
+  } else if (stato.ultimo) {
     bottone.classList.add("sync-ok");
     pallino.className = "pallino-sync ok";
     pallino.title = "Sincronizzato";
-  } else {
-    bottone.textContent = "☁ Sincronizzo...";
   }
 }
 
@@ -2718,7 +2754,7 @@ function chiudiMenu() {
 
 function dalMenu(cosa) {
   chiudiMenu();
-  if (cosa === "sincronizza") { apriSincronizzazione(); }
+  if (cosa === "account") { apriAccount(); }
   if (cosa === "materia") { apriNuovaMateria(); }
   if (cosa === "pdf") { scaricaPdf(); }
   if (cosa === "salva") { salvaCopia(); }
@@ -5288,11 +5324,475 @@ function dopoAggiornamento() {
   }
 }
 
+// ------------------------------------------------------------------
+// Account: accesso con email e password o con Google (Supabase Auth, progetto «universita»).
+// Il piano dell'utente sta nella tabella piani_utenti (vedi account.sql):
+// come per il codice, vince sempre la versione modificata per ultima.
+// Il vecchio codice di sincronizzazione resta attivo in parallelo finché serve.
+// ------------------------------------------------------------------
+var ACCOUNT_INDIRIZZO = "https://zobgcgvczpglbhtqtukf.supabase.co";
+var ACCOUNT_CHIAVE = "sb_publishable_gVIy6DEgkceWPRmoviyrkw_NgTnT_Ht";
+var LIBRERIA_SUPABASE = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+var LIBRERIA_SUPABASE_IMPRONTA = "sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV";
+var SITO = "https://giovannimauroaltera.github.io/piano-di-studi/";
+
+var statoAccount = {
+  client: null,
+  utente: null,
+  disponibile: true,
+  ultimo: null,
+  errore: false,
+  inCorso: false,
+  ancora: false,
+  primoGiro: false,
+  recupero: false,
+  scheda: "accedi"
+};
+var emailScritta = "";
+var eliminaAccountArmato = false;
+var esciCancellandoArmato = false;
+
+// ---------- avvio ----------
+function avviaAccount() {
+  // aperta come file del PC: l'accesso (soprattutto con Google) non può tornare qui
+  if (location.protocol === "file:") {
+    statoAccount.disponibile = false;
+    aggiornaBottoneSync();
+    return;
+  }
+  var script = document.createElement("script");
+  script.src = LIBRERIA_SUPABASE;
+  script.integrity = LIBRERIA_SUPABASE_IMPRONTA;
+  script.crossOrigin = "anonymous";
+  script.onload = libreriaAccountCaricata;
+  script.onerror = libreriaAccountNonCaricata;
+  document.head.appendChild(script);
+}
+
+function libreriaAccountNonCaricata() {
+  // senza internet l'app funziona lo stesso, solo senza account
+  statoAccount.disponibile = false;
+  aggiornaBottoneSync();
+}
+
+function libreriaAccountCaricata() {
+  // un link scaduto (conferma o nuova password) torna con un errore nell'indirizzo
+  if (location.hash.indexOf("error_description=") >= 0) {
+    var parti = location.hash.substring(1).split("&");
+    for (var i = 0; i < parti.length; i++) {
+      if (parti[i].indexOf("error_description=") === 0) {
+        avviso("Il link non è valido o è scaduto: richiedine uno nuovo.");
+      }
+    }
+    history.replaceState(null, "", location.pathname);
+  }
+  statoAccount.client = window.supabase.createClient(ACCOUNT_INDIRIZZO, ACCOUNT_CHIAVE, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "universita_account" }
+  });
+  statoAccount.client.auth.onAuthStateChange(cambioAccount);
+  aggiornaBottoneSync();
+}
+
+// la libreria avvisa qui di ogni accesso, uscita o recupero della password
+function cambioAccount(evento, sessione) {
+  var prima = null;
+  if (statoAccount.utente) {
+    prima = statoAccount.utente.id;
+  }
+  if (sessione && sessione.user) {
+    statoAccount.utente = sessione.user;
+  } else {
+    statoAccount.utente = null;
+  }
+  if (evento === "PASSWORD_RECOVERY") {
+    statoAccount.recupero = true;
+    setTimeout(apriAccount, 0);
+  }
+  if (evento === "SIGNED_OUT") {
+    statoAccount.ultimo = null;
+    statoAccount.errore = false;
+  }
+  // un accesso nuovo: il primo giro decide quale piano tenere
+  if (statoAccount.utente && statoAccount.utente.id !== prima) {
+    statoAccount.primoGiro = true;
+    statoAccount.ultimo = null;
+    if (location.hash.indexOf("access_token") >= 0) {
+      history.replaceState(null, "", location.pathname);
+    }
+    setTimeout(sincronizza, 0);
+  }
+  aggiornaBottoneSync();
+  if (document.getElementById("finestra-account").open) {
+    disegnaAccount();
+  }
+}
+
+// ---------- sincronizzazione con l'account ----------
+async function inviaAllAccount() {
+  var risposta = await statoAccount.client.rpc("salva_mio_piano", { p_dati: dati, p_aggiornato: dati.aggiornato });
+  if (risposta.error) {
+    throw risposta.error;
+  }
+  if (!risposta.data.salvato && risposta.data.aggiornato > dati.aggiornato) {
+    prendiDalServer(risposta.data.dati, risposta.data.aggiornato);
+  }
+}
+
+async function sincronizzaAccount() {
+  if (!statoAccount.client || !statoAccount.utente) {
+    return;
+  }
+  if (statoAccount.inCorso) {
+    statoAccount.ancora = true;
+    return;
+  }
+  if (staiScrivendo()) {
+    return;
+  }
+  statoAccount.inCorso = true;
+  try {
+    var lettura = await statoAccount.client.rpc("leggi_mio_piano");
+    if (lettura.error) {
+      throw lettura.error;
+    }
+    var server = lettura.data;
+    var primo = statoAccount.primoGiro;
+    statoAccount.primoGiro = false;
+    // al primo accesso un dispositivo vuoto prende sempre il piano dell'account
+    if (server && (server.aggiornato > dati.aggiornato || (primo && pianoVuoto()))) {
+      if (!staiScrivendo()) {
+        prendiDalServer(server.dati, server.aggiornato);
+        if (primo) {
+          avviso("Ecco il piano del tuo account");
+        }
+      }
+    } else if (!server || dati.aggiornato > server.aggiornato) {
+      // un dispositivo nuovo e vuoto non ha niente da salvare
+      if (server || !pianoVuoto() || dati.corso) {
+        if (!dati.aggiornato) {
+          dati.aggiornato = Date.now();
+          salvaInLocale();
+        }
+        await inviaAllAccount();
+        if (primo && !server) {
+          avviso("Il piano di questo dispositivo ora è salvato nel tuo account");
+        }
+      }
+    }
+    statoAccount.ultimo = new Date();
+    statoAccount.errore = false;
+  } catch (errore) {
+    statoAccount.errore = true;
+  }
+  statoAccount.inCorso = false;
+  aggiornaBottoneSync();
+  if (document.getElementById("finestra-account").open) {
+    disegnaAccount();
+  }
+  if (statoAccount.ancora) {
+    statoAccount.ancora = false;
+    sincronizza();
+  }
+}
+
+// ---------- finestra dell'account ----------
+function apriAccount() {
+  eliminaAccountArmato = false;
+  esciCancellandoArmato = false;
+  disegnaAccount();
+  if (!document.getElementById("finestra-account").open) {
+    document.getElementById("finestra-account").showModal();
+  }
+}
+
+function leggiEmailScritta() {
+  var campo = document.getElementById("fa-email");
+  if (campo) {
+    emailScritta = campo.value.trim();
+  }
+}
+
+function sceltaSchedaAccount(scheda) {
+  leggiEmailScritta();
+  statoAccount.scheda = scheda;
+  disegnaAccount();
+}
+
+function logoGoogle() {
+  return '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+}
+
+function bloccoCodice() {
+  var testo = "Se sugli altri dispositivi usi ancora il codice di sincronizzazione, puoi collegarlo anche qui.";
+  if (statoSync.codice) {
+    testo = "Su questo dispositivo è attivo anche il vecchio codice: le modifiche arrivano pure ai dispositivi che lo usano. Quando tutti usano l'account puoi scollegarlo.";
+  }
+  return '<div class="riquadro" style="margin-top:14px"><b class="titolo-riquadro">☁ Codice di sincronizzazione</b>' +
+    '<div class="info" style="margin-bottom:8px">' + testo + '</div>' +
+    '<button class="bottone piccolo" onclick="apriCodiceDaAccount()">Apri il codice di sincronizzazione</button></div>';
+}
+
+function disegnaAccount() {
+  var html = "";
+  if (!statoAccount.disponibile) {
+    html = '<div class="info">Ora l\'accesso non è disponibile. Gli account funzionano dal sito <a href="' + SITO + '">' + SITO + '</a> e serve internet: senza, l\'app funziona lo stesso con i dati di questo dispositivo.</div>' + bloccoCodice();
+  } else if (!statoAccount.client) {
+    html = '<div class="info">Un attimo, sto preparando l\'accesso...</div>';
+  } else if (statoAccount.recupero) {
+    html = '<div class="info">Scegli la nuova password del tuo account.</div>' +
+      '<label for="fa-nuova">Nuova password (almeno 8 caratteri)</label><input type="password" id="fa-nuova" autocomplete="new-password">' +
+      '<label for="fa-nuova2">Scrivila di nuovo</label><input type="password" id="fa-nuova2" autocomplete="new-password">' +
+      '<button class="bottone pieno largo" onclick="salvaNuovaPassword()">Salva la nuova password</button>' +
+      '<div id="fa-messaggio" class="messaggio-account"></div>';
+  } else if (statoAccount.utente) {
+    var email = statoAccount.utente.email || "";
+    var come = "Accesso con email e password";
+    if (statoAccount.utente.app_metadata && statoAccount.utente.app_metadata.provider === "google") {
+      come = "Accesso con Google";
+    }
+    var stato = "Sincronizzo...";
+    if (statoAccount.errore) {
+      stato = "⚠ Ora non riesco a sincronizzare (sei offline?). Le modifiche restano qui e partono appena torna la connessione.";
+    } else if (statoAccount.ultimo) {
+      stato = "✓ Piano salvato nel tuo account alle " + statoAccount.ultimo.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    }
+    var esci = "Esci e cancella i dati da questo dispositivo";
+    if (esciCancellandoArmato) {
+      esci = "Tocca ancora: esci e cancella da qui";
+    }
+    var elimina = "Elimina l'account";
+    if (eliminaAccountArmato) {
+      elimina = "Tocca ancora: elimina account e piano salvato";
+    }
+    html = '<div class="account-chi"><div class="account-avatar">' + proteggi(email.charAt(0).toUpperCase()) + '</div>' +
+      '<div><b>' + proteggi(email) + '</b><div class="info">' + come + '</div></div></div>' +
+      '<div class="info" style="margin:10px 0">' + stato + '</div>' +
+      '<div class="info">Su un altro dispositivo apri l\'app, ☰ Menu → 👤 Accedi, e trovi lo stesso piano.</div>' +
+      '<div class="bottoni-tipi" style="margin-top:12px"><button class="bottone" onclick="esciDallAccount()">Esci</button>' +
+      '<button class="bottone pericolo" onclick="esciECancella()">' + esci + '</button></div>' +
+      bloccoCodice() +
+      '<div style="margin-top:14px"><button class="link-piccolo" style="color:var(--rosso)" onclick="eliminaAccount()">' + elimina + '</button></div>' +
+      '<div id="fa-messaggio" class="messaggio-account"></div>';
+  } else {
+    var registrati = statoAccount.scheda === "registrati";
+    var classeAccedi = "";
+    var classeRegistrati = "";
+    if (registrati) {
+      classeRegistrati = "attiva";
+    } else {
+      classeAccedi = "attiva";
+    }
+    html = '<div class="info" style="margin-bottom:12px">Con un account trovi il tuo piano su qualsiasi dispositivo: basta accedere.</div>' +
+      '<button class="bottone-google" onclick="accediConGoogle()">' + logoGoogle() + ' Continua con Google</button>' +
+      '<div class="separatore">oppure con email</div>' +
+      '<div class="schede-account"><button class="' + classeAccedi + '" onclick="sceltaSchedaAccount(\'accedi\')">Accedi</button>' +
+      '<button class="' + classeRegistrati + '" onclick="sceltaSchedaAccount(\'registrati\')">Registrati</button></div>' +
+      '<label for="fa-email">Email</label><input type="email" id="fa-email" autocomplete="email" value="' + proteggi(emailScritta).replace(/"/g, "&quot;") + '">';
+    if (registrati) {
+      html = html + '<label for="fa-password">Password (almeno 8 caratteri)</label><input type="password" id="fa-password" autocomplete="new-password">' +
+        '<label for="fa-password2">Scrivila di nuovo</label><input type="password" id="fa-password2" autocomplete="new-password">' +
+        '<button class="bottone pieno largo" onclick="registrati()">Crea l\'account</button>';
+    } else {
+      html = html + '<label for="fa-password">Password</label><input type="password" id="fa-password" autocomplete="current-password">' +
+        '<button class="bottone pieno largo" onclick="accedi()">Accedi</button>' +
+        '<div style="margin-top:8px"><button class="link-piccolo" onclick="passwordDimenticata()">Password dimenticata?</button></div>';
+    }
+    html = html + '<div id="fa-messaggio" class="messaggio-account"></div>' + bloccoCodice();
+  }
+  document.getElementById("fa-corpo").innerHTML = html;
+}
+
+function messaggioAccount(testo) {
+  var riquadro = document.getElementById("fa-messaggio");
+  if (riquadro) {
+    riquadro.textContent = testo;
+  }
+}
+
+// gli errori di Supabase in italiano
+function erroreInItaliano(errore) {
+  var testo = (errore && errore.message) ? errore.message : String(errore);
+  var minuscolo = testo.toLowerCase();
+  if (minuscolo.indexOf("invalid login credentials") >= 0) { return "Email o password sbagliate."; }
+  if (minuscolo.indexOf("email not confirmed") >= 0) { return "Devi ancora confermare l'email: apri il link che ti abbiamo mandato."; }
+  if (minuscolo.indexOf("already registered") >= 0) { return "C'è già un account con questa email: prova ad accedere."; }
+  if (minuscolo.indexOf("rate limit") >= 0 || minuscolo.indexOf("too many") >= 0) { return "Troppi tentativi o troppe email: riprova tra qualche minuto."; }
+  if (minuscolo.indexOf("password should be") >= 0 || minuscolo.indexOf("weak") >= 0) { return "La password è troppo debole: usane una più lunga."; }
+  if (minuscolo.indexOf("provider is not enabled") >= 0 || minuscolo.indexOf("unsupported provider") >= 0) { return "L'accesso con Google non è ancora attivo."; }
+  if (minuscolo.indexOf("valid email") >= 0 || minuscolo.indexOf("invalid format") >= 0) { return "L'email non sembra giusta."; }
+  if (minuscolo.indexOf("failed to fetch") >= 0 || minuscolo.indexOf("network") >= 0) { return "Non riesco a collegarmi: controlla la connessione."; }
+  return "Qualcosa non ha funzionato: " + testo;
+}
+
+function emailValida(email) {
+  return email.indexOf("@") > 0 && email.indexOf(".") > email.indexOf("@");
+}
+
+async function accedi() {
+  leggiEmailScritta();
+  var password = document.getElementById("fa-password").value;
+  if (!emailValida(emailScritta)) {
+    messaggioAccount("Scrivi la tua email.");
+    return;
+  }
+  if (password === "") {
+    messaggioAccount("Scrivi la password.");
+    return;
+  }
+  messaggioAccount("Un attimo...");
+  var risposta = await statoAccount.client.auth.signInWithPassword({ email: emailScritta, password: password });
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+    return;
+  }
+  avviso("Accesso fatto");
+}
+
+async function registrati() {
+  leggiEmailScritta();
+  var password = document.getElementById("fa-password").value;
+  var ripetuta = document.getElementById("fa-password2").value;
+  if (!emailValida(emailScritta)) {
+    messaggioAccount("Scrivi la tua email.");
+    return;
+  }
+  if (password.length < 8) {
+    messaggioAccount("La password deve avere almeno 8 caratteri.");
+    return;
+  }
+  if (password !== ripetuta) {
+    messaggioAccount("Le due password non sono uguali.");
+    return;
+  }
+  messaggioAccount("Un attimo...");
+  var risposta = await statoAccount.client.auth.signUp({
+    email: emailScritta,
+    password: password,
+    options: { emailRedirectTo: location.origin + location.pathname }
+  });
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+    return;
+  }
+  if (risposta.data.session) {
+    avviso("Account creato");
+    return;
+  }
+  // Supabase non dice se l'email esiste già: in quel caso l'utente non ha identità
+  var utente = risposta.data.user;
+  if (utente && utente.identities && utente.identities.length === 0) {
+    messaggioAccount("C'è già un account con questa email: prova ad accedere (o usa «Password dimenticata?»).");
+    return;
+  }
+  messaggioAccount("Fatto! Ti ho mandato un'email a " + emailScritta + ": apri il link per confermare l'account e sarai dentro. Se non la trovi, guarda nello spam.");
+}
+
+async function accediConGoogle() {
+  messaggioAccount("Un attimo...");
+  // se Google non è ancora attivo nel progetto, lo dico qui invece di finire su una pagina d'errore
+  try {
+    var impostazioni = await fetch(ACCOUNT_INDIRIZZO + "/auth/v1/settings", { headers: { apikey: ACCOUNT_CHIAVE } });
+    var lette = await impostazioni.json();
+    if (!lette.external || !lette.external.google) {
+      messaggioAccount("L'accesso con Google non è ancora attivo: per ora usa email e password.");
+      return;
+    }
+  } catch (errore) {
+    messaggioAccount("Non riesco a collegarmi: controlla la connessione.");
+    return;
+  }
+  messaggioAccount("Ti porto a Google...");
+  var risposta = await statoAccount.client.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.origin + location.pathname }
+  });
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+  }
+}
+
+async function passwordDimenticata() {
+  leggiEmailScritta();
+  if (!emailValida(emailScritta)) {
+    messaggioAccount("Scrivi prima la tua email qui sopra.");
+    return;
+  }
+  messaggioAccount("Un attimo...");
+  var risposta = await statoAccount.client.auth.resetPasswordForEmail(emailScritta, { redirectTo: location.origin + location.pathname });
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+    return;
+  }
+  messaggioAccount("Se c'è un account con questa email, ti arriva un link per scegliere una nuova password.");
+}
+
+async function salvaNuovaPassword() {
+  var password = document.getElementById("fa-nuova").value;
+  var ripetuta = document.getElementById("fa-nuova2").value;
+  if (password.length < 8) {
+    messaggioAccount("La password deve avere almeno 8 caratteri.");
+    return;
+  }
+  if (password !== ripetuta) {
+    messaggioAccount("Le due password non sono uguali.");
+    return;
+  }
+  messaggioAccount("Un attimo...");
+  var risposta = await statoAccount.client.auth.updateUser({ password: password });
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+    return;
+  }
+  statoAccount.recupero = false;
+  disegnaAccount();
+  avviso("Nuova password salvata");
+}
+
+async function esciDallAccount() {
+  await statoAccount.client.auth.signOut({ scope: "local" });
+  avviso("Sei uscito: il piano resta su questo dispositivo");
+}
+
+// per un computer non tuo: esce e toglie il piano da questo dispositivo (resta nell'account)
+async function esciECancella() {
+  if (!esciCancellandoArmato) {
+    esciCancellandoArmato = true;
+    disegnaAccount();
+    return;
+  }
+  await statoAccount.client.auth.signOut({ scope: "local" });
+  localStorage.removeItem(CHIAVE);
+  localStorage.removeItem(CHIAVE_SYNC);
+  location.replace(location.pathname);
+}
+
+async function eliminaAccount() {
+  if (!eliminaAccountArmato) {
+    eliminaAccountArmato = true;
+    disegnaAccount();
+    return;
+  }
+  messaggioAccount("Un attimo...");
+  var risposta = await statoAccount.client.rpc("elimina_mio_account");
+  if (risposta.error) {
+    messaggioAccount(erroreInItaliano(risposta.error));
+    return;
+  }
+  await statoAccount.client.auth.signOut({ scope: "local" });
+  avviso("Account eliminato: il piano resta solo su questo dispositivo");
+}
+
+function apriCodiceDaAccount() {
+  document.getElementById("finestra-account").close();
+  apriSincronizzazione();
+}
+
 // ---------- avvio ----------
 caricaCodice();
 disegnaTutto();
 dopoAggiornamento();
 aggiornaBottoneSync();
+avviaAccount();
 sincronizza();
 setInterval(sincronizzaSeVisibile, OGNI_QUANTO);
 document.addEventListener("visibilitychange", sincronizzaSeVisibile);
