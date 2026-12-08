@@ -361,6 +361,55 @@
   #calendario { display: none; padding: 22px 28px 40px; }
   body.vista-calendario main { display: none; }
   body.vista-calendario #calendario { display: block; }
+
+  /* pagina dell'orario */
+  #orario { display: none; padding: 22px 28px 40px; }
+  body.vista-orario main { display: none; }
+  body.vista-orario #orario { display: block; }
+  .semestri-orario { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .semestre-orario { border: 1px solid var(--linea); background: var(--carta); border-radius: 20px; padding: 6px 13px; cursor: pointer; font: inherit; font-size: 14px; color: var(--grigio); }
+  .semestre-orario.attivo { background: var(--blu); border-color: var(--blu); color: #fff; font-weight: 600; }
+  .semestre-orario span { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: rgba(0, 0, 0, .08); font-size: 12px; margin-left: 3px; }
+  .semestre-orario.attivo span { background: rgba(255, 255, 255, .25); }
+  .orario-scorri { overflow-x: auto; }
+  .orario { min-width: 640px; }
+  .orario-testa, .orario-corpo { display: grid; grid-template-columns: 46px repeat(7, minmax(0, 1fr)); gap: 0 4px; }
+  .orario-giorno { text-align: center; font-weight: 700; font-size: 13px; color: #374151; padding: 4px 0 8px; }
+  .orario-ore { position: relative; }
+  .orario-ora { position: absolute; right: 6px; font-size: 11.5px; color: var(--grigio); transform: translateY(-7px); }
+  .orario-ora:first-child { transform: none; }
+  .orario-colonna { position: relative; background: #fff; border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+  .orario-colonna.weekend { background: #fafbfd; }
+  .fascia { position: absolute; left: 0; width: 100%; border: none; border-top: 1px solid #eef0f5; background: transparent; cursor: pointer; padding: 0; }
+  .fascia:first-child { border-top: none; }
+  .fascia:hover { background: #eef3ff; }
+  .lezione {
+    position: absolute;
+    border: none;
+    border-left: 4px solid;
+    border-radius: 6px;
+    padding: 3px 5px;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    font: inherit;
+    box-shadow: 0 1px 3px rgba(30, 40, 70, .12);
+  }
+  .lezione:hover { filter: brightness(.97); }
+  .lezione-nome { font-weight: 700; font-size: 12px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lezione-ore { font-size: 11px; margin-top: 2px; opacity: .9; }
+  .lezione-sigla { display: none; font-weight: 800; font-size: 11px; }
+  .lezione-aula { font-size: 11px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .legenda-orario { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: #374151; }
+  .voce-legenda { display: inline-flex; align-items: center; gap: 6px; }
+  .esami-lezione { display: flex; flex-direction: column; gap: 6px; }
+  .esame-lezione { display: flex; align-items: center; gap: 8px; text-align: left; border: 2px solid var(--linea); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; font-size: 14px; color: var(--testo); }
+  .esame-lezione.scelto { font-weight: 700; }
+  .colori { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .campione { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--linea); cursor: pointer; padding: 0; }
+  .campione.scelto { box-shadow: 0 0 0 3px var(--testo); }
+  .campione-libero { position: relative; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--linea); cursor: pointer; margin: 0; font-size: 16px; }
+  .campione-libero input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
   .cal-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
   .cal-testa h2 { margin: 0; font-size: 20px; }
   .cal-colonne { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: start; margin-top: 12px; }
@@ -544,15 +593,30 @@
       flex: 1;
       border: none;
       border-radius: 10px;
-      padding: 10px 4px;
+      padding: 6px 2px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 12px;
       white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
       background: #f0f2f7;
       color: var(--grigio);
     }
     .schede-telefono button.attiva { background: var(--blu); color: #fff; }
     .viste { display: none; }
+    .schede-telefono button b { font-size: 18px; font-weight: 400; line-height: 1.1; }
+    #orario { padding: 14px 8px 20px; }
+    #orario .pannello { padding: 10px 6px; }
+    .orario { min-width: 0; }
+    .orario-testa, .orario-corpo { grid-template-columns: 30px repeat(7, minmax(0, 1fr)); gap: 0 2px; }
+    .orario-ora { font-size: 9.5px; right: 3px; }
+    .orario-giorno { font-size: 11px; }
+    .lezione { padding: 2px 2px 2px 3px; border-left-width: 3px; }
+    .lezione-nome, .lezione-aula { display: none; }
+    .lezione-sigla { display: block; font-size: 10px; letter-spacing: -.2px; }
+    .lezione-ore { font-size: 9px; }
     #calendario { padding: 14px 12px 20px; }
     .giorno { min-height: 54px; padding: 3px 2px; }
     .chip { font-size: 10px; padding: 0 2px; text-overflow: clip; }
@@ -573,7 +637,7 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: #fff; font-size: 12px; }
     header { position: static; border: none; padding: 0 0 8px; }
-    #catalogo, .bottoni-testata, footer, .schede-telefono, dialog, .viste, #calendario, #prossimi-piano { display: none !important; }
+    #catalogo, .bottoni-testata, footer, .schede-telefono, dialog, .viste, #calendario, #orario, #prossimi-piano { display: none !important; }
     main { display: block; padding: 0; }
     .pannello { padding: 10px; }
     .anno { margin-top: 12px; break-inside: avoid; }
@@ -614,6 +678,7 @@
     <div class="viste">
       <button id="vista-piano" class="attiva" onclick="mostraVista('piano')">📋 Piano</button>
       <button id="vista-calendario" onclick="mostraVista('calendario')">📅 Calendario</button>
+      <button id="vista-orario" onclick="mostraVista('orario')">🕘 Orario</button>
     </div>
     <div class="bottoni-testata">
       <button class="bottone" id="bottone-sync" onclick="apriSincronizzazione()">☁ Sincronizza</button>
@@ -653,6 +718,19 @@
   </section>
 </main>
 
+<!-- orario delle lezioni: un orario per ogni anno e semestre -->
+<section id="orario">
+  <div class="cal-testa">
+    <h2>🕘 Orario delle lezioni</h2>
+  </div>
+  <div class="semestri-orario" id="or-semestri"></div>
+  <div class="info" style="margin-bottom:10px">Tocca una casella per aggiungere una lezione, tocca una lezione per cambiarla. Ogni semestre ha il suo orario: cambiando semestre quello di prima resta salvato.</div>
+  <div class="pannello">
+    <div class="orario-scorri"><div class="orario" id="or-griglia"></div></div>
+    <div class="legenda-orario" id="or-legenda"></div>
+  </div>
+</section>
+
 <!-- calendario con tutte le date del diario -->
 <section id="calendario">
   <div class="cal-testa">
@@ -672,9 +750,10 @@
 <div id="avviso"></div>
 
 <nav class="schede-telefono">
-  <button id="scheda-piano" class="attiva" onclick="mostraVista('piano')">📋 Piano</button>
-  <button id="scheda-esami" onclick="mostraVista('esami')">📚 Esami</button>
-  <button id="scheda-calendario" onclick="mostraVista('calendario')">📅 Calendario</button>
+  <button id="scheda-piano" class="attiva" onclick="mostraVista('piano')"><b>📋</b>Piano</button>
+  <button id="scheda-esami" onclick="mostraVista('esami')"><b>📚</b>Esami</button>
+  <button id="scheda-calendario" onclick="mostraVista('calendario')"><b>📅</b>Calendario</button>
+  <button id="scheda-orario" onclick="mostraVista('orario')"><b>🕘</b>Orario</button>
 </nav>
 
 <footer>
@@ -768,6 +847,41 @@
     <button class="bottone pericolo sinistra" id="fi-elimina" onclick="eliminaImpegno()">Elimina</button>
     <button class="bottone" onclick="document.getElementById('finestra-impegno').close()">Annulla</button>
     <button class="bottone pieno" onclick="salvaImpegno()">Salva</button>
+  </div>
+</dialog>
+
+<!-- finestra di una lezione dell'orario -->
+<dialog id="finestra-lezione">
+  <div class="finestra-testa">
+    <h3 id="fl-titolo">Nuova lezione</h3>
+    <div class="info" id="fl-sotto"></div>
+  </div>
+  <div class="finestra-corpo">
+    <label>Esame</label>
+    <div class="esami-lezione" id="fl-esami"></div>
+    <label for="fl-giorno">Giorno</label>
+    <select id="fl-giorno"></select>
+    <div class="due due-2">
+      <div>
+        <label for="fl-inizio">Inizio</label>
+        <input type="time" id="fl-inizio" min="08:00" max="20:00" step="300">
+      </div>
+      <div>
+        <label for="fl-fine">Fine</label>
+        <input type="time" id="fl-fine" min="08:00" max="20:00" step="300">
+      </div>
+    </div>
+    <label for="fl-aula">Aula (se vuoi)</label>
+    <input type="text" id="fl-aula" placeholder="Es. Aula 2, via Ariosto 25" maxlength="60">
+    <label>Colore dell'esame</label>
+    <div class="colori" id="fl-colori"></div>
+    <div class="info" id="fl-nota-colore" style="margin-top:4px"></div>
+    <div id="fl-messaggio" style="color:#9a5b00;font-size:13px;margin-top:8px"></div>
+  </div>
+  <div class="finestra-piede">
+    <button class="bottone pericolo sinistra" id="fl-elimina" onclick="eliminaLezione()">Elimina</button>
+    <button class="bottone" onclick="document.getElementById('finestra-lezione').close()">Annulla</button>
+    <button class="bottone pieno" onclick="salvaLezione()">Salva</button>
   </div>
 </dialog>
 
@@ -866,7 +980,7 @@ var CHIAVE = "piano_di_studi_dati";
 //   consigli: { id: { da: "Marco" } }           esami consigliati dagli amici
 // ------------------------------------------------------------------
 function datiVuoti() {
-  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [] };
+  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [], orari: {}, coloriEsami: {}, semestreOrario: "" };
 }
 
 // i dati vecchi non hanno esiti e consigli: li aggiungo vuoti
@@ -879,6 +993,8 @@ function completaDati(letti) {
   if (!letti.consigli) { letti.consigli = vuoti.consigli; }
   if (!letti.aggiornato) { letti.aggiornato = 0; }
   if (!letti.impegni) { letti.impegni = []; }
+  if (!letti.orari) { letti.orari = {}; }
+  if (!letti.coloriEsami) { letti.coloriEsami = {}; }
   // i piani fatti prima della scelta del corso sono di Data Science
   if (letti.corso === undefined) { letti.corso = "ds"; }
   return letti;
@@ -1451,6 +1567,9 @@ function disegnaTutto() {
   disegnaProssimiPiano();
   if (document.body.classList.contains("vista-calendario")) {
     disegnaCalendario();
+  }
+  if (document.body.classList.contains("vista-orario")) {
+    disegnaOrario();
   }
   disegnaCatalogo();
   disegnaRegole();
@@ -2187,6 +2306,11 @@ function avviso(testo) {
 function mostraVista(quale) {
   document.body.classList.remove("vista-esami");
   document.body.classList.remove("vista-calendario");
+  document.body.classList.remove("vista-orario");
+  if (quale === "orario") {
+    document.body.classList.add("vista-orario");
+    disegnaOrario();
+  }
   if (quale === "esami") {
     document.body.classList.add("vista-esami");
   }
@@ -2194,7 +2318,7 @@ function mostraVista(quale) {
     document.body.classList.add("vista-calendario");
     disegnaCalendario();
   }
-  var nomi = ["piano", "esami", "calendario"];
+  var nomi = ["piano", "esami", "calendario", "orario"];
   for (var i = 0; i < nomi.length; i++) {
     var scheda = document.getElementById("scheda-" + nomi[i]);
     var vista = document.getElementById("vista-" + nomi[i]);
@@ -2293,6 +2417,9 @@ function staiScrivendo() {
     return true;
   }
   if (document.getElementById("finestra-impegno").open) {
+    return true;
+  }
+  if (document.getElementById("finestra-lezione").open) {
     return true;
   }
   return false;
@@ -3640,6 +3767,506 @@ function aspettoProssimo(prossimo) {
     return { icona: "🔸", colore: COLORE_TAPPA, chiaro: CHIARO_TAPPA, pdfColore: [234, 88, 12], pdfChiaro: [255, 241, 230] };
   }
   return tipoImpegno(prossimo.tipo);
+}
+
+// ------------------------------------------------------------------
+// Orario delle lezioni: settimana da lunedì a domenica, dalle 8 alle 20.
+// Un orario per ogni anno e semestre, così cambiando semestre non si perde niente:
+// dati.orari = { "1-1": [ { id, esame, giorno: 0-6, inizio: "08:15", fine: "10:00", aula } ], "1-2": [...], ... }
+// dati.coloriEsami = { idEsame: "#2f5bd3" }   (il colore scelto per ogni esame)
+// dati.semestreOrario = "1-1"                 (l'ultimo semestre guardato)
+// ------------------------------------------------------------------
+var ORA_INIZIO = 8;
+var ORA_FINE = 20;
+var ALTEZZA_ORA = 56;
+var GIORNI_ORARIO = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
+var GIORNI_ORARIO_CORTI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+var SEMESTRI_ORARIO = [
+  { chiave: "1-1", nome: "1° anno · 1° semestre" },
+  { chiave: "1-2", nome: "1° anno · 2° semestre" },
+  { chiave: "2-1", nome: "2° anno · 1° semestre" },
+  { chiave: "2-2", nome: "2° anno · 2° semestre" }
+];
+var PALETTE_ORARIO = ["#2f5bd3", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
+
+var lezioneAperta = null;
+var esameLezione = "";
+var coloreLezione = "";
+var eliminaLezioneArmato = false;
+
+// ---------- semestre mostrato ----------
+function semestreOrario() {
+  if (dati.semestreOrario) {
+    return dati.semestreOrario;
+  }
+  // da settembre a gennaio è il primo semestre, da febbraio ad agosto il secondo
+  var mese = new Date().getMonth();
+  if (mese >= 1 && mese <= 7) {
+    return "1-2";
+  }
+  return "1-1";
+}
+
+function scegliSemestreOrario(chiave) {
+  dati.semestreOrario = chiave;
+  salvaDati();
+  disegnaOrario();
+}
+
+function lezioniDelSemestre(chiave) {
+  if (!dati.orari[chiave]) {
+    dati.orari[chiave] = [];
+  }
+  return dati.orari[chiave];
+}
+
+function nomeSemestre(chiave) {
+  for (var i = 0; i < SEMESTRI_ORARIO.length; i++) {
+    if (SEMESTRI_ORARIO[i].chiave === chiave) {
+      return SEMESTRI_ORARIO[i].nome;
+    }
+  }
+  return "";
+}
+
+// ---------- ore ----------
+function minuti(ora) {
+  var parti = ora.split(":");
+  return parseInt(parti[0], 10) * 60 + parseInt(parti[1], 10);
+}
+
+function oraDaMinuti(totale) {
+  return dueCifre(Math.floor(totale / 60)) + ":" + dueCifre(totale % 60);
+}
+
+// "08:15" diventa "8:15"
+function oraBella(ora) {
+  if (ora.charAt(0) === "0") {
+    return ora.substring(1);
+  }
+  return ora;
+}
+
+// ---------- colori ----------
+function coloreEsame(id) {
+  if (dati.coloriEsami[id]) {
+    return dati.coloriEsami[id];
+  }
+  return "#64748b";
+}
+
+// la versione chiara di un colore, per lo sfondo dei blocchi
+function chiaroDi(colore) {
+  var rosso = parseInt(colore.substring(1, 3), 16);
+  var verde = parseInt(colore.substring(3, 5), 16);
+  var blu = parseInt(colore.substring(5, 7), 16);
+  rosso = Math.round(rosso * 0.16 + 255 * 0.84);
+  verde = Math.round(verde * 0.16 + 255 * 0.84);
+  blu = Math.round(blu * 0.16 + 255 * 0.84);
+  return "rgb(" + rosso + "," + verde + "," + blu + ")";
+}
+
+// a un esame nuovo do il primo colore della tavolozza non ancora usato
+function primoColoreLibero() {
+  var usati = [];
+  for (var id in dati.coloriEsami) {
+    usati.push(dati.coloriEsami[id]);
+  }
+  for (var i = 0; i < PALETTE_ORARIO.length; i++) {
+    if (usati.indexOf(PALETTE_ORARIO[i]) < 0) {
+      return PALETTE_ORARIO[i];
+    }
+  }
+  var quanti = 0;
+  for (var chiave in dati.coloriEsami) {
+    quanti = quanti + 1;
+  }
+  return PALETTE_ORARIO[quanti % PALETTE_ORARIO.length];
+}
+
+// ---------- esami del semestre ----------
+function esamiDelSemestreOrario(chiave) {
+  var anno = parseInt(chiave.charAt(0), 10);
+  var sem = parseInt(chiave.charAt(2), 10);
+  var lista = tuttiGliEsami();
+  var scelti = [];
+  for (var i = 0; i < lista.length; i++) {
+    var esame = lista[i];
+    if (!eNelPiano(esame) || esame.anno !== anno) {
+      continue;
+    }
+    if (esame.sem === sem || esame.sem === "annuale") {
+      scelti.push(esame);
+    }
+  }
+  return scelti;
+}
+
+// ---------- disegno della pagina ----------
+function disegnaOrario() {
+  var chiave = semestreOrario();
+
+  var bottoni = "";
+  for (var s = 0; s < SEMESTRI_ORARIO.length; s++) {
+    var classe = "semestre-orario";
+    if (SEMESTRI_ORARIO[s].chiave === chiave) {
+      classe = classe + " attivo";
+    }
+    var quante = lezioniDelSemestre(SEMESTRI_ORARIO[s].chiave).length;
+    var conta = "";
+    if (quante > 0) {
+      conta = ' <span>' + quante + '</span>';
+    }
+    bottoni = bottoni + '<button class="' + classe + '" onclick="scegliSemestreOrario(\'' + SEMESTRI_ORARIO[s].chiave + '\')">' + SEMESTRI_ORARIO[s].nome + conta + '</button>';
+  }
+  document.getElementById("or-semestri").innerHTML = bottoni;
+
+  var lezioni = lezioniDelSemestre(chiave);
+  var altezza = (ORA_FINE - ORA_INIZIO) * ALTEZZA_ORA;
+
+  // intestazione con i giorni
+  var html = '<div class="orario-testa"><div></div>';
+  for (var g = 0; g < 7; g++) {
+    html = html + '<div class="orario-giorno">' + GIORNI_ORARIO_CORTI[g] + '</div>';
+  }
+  html = html + '</div><div class="orario-corpo">';
+
+  // colonna delle ore
+  html = html + '<div class="orario-ore" style="height:' + altezza + 'px">';
+  for (var h = ORA_INIZIO; h < ORA_FINE; h++) {
+    html = html + '<div class="orario-ora" style="top:' + ((h - ORA_INIZIO) * ALTEZZA_ORA) + 'px">' + h + ':00</div>';
+  }
+  html = html + '</div>';
+
+  // una colonna per giorno: le fasce da un'ora e sopra le lezioni
+  for (var giorno = 0; giorno < 7; giorno++) {
+    var classeColonna = "orario-colonna";
+    if (giorno >= 5) {
+      classeColonna = classeColonna + " weekend";
+    }
+    html = html + '<div class="' + classeColonna + '" style="height:' + altezza + 'px">';
+    for (var ora = ORA_INIZIO; ora < ORA_FINE; ora++) {
+      html = html + '<button class="fascia" title="' + GIORNI_ORARIO[giorno] + ', ' + ora + ':00–' + (ora + 1) + ':00" style="top:' + ((ora - ORA_INIZIO) * ALTEZZA_ORA) + 'px;height:' + ALTEZZA_ORA + 'px" onclick="apriLezione(null, ' + giorno + ', ' + ora + ')"></button>';
+    }
+    html = html + blocchiDelGiorno(lezioni, giorno);
+    html = html + '</div>';
+  }
+  html = html + '</div>';
+  document.getElementById("or-griglia").innerHTML = html;
+
+  // legenda: ore a settimana per ogni esame
+  var perEsame = {};
+  var ordine = [];
+  for (var l = 0; l < lezioni.length; l++) {
+    var lezione = lezioni[l];
+    if (!perEsame[lezione.esame]) {
+      perEsame[lezione.esame] = 0;
+      ordine.push(lezione.esame);
+    }
+    perEsame[lezione.esame] = perEsame[lezione.esame] + minuti(lezione.fine) - minuti(lezione.inizio);
+  }
+  var legenda = "";
+  var totale = 0;
+  for (var o = 0; o < ordine.length; o++) {
+    var colore = coloreEsame(ordine[o]);
+    totale = totale + perEsame[ordine[o]];
+    legenda = legenda + '<span class="voce-legenda"><i class="pallino" style="background:' + colore + '"></i><span><b>' + proteggi(siglaEsame(nomeEsameDaId(ordine[o]))) + '</b> · ' + proteggi(nomeEsameDaId(ordine[o])) + ' · <b>' + testoOre(perEsame[ordine[o]]) + '</b></span></span>';
+  }
+  if (legenda === "") {
+    legenda = '<span class="info">Nessuna lezione in questo semestre: tocca una casella per aggiungerne una.</span>';
+  } else {
+    legenda = legenda + '<span class="voce-legenda"><span>Totale · <b>' + testoOre(totale) + ' a settimana</b></span></span>';
+  }
+  document.getElementById("or-legenda").innerHTML = legenda;
+}
+
+// sigla dell'esame per gli schermi piccoli: "Fundamentals of Data Science" diventa "FDS"
+function siglaEsame(nome) {
+  var piccole = ["of", "and", "for", "the", "in", "to", "di", "e", "per", "la", "le", "il", "lo", "dei", "delle", "del", "della", "degli", "con", "a", "da", "nel", "nella", "-", "–"];
+  var parole = nome.split(" ");
+  var sigla = "";
+  for (var i = 0; i < parole.length; i++) {
+    var parola = parole[i];
+    if (parola === "" || piccole.indexOf(parola.toLowerCase()) >= 0) {
+      continue;
+    }
+    if (parola.charAt(0) === "(") {
+      continue;
+    }
+    sigla = sigla + parola.charAt(0).toUpperCase();
+  }
+  if (sigla.length <= 1) {
+    return nome.substring(0, 4);
+  }
+  return sigla.substring(0, 5);
+}
+
+function testoOre(totaleMinuti) {
+  var ore = Math.floor(totaleMinuti / 60);
+  var resto = totaleMinuti % 60;
+  if (resto === 0) {
+    return ore + " h";
+  }
+  return ore + " h " + resto + " min";
+}
+
+// i blocchi delle lezioni di un giorno; se due si sovrappongono stanno affiancati
+function blocchiDelGiorno(lezioni, giorno) {
+  var delGiorno = [];
+  for (var i = 0; i < lezioni.length; i++) {
+    if (lezioni[i].giorno === giorno) {
+      delGiorno.push(lezioni[i]);
+    }
+  }
+  for (var a = 0; a < delGiorno.length; a++) {
+    for (var b = a + 1; b < delGiorno.length; b++) {
+      if (delGiorno[b].inizio < delGiorno[a].inizio) {
+        var scambio = delGiorno[a];
+        delGiorno[a] = delGiorno[b];
+        delGiorno[b] = scambio;
+      }
+    }
+  }
+  // corsie: ogni lezione va nella prima corsia libera
+  var fineCorsie = [];
+  var corsiaDi = [];
+  for (var k = 0; k < delGiorno.length; k++) {
+    var corsia = -1;
+    for (var c = 0; c < fineCorsie.length; c++) {
+      if (fineCorsie[c] <= delGiorno[k].inizio) {
+        corsia = c;
+        break;
+      }
+    }
+    if (corsia === -1) {
+      corsia = fineCorsie.length;
+      fineCorsie.push("");
+    }
+    fineCorsie[corsia] = delGiorno[k].fine;
+    corsiaDi.push(corsia);
+  }
+  var corsie = fineCorsie.length;
+  var html = "";
+  for (var j = 0; j < delGiorno.length; j++) {
+    var lezione = delGiorno[j];
+    var colore = coloreEsame(lezione.esame);
+    var alto = (minuti(lezione.inizio) - ORA_INIZIO * 60) / 60 * ALTEZZA_ORA;
+    var alta = (minuti(lezione.fine) - minuti(lezione.inizio)) / 60 * ALTEZZA_ORA;
+    var larghezza = 100 / corsie;
+    var aula = "";
+    if (lezione.aula) {
+      aula = '<div class="lezione-aula">' + proteggi(lezione.aula) + '</div>';
+    }
+    html = html + '<button class="lezione" onclick="apriLezione(\'' + lezione.id + '\', null, null)" style="top:' + (alto + 1) + 'px;height:' + (alta - 2) + 'px;' +
+      'left:calc(' + (larghezza * corsiaDi[j]) + '% + 2px);width:calc(' + larghezza + '% - 4px);' +
+      'background:' + chiaroDi(colore) + ';border-left-color:' + colore + ';color:' + colore + '">' +
+      '<div class="lezione-nome">' + proteggi(nomeEsameDaId(lezione.esame)) + '</div>' +
+      '<div class="lezione-sigla">' + proteggi(siglaEsame(nomeEsameDaId(lezione.esame))) + '</div>' +
+      '<div class="lezione-ore">' + oraBella(lezione.inizio) + '–' + oraBella(lezione.fine) + '</div>' + aula + '</button>';
+  }
+  return html;
+}
+
+// ---------- finestra della lezione ----------
+function trovaLezione(id) {
+  var lezioni = lezioniDelSemestre(semestreOrario());
+  for (var i = 0; i < lezioni.length; i++) {
+    if (lezioni[i].id === id) {
+      return lezioni[i];
+    }
+  }
+  return null;
+}
+
+function apriLezione(id, giorno, ora) {
+  var chiave = semestreOrario();
+  lezioneAperta = id;
+  eliminaLezioneArmato = false;
+  var lezione = null;
+  if (id) {
+    lezione = trovaLezione(id);
+  }
+  var opzioniGiorni = "";
+  var giornoScelto2 = giorno;
+  if (lezione) {
+    giornoScelto2 = lezione.giorno;
+  }
+  for (var g = 0; g < 7; g++) {
+    opzioniGiorni = opzioniGiorni + opzione(g, GIORNI_ORARIO[g], giornoScelto2);
+  }
+  document.getElementById("fl-giorno").innerHTML = opzioniGiorni;
+
+  if (lezione) {
+    esameLezione = lezione.esame;
+    document.getElementById("fl-titolo").textContent = "Modifica lezione";
+    document.getElementById("fl-inizio").value = lezione.inizio;
+    document.getElementById("fl-fine").value = lezione.fine;
+    document.getElementById("fl-aula").value = lezione.aula || "";
+    document.getElementById("fl-elimina").style.display = "";
+  } else {
+    esameLezione = "";
+    document.getElementById("fl-titolo").textContent = "Nuova lezione";
+    document.getElementById("fl-inizio").value = oraDaMinuti(ora * 60);
+    document.getElementById("fl-fine").value = oraDaMinuti((ora + 1) * 60);
+    document.getElementById("fl-aula").value = "";
+    document.getElementById("fl-elimina").style.display = "none";
+  }
+  // se nel semestre c'è un esame solo, è già scelto
+  var esami = esamiDelSemestreOrario(chiave);
+  if (!esameLezione && esami.length === 1) {
+    esameLezione = esami[0].id;
+  }
+  coloreLezione = "";
+  if (esameLezione) {
+    coloreLezione = dati.coloriEsami[esameLezione] || "";
+  }
+  document.getElementById("fl-sotto").textContent = nomeSemestre(chiave);
+  document.getElementById("fl-elimina").textContent = "Elimina";
+  document.getElementById("fl-messaggio").textContent = "";
+  disegnaEsamiLezione();
+  disegnaColoriLezione();
+  document.getElementById("finestra-lezione").showModal();
+}
+
+function disegnaEsamiLezione() {
+  var chiave = semestreOrario();
+  var esami = esamiDelSemestreOrario(chiave);
+  // l'esame di una lezione già salvata resta nell'elenco anche se non è più nel piano
+  var presente = false;
+  for (var i = 0; i < esami.length; i++) {
+    if (esami[i].id === esameLezione) {
+      presente = true;
+    }
+  }
+  var html = "";
+  if (esameLezione && !presente) {
+    html = html + bottoneEsameLezione(esameLezione, nomeEsameDaId(esameLezione));
+  }
+  for (var j = 0; j < esami.length; j++) {
+    html = html + bottoneEsameLezione(esami[j].id, esami[j].nome);
+  }
+  if (html === "") {
+    html = '<div class="info">Nel piano non ci sono esami di questo semestre. Aggiungili dall\'elenco degli esami, poi torna qui.</div>';
+  }
+  document.getElementById("fl-esami").innerHTML = html;
+}
+
+function bottoneEsameLezione(id, nome) {
+  var colore = coloreEsame(id);
+  if (!dati.coloriEsami[id]) {
+    colore = "#94a3b8";
+  }
+  if (id === esameLezione && coloreLezione) {
+    colore = coloreLezione;
+  }
+  var classe = "esame-lezione";
+  var stile = "";
+  if (id === esameLezione) {
+    classe = classe + " scelto";
+    stile = ' style="border-color:' + colore + ';background:' + chiaroDi(colore) + '"';
+  }
+  return '<button class="' + classe + '"' + stile + ' onclick="scegliEsameLezione(\'' + id + '\')"><i class="pallino" style="background:' + colore + '"></i> ' + proteggi(nome) + '</button>';
+}
+
+function scegliEsameLezione(id) {
+  esameLezione = id;
+  coloreLezione = dati.coloriEsami[id] || "";
+  disegnaEsamiLezione();
+  disegnaColoriLezione();
+}
+
+function disegnaColoriLezione() {
+  var attuale = coloreLezione;
+  if (!attuale) {
+    attuale = primoColoreLibero();
+  }
+  var html = "";
+  for (var i = 0; i < PALETTE_ORARIO.length; i++) {
+    var classe = "campione";
+    if (PALETTE_ORARIO[i] === attuale) {
+      classe = classe + " scelto";
+    }
+    html = html + '<button class="' + classe + '" style="background:' + PALETTE_ORARIO[i] + '" title="' + PALETTE_ORARIO[i] + '" onclick="scegliColoreLezione(\'' + PALETTE_ORARIO[i] + '\')"></button>';
+  }
+  html = html + '<label class="campione-libero" title="Un altro colore">🎨<input type="color" value="' + attuale + '" onchange="scegliColoreLezione(this.value)"></label>';
+  document.getElementById("fl-colori").innerHTML = html;
+  var nota = "Vale per tutte le lezioni di questo esame.";
+  if (!esameLezione) {
+    nota = "Prima scegli l'esame.";
+  }
+  document.getElementById("fl-nota-colore").textContent = nota;
+}
+
+function scegliColoreLezione(colore) {
+  coloreLezione = colore;
+  disegnaEsamiLezione();
+  disegnaColoriLezione();
+}
+
+function salvaLezione() {
+  var messaggio = document.getElementById("fl-messaggio");
+  var inizio = document.getElementById("fl-inizio").value;
+  var fine = document.getElementById("fl-fine").value;
+  if (!esameLezione) {
+    messaggio.textContent = "Scegli l'esame.";
+    return;
+  }
+  if (!inizio || !fine) {
+    messaggio.textContent = "Scrivi l'ora di inizio e di fine.";
+    return;
+  }
+  if (minuti(fine) <= minuti(inizio)) {
+    messaggio.textContent = "La fine deve venire dopo l'inizio.";
+    return;
+  }
+  if (minuti(inizio) < ORA_INIZIO * 60 || minuti(fine) > ORA_FINE * 60) {
+    messaggio.textContent = "L'orario va dalle " + ORA_INIZIO + ":00 alle " + ORA_FINE + ":00.";
+    return;
+  }
+  var lezioni = lezioniDelSemestre(semestreOrario());
+  var lezione = null;
+  if (lezioneAperta) {
+    lezione = trovaLezione(lezioneAperta);
+  } else {
+    lezione = { id: "lez_" + Date.now() + "_" + Math.floor(Math.random() * 1000) };
+    lezioni.push(lezione);
+  }
+  lezione.esame = esameLezione;
+  lezione.giorno = parseInt(document.getElementById("fl-giorno").value, 10);
+  lezione.inizio = inizio;
+  lezione.fine = fine;
+  lezione.aula = document.getElementById("fl-aula").value.trim();
+  // il colore vale per tutto l'esame
+  if (coloreLezione) {
+    dati.coloriEsami[esameLezione] = coloreLezione;
+  } else if (!dati.coloriEsami[esameLezione]) {
+    dati.coloriEsami[esameLezione] = primoColoreLibero();
+  }
+  document.getElementById("finestra-lezione").close();
+  salvaDati();
+  disegnaOrario();
+}
+
+// per eliminare serve un secondo tocco
+function eliminaLezione() {
+  var bottone = document.getElementById("fl-elimina");
+  if (!eliminaLezioneArmato) {
+    eliminaLezioneArmato = true;
+    bottone.textContent = "Tocca ancora per eliminare";
+    return;
+  }
+  var chiave = semestreOrario();
+  var lezioni = lezioniDelSemestre(chiave);
+  var rimaste = [];
+  for (var i = 0; i < lezioni.length; i++) {
+    if (lezioni[i].id !== lezioneAperta) {
+      rimaste.push(lezioni[i]);
+    }
+  }
+  dati.orari[chiave] = rimaste;
+  document.getElementById("finestra-lezione").close();
+  salvaDati();
+  disegnaOrario();
 }
 
 // ------------------------------------------------------------------
