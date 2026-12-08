@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<title>Piano di studi Sapienza</title>
+<title>La mia università</title>
 <link rel="icon" type="image/png" href="icona.png">
 <link rel="apple-touch-icon" href="icona-192.png">
 <link rel="manifest" href="manifest.json">
@@ -17,7 +17,7 @@
     --testo: #1f2430;
     --grigio: #6b7280;
     --linea: #e3e6ee;
-    --blu: #2f5bd3;
+    --blu: #822433;
 
     --rosso: #d23f3f;
     --rosso-chiaro: #fdeeee;
@@ -96,7 +96,7 @@
     color: var(--testo);
     cursor: pointer;
   }
-  .menu button:hover { background: #f0f3fa; }
+  .menu button:hover { background: #f6f1f2; }
   .menu button.sync-ok { color: #1f7a4a; }
   .menu button.sync-errore { color: #9a5b00; background: var(--giallo-chiaro); }
   .legenda { display: flex; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--grigio); flex-wrap: wrap; }
@@ -123,19 +123,20 @@
     cursor: pointer;
     color: var(--testo);
   }
-  .bottone:hover { background: #f0f3fa; }
+  .bottone:hover { background: #f6f1f2; }
   .bottone.pieno { background: var(--blu); color: #fff; border-color: var(--blu); }
-  .bottone.pieno:hover { background: #244bb5; }
+  .bottone.pieno:hover { background: #6a1d2a; }
   .bottone.pericolo { color: var(--rosso); }
 
   /* ---------- struttura ---------- */
   main {
-    display: grid;
-    grid-template-columns: 400px 1fr;
-    gap: 22px;
+    display: none;
     padding: 22px 28px 40px;
-    align-items: start;
   }
+  body.vista-piano main, body.vista-esami main { display: block; }
+  body.vista-piano #catalogo { display: none; }
+  body.vista-esami #parte-piano { display: none; }
+  #catalogo { max-width: 760px; margin: 0 auto; }
   .pannello {
     background: var(--carta);
     border: 1px solid var(--linea);
@@ -145,12 +146,7 @@
   .pannello h2 { font-size: 16px; margin: 0 0 10px; }
 
   /* ---------- catalogo ---------- */
-  #catalogo {
-    position: sticky;
-    top: 130px;
-    max-height: calc(100vh - 150px);
-    overflow-y: auto;
-  }
+  #catalogo { position: static; }
   .cerca {
     width: 100%;
     padding: 8px 11px;
@@ -194,7 +190,7 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .aggiungi:hover { background: #eef2fb; }
+  .aggiungi:hover { background: #f8eef0; }
   .aggiungi.messo { background: #e9edf5; color: var(--grigio); }
   .fisso { font-size: 12px; color: var(--grigio); white-space: nowrap; }
   .stella {
@@ -348,6 +344,70 @@
 
   .schede-telefono { display: none; }
 
+  /* nuova versione: home e statistiche */
+  #home, #statistiche { display: none; padding: 22px 28px 40px; max-width: 1200px; margin: 0 auto; }
+  body.vista-home #home, body.vista-statistiche #statistiche { display: block; }
+  .titolo-app { flex: 1; min-width: 0; }
+  .home-saluto h2 { margin: 0; font-size: 24px; }
+  .home-saluto .info { margin: 2px 0 14px; }
+  .kpi-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .kpi { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; text-align: left; font: inherit; color: var(--testo); }
+  .kpi-cliccabile { cursor: pointer; }
+  .kpi-cliccabile:hover { box-shadow: 0 3px 12px rgba(30, 40, 70, .08); }
+  .kpi-titolo { font-size: 12.5px; font-weight: 700; color: var(--grigio); text-transform: uppercase; letter-spacing: .03em; }
+  .kpi-numero { font-size: 30px; font-weight: 800; margin: 4px 0 2px; line-height: 1.1; }
+  .kpi-numero span { font-size: 16px; color: var(--grigio); font-weight: 600; }
+  .kpi-numero.kpi-piccolo { font-size: 17px; font-weight: 700; }
+  .kpi-sotto { font-size: 13px; color: var(--grigio); }
+  .kpi-barra { margin-top: 8px; height: 8px; }
+  .home-colonne, .st-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+  .home-colonne > *, .st-colonne > * { min-width: 0; }
+  .lezione-oggi { border-left: 4px solid; border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; font-size: 14px; }
+  .lezione-oggi span { color: var(--grigio); }
+  .mini-settimana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; cursor: pointer; }
+  .mini-nome { text-align: center; font-size: 11px; font-weight: 700; color: var(--grigio); margin-bottom: 3px; }
+  .mini-giorno.oggi .mini-nome { color: var(--blu); }
+  .mini-colonna { position: relative; background: #f5f7fb; border-radius: 6px; overflow: hidden; }
+  .mini-giorno.oggi .mini-colonna { box-shadow: inset 0 0 0 2px var(--blu); }
+  .mini-colonna i { position: absolute; left: 2px; right: 2px; border-radius: 3px; }
+  .avviso-ok { background: var(--verde-chiaro); color: #1f7a4a; border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+  .riga-avviso { display: flex; justify-content: space-between; width: 100%; text-align: left; border: 1px solid #f0dbb4; background: var(--giallo-chiaro); border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; font: inherit; font-size: 14px; cursor: pointer; color: #7a4a00; }
+  .riga-avviso span { font-weight: 700; }
+  .testa-piano { margin-bottom: 16px; }
+  .testa-piano-numeri { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .testa-piano-numeri .totale { margin-left: auto; }
+  .testa-piano .legenda { margin-top: 10px; }
+  .bottone-grande { display: block; width: 100%; margin-top: 22px; background: var(--blu); color: #fff; border: none; border-radius: 14px; padding: 16px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .bottone-grande span { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 2px; }
+  .bottone-grande:hover { background: #6a1d2a; }
+  .barra-grande { height: 16px; border-radius: 8px; }
+  .legenda-cfu { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; color: #374151; }
+  .legenda-cfu span { display: inline-flex; align-items: center; gap: 6px; }
+  .grafico-scorri { overflow-x: auto; }
+  .grafico { width: 100%; height: auto; display: block; }
+  .riga-fascia { display: grid; grid-template-columns: 76px 1fr 28px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13.5px; }
+  .fascia-barra { background: #f0f2f7; border-radius: 6px; height: 18px; overflow: hidden; }
+  .fascia-barra i { display: block; height: 100%; background: #822433; border-radius: 6px; }
+  .riga-fascia b { text-align: right; }
+  .laurea-riga { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--linea); font-size: 14px; flex-wrap: wrap; }
+  .laurea-riga b { font-size: 16px; }
+  .laurea-totale b { font-size: 22px; color: var(--blu); }
+  .input-piccolo { width: 70px !important; padding: 4px 6px !important; display: inline-block; margin: 0 4px; }
+  .esito-calcolo { background: #f8eef0; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
+  .riga-simulazione { display: grid; grid-template-columns: 1fr 120px auto; gap: 6px; }
+  .riga-simulata { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: #f5f3ff; border-radius: 8px; padding: 7px 10px; margin-top: 6px; font-size: 13.5px; }
+  .confronto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .confronto div { background: #f8eef0; border-radius: 10px; padding: 8px 10px; }
+  .confronto span { display: block; font-size: 12px; color: var(--grigio); }
+  .confronto b { font-size: 17px; }
+  .tabella-fatti { display: flex; flex-direction: column; }
+  .riga-fatto { display: grid; grid-template-columns: 90px 1fr 44px 74px; gap: 8px; padding: 8px 6px; border: none; border-bottom: 1px solid var(--linea); background: none; text-align: left; font: inherit; font-size: 13.5px; color: var(--testo); cursor: pointer; }
+  .riga-fatto.testa { font-weight: 700; color: var(--grigio); font-size: 12px; text-transform: uppercase; cursor: default; }
+  .riga-fatto:hover:not(.testa) { background: #f5f7fb; }
+  @media screen and (max-width: 980px) {
+    .home-colonne, .st-colonne { grid-template-columns: 1fr; }
+  }
+
   /* piano / calendario (sul PC in alto, sul telefono nelle schede in basso) */
   .viste { display: flex; gap: 4px; background: #eef1f7; border-radius: 10px; padding: 3px; flex: 1 1 100%; }
   .viste button { flex: 1; border: none; background: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--grigio); font-weight: 600; font-size: 15px; }
@@ -417,7 +477,7 @@
   .orario-colonna.weekend { background: #fafbfd; }
   .fascia { position: absolute; left: 0; width: 100%; border: none; border-top: 1px solid #eef0f5; background: transparent; cursor: pointer; padding: 0; }
   .fascia:first-child { border-top: none; }
-  .fascia:hover { background: #eef3ff; }
+  .fascia:hover { background: #f8eef0; }
   .lezione {
     position: absolute;
     border: none;
@@ -612,9 +672,7 @@
     main { padding: 14px 12px 20px; gap: 14px; }
     .semestri { grid-template-columns: 1fr; }
     footer { padding: 0 14px 20px; }
-    #catalogo { display: none; }
-    body.vista-esami #catalogo { display: block; }
-    body.vista-esami #parte-piano { display: none; }
+
     .schede-telefono {
       display: flex;
       position: fixed;
@@ -647,7 +705,16 @@
     }
     .schede-telefono button.attiva { background: var(--blu); color: #fff; }
     .viste { display: none; }
-    .schede-telefono button b { font-size: 23px; font-weight: 400; line-height: 1.1; }
+    .schede-telefono button b { font-size: 22px; font-weight: 400; line-height: 1.1; }
+    .schede-telefono { gap: 5px; }
+    .schede-telefono button { font-size: 11.5px; letter-spacing: -.2px; }
+    #home, #statistiche { padding: 14px 12px 20px; }
+    .kpi-griglia { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 11px 12px; }
+    .kpi-numero { font-size: 24px; }
+    .riga-fatto { grid-template-columns: 74px 1fr 34px 62px; font-size: 12.5px; }
+    .riga-simulazione { grid-template-columns: 1fr 1fr; }
+    .riga-simulazione button { grid-column: 1 / 3; }
     #avviso { bottom: calc(84px + env(safe-area-inset-bottom)); }
     #orario { padding: 14px 8px 20px; }
     #orario .pannello { padding: 10px 6px; }
@@ -679,7 +746,8 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: #fff; font-size: 12px; }
     header { position: static; border: none; padding: 0 0 8px; }
-    #catalogo, .menu-contenitore, footer, .schede-telefono, dialog, .viste, #calendario, #orario, #prossimi-piano { display: none !important; }
+    #catalogo, .menu-contenitore, footer, .schede-telefono, dialog, .viste, #calendario, #orario, #home, #statistiche { display: none !important; }
+    main { display: block !important; }
     main { display: block; padding: 0; }
     .pannello { padding: 10px; }
     .anno { margin-top: 12px; break-inside: avoid; }
@@ -704,18 +772,13 @@
   }
 </style>
 </head>
-<body>
+<body class="vista-home">
 
 <header>
   <div class="riga-testata">
-    <div>
-      <h1>Il mio piano di studi</h1>
+    <div class="titolo-app">
+      <h1>La mia università</h1>
       <div class="sottotitolo"><span id="sottotitolo"></span> · <button class="link-piccolo" onclick="mostraSceltaCorso(true)">cambia corso</button></div>
-    </div>
-    <div class="voti" id="voti"></div>
-    <div class="totale">
-      <div class="totale-numeri"><span>CFU nel piano</span><span><b id="cfu-totali">0</b> / 120</span></div>
-      <div class="barra" id="barra-totale"></div>
     </div>
     <div class="menu-contenitore" id="menu-contenitore">
       <button class="bottone bottone-menu" id="bottone-menu" onclick="apriChiudiMenu()" aria-haspopup="true" aria-expanded="false">☰ Menu<i class="pallino-sync" id="pallino-sync"></i></button>
@@ -729,12 +792,70 @@
       <input type="file" id="file-copia" accept=".json" style="display:none" onchange="ripristinaCopia(this)">
     </div>
     <div class="viste">
-      <button id="vista-piano" class="attiva" onclick="mostraVista('piano')">📋 Piano</button>
+      <button id="vista-piano" onclick="mostraVista('piano')">📋 Piano di studi</button>
       <button id="vista-calendario" onclick="mostraVista('calendario')">📅 Calendario</button>
+      <button id="vista-home" class="attiva" onclick="mostraVista('home')">🏠 Home</button>
       <button id="vista-orario" onclick="mostraVista('orario')">🕘 Orario</button>
+      <button id="vista-statistiche" onclick="mostraVista('statistiche')">📊 Statistiche</button>
     </div>
   </div>
-  <div class="legenda">
+</header>
+
+<!-- home: il riassunto -->
+<section id="home">
+  <div class="home-saluto">
+    <h2 id="home-saluto">Ciao!</h2>
+    <div class="info" id="home-data"></div>
+  </div>
+  <div class="kpi-griglia" id="home-kpi"></div>
+  <div class="home-colonne">
+    <div class="pannello" id="prossimi-piano"></div>
+    <div class="pannello" id="home-orario"></div>
+  </div>
+</section>
+
+<!-- statistiche -->
+<section id="statistiche">
+  <div class="cal-testa"><h2>📊 Statistiche</h2></div>
+  <div class="kpi-griglia" id="st-kpi"></div>
+  <div class="pannello" style="margin-top:16px">
+    <h2>CFU</h2>
+    <div id="st-cfu"></div>
+  </div>
+  <div class="st-colonne">
+    <div class="pannello"><h2>Voti esame per esame</h2><div id="st-grafico-voti"></div></div>
+    <div class="pannello"><h2>Quanti voti per fascia</h2><div id="st-grafico-distribuzione"></div></div>
+  </div>
+  <div class="st-colonne">
+    <div class="pannello"><h2>🎓 Voto di laurea</h2><div id="st-laurea"></div></div>
+    <div class="pannello"><h2>🤔 Accettare o rifiutare un voto?</h2><div id="st-rifiuto"></div></div>
+  </div>
+  <div class="st-colonne">
+    <div class="pannello"><h2>🧪 Simulazione</h2><div id="st-simulazione"></div></div>
+    <div class="pannello"><h2>✓ Esami fatti</h2><div id="st-elenco"></div></div>
+  </div>
+</section>
+
+<main>
+  <aside class="pannello" id="catalogo">
+    <button class="bottone" style="margin-bottom:12px" onclick="mostraVista('piano')">‹ Torna al piano di studi</button>
+    <h2>Gli esami del tuo corso</h2>
+    <input class="cerca" type="text" id="cerca" placeholder="Cerca un esame..." oninput="disegnaCatalogo()">
+    <label class="solo-consigliati"><input type="checkbox" id="solo-consigliati" onchange="disegnaCatalogo()"> Mostra solo i consigliati <span style="color:#e3a008">★</span></label>
+    <div id="lista-catalogo"></div>
+  </aside>
+
+  <section id="parte-piano">
+    <div class="pannello testa-piano">
+      <div class="riga-titolo"><h2>📋 Piano di studi</h2></div>
+      <div class="testa-piano-numeri">
+        <div class="voti" id="voti"></div>
+        <div class="totale">
+          <div class="totale-numeri"><span>CFU nel piano</span><span><b id="cfu-totali">0</b> / 120</span></div>
+          <div class="barra" id="barra-totale"></div>
+        </div>
+      </div>
+      <div class="legenda">
     <span><i class="pallino" style="background:var(--rosso)"></i> Obbligatori</span>
     <span><i class="pallino" style="background:var(--verde)"></i> A scelta (gruppi)</span>
     <span><i class="pallino" style="background:var(--viola)"></i> <em style="font-style:normal">Scelta libera (<i id="legenda-liberi" style="font-style:normal">12</i> CFU, qualsiasi esame della Sapienza)</em></span>
@@ -742,24 +863,14 @@
     <span><span style="color:#e3a008">★</span> consigliato dagli amici</span>
     <span>Clicca su una materia per note, voto e consigli</span>
   </div>
-</header>
-
-<main>
-  <aside class="pannello" id="catalogo">
-    <h2>Tutti gli esami</h2>
-    <input class="cerca" type="text" id="cerca" placeholder="Cerca un esame..." oninput="disegnaCatalogo()">
-    <label class="solo-consigliati"><input type="checkbox" id="solo-consigliati" onchange="disegnaCatalogo()"> Mostra solo i consigliati <span style="color:#e3a008">★</span></label>
-    <div id="lista-catalogo"></div>
-  </aside>
-
-  <section id="parte-piano">
-    <div class="pannello" id="prossimi-piano" style="margin-bottom:16px"></div>
+    </div>
     <div class="pannello">
       <h2>Regole del piano</h2>
       <div id="avviso-corso"></div>
       <div class="regole" id="regole"></div>
     </div>
     <div id="piano"></div>
+    <button class="bottone-grande" onclick="mostraVista('esami')">📚 Scegli gli esami del piano<span>obbligatori, gruppi a scelta, scelta libera ›</span></button>
   </section>
 </main>
 
@@ -795,10 +906,11 @@
 <div id="avviso"></div>
 
 <nav class="schede-telefono">
-  <button id="scheda-piano" class="attiva" onclick="mostraVista('piano')"><b>📋</b>Piano</button>
-  <button id="scheda-esami" onclick="mostraVista('esami')"><b>📚</b>Esami</button>
+  <button id="scheda-piano" onclick="mostraVista('piano')"><b>📋</b>Piano</button>
   <button id="scheda-calendario" onclick="mostraVista('calendario')"><b>📅</b>Calendario</button>
+  <button id="scheda-home" class="attiva" onclick="mostraVista('home')"><b>🏠</b>Home</button>
   <button id="scheda-orario" onclick="mostraVista('orario')"><b>🕘</b>Orario</button>
+  <button id="scheda-statistiche" onclick="mostraVista('statistiche')"><b>📊</b>Statistiche</button>
 </nav>
 
 <footer>
@@ -1616,6 +1728,12 @@ function disegnaTutto() {
   if (document.body.classList.contains("vista-orario")) {
     disegnaOrario();
   }
+  if (document.body.classList.contains("vista-home")) {
+    disegnaHome();
+  }
+  if (document.body.classList.contains("vista-statistiche")) {
+    disegnaStatistiche();
+  }
   disegnaCatalogo();
   disegnaRegole();
   disegnaPiano();
@@ -1678,6 +1796,11 @@ function apriEsame(id) {
       spunta = " checked";
     }
     esito = '<div class="riquadro"><label class="spunta"><input type="checkbox" id="fe-superato" onchange="aggiornaEsito()"' + spunta + '> Esame superato</label>';
+    var dataEsito = oggiInTesto();
+    if (fatto && fatto.data) {
+      dataEsito = fatto.data;
+    }
+    esito = esito + '<div class="riga-voto" id="fe-riga-data"><span>Data</span><input type="date" id="fe-data-esito" value="' + dataEsito + '" style="width:auto"></div>';
     if (esame.senzaVoto) {
       esito = esito + '<div class="info">Senza voto: conta solo per i CFU.</div>';
     } else {
@@ -1744,6 +1867,14 @@ function apriEsame(id) {
 // mostra il voto solo se l'esame è superato, la lode solo con 30, "da chi" solo se consigliato
 function aggiornaEsito() {
   var superatoSi = document.getElementById("fe-superato");
+  var rigaData = document.getElementById("fe-riga-data");
+  if (superatoSi && rigaData) {
+    if (superatoSi.checked) {
+      rigaData.style.display = "";
+    } else {
+      rigaData.style.display = "none";
+    }
+  }
   var rigaVoto = document.getElementById("fe-riga-voto");
   if (superatoSi && rigaVoto) {
     if (superatoSi.checked) {
@@ -1801,11 +1932,12 @@ function salvaNotaEModifiche() {
     if (!superatoSi.checked) {
       delete dati.esiti[id];
     } else if (esame.senzaVoto) {
-      dati.esiti[id] = { voto: null, lode: false };
+      dati.esiti[id] = { voto: null, lode: false, data: document.getElementById("fe-data-esito").value };
     } else {
       dati.esiti[id] = {
         voto: parseInt(document.getElementById("fe-voto").value, 10),
-        lode: document.getElementById("fe-lode").checked
+        lode: document.getElementById("fe-lode").checked,
+        data: document.getElementById("fe-data-esito").value
       };
     }
   }
@@ -2348,34 +2480,34 @@ function avviso(testo) {
 // ------------------------------------------------------------------
 // Telefono: scheda «Il mio piano» o «Tutti gli esami»
 // ------------------------------------------------------------------
-var vistaAttuale = "piano";
+var vistaAttuale = "home";
 
 function mostraVista(quale) {
   vistaAttuale = quale;
-  document.body.classList.remove("vista-esami");
-  document.body.classList.remove("vista-calendario");
-  document.body.classList.remove("vista-orario");
-  if (quale === "orario") {
-    document.body.classList.add("vista-orario");
-    disegnaOrario();
+  var tutte = ["home", "piano", "esami", "calendario", "orario", "statistiche"];
+  for (var t = 0; t < tutte.length; t++) {
+    document.body.classList.remove("vista-" + tutte[t]);
   }
+  document.body.classList.add("vista-" + quale);
+  if (quale === "home") { disegnaHome(); }
+  if (quale === "calendario") { disegnaCalendario(); }
+  if (quale === "orario") { disegnaOrario(); }
+  if (quale === "statistiche") { disegnaStatistiche(); }
+  // gli esami fanno parte del piano di studi
+  var accesa = quale;
   if (quale === "esami") {
-    document.body.classList.add("vista-esami");
+    accesa = "piano";
   }
-  if (quale === "calendario") {
-    document.body.classList.add("vista-calendario");
-    disegnaCalendario();
-  }
-  var nomi = ["piano", "esami", "calendario", "orario"];
+  var nomi = ["home", "piano", "calendario", "orario", "statistiche"];
   for (var i = 0; i < nomi.length; i++) {
     var scheda = document.getElementById("scheda-" + nomi[i]);
     var vista = document.getElementById("vista-" + nomi[i]);
-    if (nomi[i] === quale) {
+    if (nomi[i] === accesa) {
       scheda.classList.add("attiva");
-      if (vista) { vista.classList.add("attiva"); }
+      vista.classList.add("attiva");
     } else {
       scheda.classList.remove("attiva");
-      if (vista) { vista.classList.remove("attiva"); }
+      vista.classList.remove("attiva");
     }
   }
   window.scrollTo(0, 0);
@@ -2737,7 +2869,7 @@ function scollega() {
 // dataFine c'è solo per gli impegni che durano più giorni, e solo loro hanno le tappe.
 // ------------------------------------------------------------------
 var TIPI_IMPEGNO = [
-  { tipo: "esame", nome: "Esame", icona: "🎓", colore: "#2f5bd3", chiaro: "#e8eefc", data: "Data dell'esame", pdfColore: [47, 91, 211], pdfChiaro: [232, 238, 252] },
+  { tipo: "esame", nome: "Esame", icona: "🎓", colore: "#822433", chiaro: "#f6e9eb", data: "Data dell'esame", pdfColore: [130, 36, 51], pdfChiaro: [246, 233, 235] },
   { tipo: "esonero", nome: "Esonero", icona: "📝", colore: "#c2410c", chiaro: "#fdeee3", data: "Data dell'esonero", pdfColore: [194, 65, 12], pdfChiaro: [253, 238, 227] },
   { tipo: "classwork", nome: "Classwork", icona: "✏️", colore: "#0f766e", chiaro: "#e1f4f1", data: "Data del classwork", pdfColore: [15, 118, 110], pdfChiaro: [225, 244, 241] },
   { tipo: "progetto", nome: "Progetto", icona: "💻", colore: "#a21caf", chiaro: "#f8e8fa", data: "Scadenza del progetto", pdfColore: [162, 28, 175], pdfChiaro: [248, 232, 250] },
@@ -3866,7 +3998,7 @@ function aspettoProssimo(prossimo) {
 // Orario delle lezioni: settimana da lunedì a domenica, dalle 8 alle 20.
 // Un orario per ogni anno e semestre, così cambiando semestre non si perde niente:
 // dati.orari = { "1-1": [ { id, esame, giorno: 0-6, inizio: "08:15", fine: "10:00", aula } ], "1-2": [...], ... }
-// dati.coloriEsami = { idEsame: "#2f5bd3" }   (il colore scelto per ogni esame)
+// dati.coloriEsami = { idEsame: "#822433" }   (il colore scelto per ogni esame)
 // dati.semestreOrario = "1-1"                 (l'ultimo semestre guardato)
 // ------------------------------------------------------------------
 var ORA_INIZIO = 8;
@@ -3880,7 +4012,7 @@ var SEMESTRI_ORARIO = [
   { chiave: "2-1", nome: "2° anno · 1° semestre" },
   { chiave: "2-2", nome: "2° anno · 2° semestre" }
 ];
-var PALETTE_ORARIO = ["#2f5bd3", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
+var PALETTE_ORARIO = ["#822433", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
 
 var lezioneAperta = null;
 var esameLezione = "";
@@ -4363,6 +4495,654 @@ function eliminaLezione() {
 }
 
 // ------------------------------------------------------------------
+// Home: il riassunto della vita universitaria
+// ------------------------------------------------------------------
+function cfuNelPiano() {
+  var lista = tuttiGliEsami();
+  var somma = 0;
+  for (var i = 0; i < lista.length; i++) {
+    if (eNelPiano(lista[i])) {
+      somma = somma + lista[i].cfu;
+    }
+  }
+  return somma;
+}
+
+// il prossimo esame scritto nel diario (non fatto, da oggi in poi)
+function prossimoEsameDelDiario() {
+  var future = vociFuture();
+  for (var i = 0; i < future.length; i++) {
+    var voce = future[i];
+    if (!voce.tappa && voce.impegno.tipo === "esame" && !voce.impegno.fatto) {
+      return voce.impegno;
+    }
+  }
+  return null;
+}
+
+function casellaNumero(titolo, numero, sotto, extra) {
+  return '<div class="kpi"><div class="kpi-titolo">' + titolo + '</div><div class="kpi-numero">' + numero + '</div>' +
+    '<div class="kpi-sotto">' + sotto + '</div>' + extra + '</div>';
+}
+
+function barraCfu(fatti, nelPiano) {
+  var verde = Math.min(100, fatti * 100 / 120);
+  var azzurro = Math.max(0, Math.min(100 - verde, (nelPiano - fatti) * 100 / 120));
+  return '<div class="barra kpi-barra"><span style="width:' + verde + '%;background:var(--verde)"></span>' +
+    '<span style="width:' + azzurro + '%;background:#e6c3c9"></span></div>';
+}
+
+function disegnaHome() {
+  var ora = new Date().getHours();
+  var saluto = "Buonasera";
+  if (ora < 13) {
+    saluto = "Buongiorno";
+  } else if (ora < 18) {
+    saluto = "Buon pomeriggio";
+  }
+  document.getElementById("home-saluto").textContent = saluto + "!";
+  var oggi = testoDataLunga(oggiInTesto());
+  document.getElementById("home-data").textContent = oggi.charAt(0).toUpperCase() + oggi.substring(1);
+
+  // i numeri principali
+  var v = calcolaVoti();
+  var nelPiano = cfuNelPiano();
+  var mediaPesata = "–";
+  var media = "nessun voto ancora";
+  var base = "–";
+  if (v.esami > 0) {
+    mediaPesata = scriviNumero(v.mediaPesata);
+    media = "media semplice " + scriviNumero(v.media);
+    base = scriviNumero(v.base);
+  }
+  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / 120</span>', "nel piano " + nelPiano + " CFU", barraCfu(v.cfuFatti, nelPiano));
+  html = html + casellaNumero("Media pesata", mediaPesata, media, "");
+  html = html + casellaNumero("Voto di partenza", base, "su 110, dalla media pesata", "");
+  var esame = prossimoEsameDelDiario();
+  if (esame) {
+    var giorni = giorniDaOggi(esame.data);
+    var quando = "tra " + giorni + " giorni";
+    if (giorni === 0) { quando = "oggi!"; }
+    if (giorni === 1) { quando = "domani"; }
+    html = html + '<button class="kpi kpi-cliccabile" onclick="apriImpegno(\'' + esame.id + '\', null, null, null, false)">' +
+      '<div class="kpi-titolo">Prossimo esame</div><div class="kpi-numero kpi-piccolo">' + proteggi(nomeEsameDaId(esame.esame) || "Esame") + '</div>' +
+      '<div class="kpi-sotto"><b>' + quando + '</b> · ' + testoDataGiorno(esame.data) + '</div></button>';
+  } else {
+    html = html + '<button class="kpi kpi-cliccabile" onclick="apriImpegno(null, null, \'esame\', null, false)">' +
+      '<div class="kpi-titolo">Prossimo esame</div><div class="kpi-numero kpi-piccolo">Nessuna data</div>' +
+      '<div class="kpi-sotto">tocca per aggiungere la data di un esame</div></button>';
+  }
+  document.getElementById("home-kpi").innerHTML = html;
+
+  disegnaMiniOrario();
+}
+
+// cosa manca nel piano: gruppi da completare, scelta libera, CFU
+function disegnaAvvisiPiano() {
+  var avvisi = [];
+  for (var i = 0; i < GRUPPI.length; i++) {
+    var mancano = GRUPPI[i].cfu - cfuNelGruppo(GRUPPI[i].tipo);
+    if (mancano > 0) {
+      avvisi.push("Gruppo " + GRUPPI[i].tipo + ": scegli ancora " + mancano + " CFU");
+    }
+  }
+  var liberi = CFU_LIBERI - cfuLiberi();
+  if (liberi > 0) {
+    avvisi.push("Scelta libera: mancano " + liberi + " CFU");
+  }
+  var nelPiano = cfuNelPiano();
+  var html = '<div class="riga-titolo"><h2>📋 Il piano di studi</h2><button class="link-piccolo" onclick="mostraVista(\'piano\')">Apri il piano</button></div>';
+  if (avvisi.length === 0) {
+    html = html + '<div class="avviso-ok">✓ Il piano è completo: ' + nelPiano + ' CFU su 120.</div>';
+  } else {
+    html = html + '<div class="info" style="margin-bottom:6px">Ti mancano ancora delle scelte:</div>';
+    for (var a = 0; a < avvisi.length; a++) {
+      html = html + '<button class="riga-avviso" onclick="mostraVista(\'esami\')">⚠ ' + avvisi[a] + '<span>Scegli ›</span></button>';
+    }
+  }
+  document.getElementById("home-avvisi").innerHTML = html;
+}
+
+// le lezioni di oggi e una piccola settimana dell'orario
+function disegnaMiniOrario() {
+  var chiave = semestreOrario();
+  var lezioni = lezioniDelSemestre(chiave);
+  var oggi = (new Date().getDay() + 6) % 7;
+  var html = '<div class="riga-titolo"><h2>🕘 Oggi a lezione</h2><button class="link-piccolo" onclick="mostraVista(\'orario\')">Apri l\'orario</button></div>' +
+    '<div class="info" style="margin:-6px 0 8px">' + nomeSemestre(chiave) + ' · ' + GIORNI_ORARIO[oggi].toLowerCase() + '</div>';
+
+  var diOggi = [];
+  for (var i = 0; i < lezioni.length; i++) {
+    if (lezioni[i].giorno === oggi) {
+      diOggi.push(lezioni[i]);
+    }
+  }
+  for (var a = 0; a < diOggi.length; a++) {
+    for (var b = a + 1; b < diOggi.length; b++) {
+      if (diOggi[b].inizio < diOggi[a].inizio) {
+        var scambio = diOggi[a];
+        diOggi[a] = diOggi[b];
+        diOggi[b] = scambio;
+      }
+    }
+  }
+  if (diOggi.length === 0) {
+    if (lezioni.length === 0) {
+      html = html + '<div class="info">L\'orario di questo semestre è vuoto. Aprilo per aggiungere le lezioni.</div>';
+    } else {
+      html = html + '<div class="info">Oggi niente lezioni 🎉</div>';
+    }
+  }
+  for (var k = 0; k < diOggi.length; k++) {
+    var lezione = diOggi[k];
+    var colore = coloreEsame(lezione.esame);
+    var aula = "";
+    if (lezione.aula) {
+      aula = " · " + proteggi(lezione.aula);
+    }
+    html = html + '<div class="lezione-oggi" style="border-left-color:' + colore + ';background:' + chiaroDi(colore) + '">' +
+      '<b>' + oraBella(lezione.inizio) + '–' + oraBella(lezione.fine) + '</b> ' + proteggi(nomeEsameDaId(lezione.esame)) + '<span>' + aula + '</span></div>';
+  }
+
+  // la settimana in piccolo: un blocco colorato per lezione
+  if (lezioni.length > 0) {
+    var altezza = 110;
+    var minutiTotali = (ORA_FINE - ORA_INIZIO) * 60;
+    var settimana = '<div class="mini-settimana" onclick="mostraVista(\'orario\')">';
+    for (var g = 0; g < 7; g++) {
+      var classe = "mini-giorno";
+      if (g === oggi) {
+        classe = classe + " oggi";
+      }
+      settimana = settimana + '<div class="' + classe + '"><div class="mini-nome">' + GIORNI_ORARIO_CORTI[g].charAt(0) + '</div><div class="mini-colonna" style="height:' + altezza + 'px">';
+      for (var l = 0; l < lezioni.length; l++) {
+        if (lezioni[l].giorno !== g) {
+          continue;
+        }
+        var alto = (minuti(lezioni[l].inizio) - ORA_INIZIO * 60) / minutiTotali * altezza;
+        var alta = (minuti(lezioni[l].fine) - minuti(lezioni[l].inizio)) / minutiTotali * altezza;
+        settimana = settimana + '<i style="top:' + alto + 'px;height:' + Math.max(3, alta - 1) + 'px;background:' + coloreEsame(lezioni[l].esame) + '" title="' + proteggi(nomeEsameDaId(lezioni[l].esame)) + '"></i>';
+      }
+      settimana = settimana + '</div></div>';
+    }
+    html = html + settimana + '</div>';
+  }
+  document.getElementById("home-orario").innerHTML = html;
+}
+
+// ------------------------------------------------------------------
+// Statistiche: grafici dei voti, voto di laurea, rifiuto, simulazione
+// ------------------------------------------------------------------
+var simulazioni = [];
+
+// esami superati con voto, in ordine di data (quelli senza data in fondo)
+function esamiConVoto() {
+  var lista = tuttiGliEsami();
+  var fatti = [];
+  for (var i = 0; i < lista.length; i++) {
+    if (superato(lista[i]) && dati.esiti[lista[i].id].voto !== null) {
+      fatti.push({ esame: lista[i], esito: dati.esiti[lista[i].id] });
+    }
+  }
+  for (var a = 0; a < fatti.length; a++) {
+    for (var b = a + 1; b < fatti.length; b++) {
+      var da = fatti[a].esito.data || "9999";
+      var db = fatti[b].esito.data || "9999";
+      if (db < da) {
+        var scambio = fatti[a];
+        fatti[a] = fatti[b];
+        fatti[b] = scambio;
+      }
+    }
+  }
+  return fatti;
+}
+
+// CFU con voto di tutto il piano: sono quelli che pesano sulla media alla laurea
+function cfuConVotoNelPiano() {
+  var lista = tuttiGliEsami();
+  var somma = 0;
+  for (var i = 0; i < lista.length; i++) {
+    if (eNelPiano(lista[i]) && !lista[i].senzaVoto) {
+      somma = somma + lista[i].cfu;
+    }
+  }
+  return somma;
+}
+
+// esami del piano con voto ancora da dare
+function esamiDaFare() {
+  var lista = tuttiGliEsami();
+  var daFare = [];
+  for (var i = 0; i < lista.length; i++) {
+    if (eNelPiano(lista[i]) && !lista[i].senzaVoto && !superato(lista[i])) {
+      daFare.push(lista[i]);
+    }
+  }
+  return daFare;
+}
+
+// media pesata e voto di partenza con una lista di { cfu, voto }
+function mediaDi(lista) {
+  var somma = 0;
+  var cfu = 0;
+  for (var i = 0; i < lista.length; i++) {
+    somma = somma + lista[i].voto * lista[i].cfu;
+    cfu = cfu + lista[i].cfu;
+  }
+  if (cfu === 0) {
+    return null;
+  }
+  var media = somma / cfu;
+  return { media: media, base: media * 110 / 30, cfu: cfu, somma: somma };
+}
+
+function votiAttuali() {
+  var fatti = esamiConVoto();
+  var lista = [];
+  for (var i = 0; i < fatti.length; i++) {
+    lista.push({ cfu: fatti[i].esame.cfu, voto: fatti[i].esito.voto });
+  }
+  return lista;
+}
+
+function opzioniVoto(scelto, conLode) {
+  var html = "";
+  for (var v = 18; v <= 30; v++) {
+    html = html + opzione(v, String(v), scelto);
+  }
+  if (conLode) {
+    html = html + opzione(31, "30 e lode", scelto);
+  }
+  return html;
+}
+
+function opzioniEsamiDaFare(scelto) {
+  var daFare = esamiDaFare();
+  var html = "";
+  for (var i = 0; i < daFare.length; i++) {
+    html = html + opzione(daFare[i].id, proteggi(daFare[i].nome) + " (" + daFare[i].cfu + " CFU)", scelto);
+  }
+  return html;
+}
+
+function disegnaStatistiche() {
+  var v = calcolaVoti();
+  var nelPiano = cfuNelPiano();
+  var fatti = esamiConVoto();
+  var lodi = 0;
+  for (var i = 0; i < fatti.length; i++) {
+    if (fatti[i].esito.lode) {
+      lodi = lodi + 1;
+    }
+  }
+  var mediaPesata = "–";
+  var media = "–";
+  var base = "–";
+  if (v.esami > 0) {
+    mediaPesata = scriviNumero(v.mediaPesata);
+    media = scriviNumero(v.media);
+    base = scriviNumero(v.base);
+  }
+  var lista = tuttiGliEsami();
+  var esamiPiano = 0;
+  var esamiFatti = 0;
+  for (var k = 0; k < lista.length; k++) {
+    if (eNelPiano(lista[k])) {
+      esamiPiano = esamiPiano + 1;
+      if (superato(lista[k])) {
+        esamiFatti = esamiFatti + 1;
+      }
+    }
+  }
+  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / 120</span>', "ne mancano " + Math.max(0, 120 - v.cfuFatti), barraCfu(v.cfuFatti, nelPiano));
+  html = html + casellaNumero("Esami superati", esamiFatti + '<span> / ' + esamiPiano + '</span>', "nel piano", "");
+  html = html + casellaNumero("Media pesata", mediaPesata, "media semplice " + media, "");
+  html = html + casellaNumero("Voto di partenza", base, "su 110", "");
+  html = html + casellaNumero("Lodi", String(lodi), "30 e lode", "");
+  document.getElementById("st-kpi").innerHTML = html;
+
+  // CFU: fatti, nel piano ancora da fare, non ancora scelti
+  var daFare = Math.max(0, nelPiano - v.cfuFatti);
+  var nonScelti = Math.max(0, 120 - nelPiano);
+  document.getElementById("st-cfu").innerHTML =
+    '<div class="barra barra-grande"><span style="width:' + (v.cfuFatti * 100 / 120) + '%;background:var(--verde)"></span>' +
+    '<span style="width:' + (daFare * 100 / 120) + '%;background:#e6c3c9"></span>' +
+    '<span style="width:' + (nonScelti * 100 / 120) + '%;background:#e5e7eb"></span></div>' +
+    '<div class="legenda-cfu"><span><i class="pallino" style="background:var(--verde)"></i> fatti <b>' + v.cfuFatti + '</b></span>' +
+    '<span><i class="pallino" style="background:#e6c3c9"></i> nel piano, da fare <b>' + daFare + '</b></span>' +
+    '<span><i class="pallino" style="background:#e5e7eb"></i> ancora da scegliere <b>' + nonScelti + '</b></span></div>';
+
+  disegnaGraficoVoti(fatti);
+  disegnaDistribuzione(fatti);
+  disegnaLaurea();
+  disegnaRifiuto();
+  disegnaSimulazione();
+  disegnaElencoFatti();
+}
+
+// grafico a barre: un voto per esame e la linea della media pesata
+function disegnaGraficoVoti(fatti) {
+  if (fatti.length === 0) {
+    document.getElementById("st-grafico-voti").innerHTML = '<div class="info">Quando segni gli esami superati con il voto, qui compare il grafico.</div>';
+    return;
+  }
+  // le barre si allargano su tutto lo spazio; con tanti esami il grafico scorre di lato
+  var larghezza = Math.max(560, fatti.length * 56 + 50);
+  var passo = (larghezza - 50) / fatti.length;
+  var barra = Math.min(46, passo * 0.62);
+  var alto = 200;
+  var sotto = 170;
+  var sopra = 20;
+  // scala dei voti: da 17 a 31 (la lode è 31 solo per disegnarla più alta)
+  function yDi(voto) {
+    return sotto - (voto - 17) / 14 * (sotto - sopra);
+  }
+  // scorre di lato solo quando gli esami sono tanti
+  var larghezzaMinima = 0;
+  if (larghezza > 560) {
+    larghezzaMinima = larghezza;
+  }
+  var svg = '<svg viewBox="0 0 ' + larghezza + ' ' + alto + '" class="grafico" style="min-width:' + larghezzaMinima + 'px">';
+  var righe = [18, 21, 24, 27, 30];
+  for (var r = 0; r < righe.length; r++) {
+    svg = svg + '<line x1="34" x2="' + larghezza + '" y1="' + yDi(righe[r]) + '" y2="' + yDi(righe[r]) + '" stroke="#eef0f5"/>' +
+      '<text x="28" y="' + (yDi(righe[r]) + 4) + '" text-anchor="end" font-size="11" fill="#6b7280">' + righe[r] + '</text>';
+  }
+  var punti = "";
+  var somma = 0;
+  var cfu = 0;
+  for (var i = 0; i < fatti.length; i++) {
+    var esito = fatti[i].esito;
+    var voto = esito.voto;
+    var disegnato = voto;
+    if (esito.lode) {
+      disegnato = 31;
+    }
+    var x = 44 + i * passo + (passo - barra) / 2;
+    var colore = "#822433";
+    if (esito.lode) {
+      colore = "#e3a008";
+    }
+    svg = svg + '<rect x="' + x + '" y="' + yDi(disegnato) + '" width="' + barra + '" height="' + (sotto - yDi(disegnato)) + '" rx="5" fill="' + colore + '" opacity=".85"><title>' + proteggi(fatti[i].esame.nome) + ': ' + testoVoto(esito) + '</title></rect>';
+    var etichetta = String(voto);
+    if (esito.lode) {
+      etichetta = "30L";
+    }
+    svg = svg + '<text x="' + (x + barra / 2) + '" y="' + (yDi(disegnato) - 5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2430">' + etichetta + '</text>';
+    svg = svg + '<text x="' + (x + barra / 2) + '" y="' + (sotto + 16) + '" text-anchor="middle" font-size="10.5" fill="#6b7280">' + proteggi(siglaEsame(fatti[i].esame.nome)) + '</text>';
+    somma = somma + voto * fatti[i].esame.cfu;
+    cfu = cfu + fatti[i].esame.cfu;
+    punti = punti + (x + barra / 2) + "," + yDi(somma / cfu) + " ";
+  }
+  svg = svg + '<polyline points="' + punti + '" fill="none" stroke="#374151" stroke-width="2.5" stroke-linejoin="round"/>';
+  var ultimi = punti.trim().split(" ");
+  for (var p = 0; p < ultimi.length; p++) {
+    var xy = ultimi[p].split(",");
+    svg = svg + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3.5" fill="#374151"/>';
+  }
+  svg = svg + '</svg>';
+  document.getElementById("st-grafico-voti").innerHTML = '<div class="grafico-scorri">' + svg + '</div>' +
+    '<div class="legenda-cfu"><span><i class="pallino" style="background:#822433"></i> voto</span><span><i class="pallino" style="background:#e3a008"></i> 30 e lode</span>' +
+    '<span><i class="pallino" style="background:#374151"></i> media pesata dopo ogni esame</span></div>';
+}
+
+// quanti voti in ogni fascia
+function disegnaDistribuzione(fatti) {
+  var fasce = [
+    { nome: "18–20", da: 18, a: 20, conta: 0 },
+    { nome: "21–23", da: 21, a: 23, conta: 0 },
+    { nome: "24–26", da: 24, a: 26, conta: 0 },
+    { nome: "27–29", da: 27, a: 29, conta: 0 },
+    { nome: "30", da: 30, a: 30, conta: 0 },
+    { nome: "30 e lode", da: 31, a: 31, conta: 0 }
+  ];
+  var massimo = 1;
+  for (var i = 0; i < fatti.length; i++) {
+    var voto = fatti[i].esito.voto;
+    if (fatti[i].esito.lode) {
+      voto = 31;
+    }
+    for (var f = 0; f < fasce.length; f++) {
+      if (voto >= fasce[f].da && voto <= fasce[f].a) {
+        fasce[f].conta = fasce[f].conta + 1;
+        if (fasce[f].conta > massimo) {
+          massimo = fasce[f].conta;
+        }
+      }
+    }
+  }
+  var html = "";
+  for (var k = 0; k < fasce.length; k++) {
+    html = html + '<div class="riga-fascia"><span>' + fasce[k].nome + '</span><div class="fascia-barra"><i style="width:' + (fasce[k].conta * 100 / massimo) + '%"></i></div><b>' + fasce[k].conta + '</b></div>';
+  }
+  if (fatti.length === 0) {
+    html = '<div class="info">Ancora nessun voto.</div>';
+  }
+  document.getElementById("st-grafico-distribuzione").innerHTML = html;
+}
+
+// ---------- voto di laurea ----------
+var puntiTesi = 0;
+var obiettivoLaurea = 105;
+
+function cambiaPuntiTesi(valore) {
+  puntiTesi = parseFloat(valore) || 0;
+  disegnaLaurea();
+}
+
+function cambiaObiettivo(valore) {
+  obiettivoLaurea = parseFloat(valore) || 0;
+  disegnaLaurea();
+}
+
+function disegnaLaurea() {
+  var attuale = mediaDi(votiAttuali());
+  var html = "";
+  if (!attuale) {
+    html = '<div class="info">Quando avrai qualche voto, qui vedrai il possibile voto di laurea.</div>';
+  } else {
+    var finale = attuale.base + puntiTesi;
+    var arrotondato = Math.round(finale);
+    var testoFinale = String(Math.min(arrotondato, 110));
+    if (arrotondato > 110) {
+      testoFinale = "110 (e lode, se la commissione la dà)";
+    }
+    html = '<div class="laurea-riga"><span>Voto di partenza (media pesata × 110 / 30)</span><b>' + scriviNumero(attuale.base) + '</b></div>' +
+      '<div class="laurea-riga"><span>Punti che pensi di prendere con la tesi <input type="number" min="0" max="15" step="0.5" value="' + puntiTesi + '" onchange="cambiaPuntiTesi(this.value)" class="input-piccolo"></span><b>+ ' + scriviNumero(puntiTesi) + '</b></div>' +
+      '<div class="laurea-riga laurea-totale"><span>Possibile voto di laurea</span><b>' + testoFinale + '</b></div>' +
+      '<div class="info" style="margin-top:6px">I punti per la tesi (e le regole per la lode) cambiano da corso a corso: controlla il regolamento del tuo.</div>';
+  }
+
+  // che media serve negli esami che mancano per arrivare a un certo voto di partenza
+  var daFare = esamiDaFare();
+  var cfuDaFare = 0;
+  for (var i = 0; i < daFare.length; i++) {
+    cfuDaFare = cfuDaFare + daFare[i].cfu;
+  }
+  html = html + '<div class="riquadro" style="margin-top:12px"><b class="titolo-riquadro">🎯 Che media mi serve?</b>' +
+    '<div class="laurea-riga"><span>Voglio un voto di partenza di <input type="number" min="66" max="110" step="1" value="' + obiettivoLaurea + '" onchange="cambiaObiettivo(this.value)" class="input-piccolo"> su 110</span></div>';
+  if (cfuDaFare === 0) {
+    html = html + '<div class="info">Non ci sono esami con voto ancora da dare nel piano.</div>';
+  } else {
+    var somma = 0;
+    var cfuFatti = 0;
+    if (attuale) {
+      somma = attuale.somma;
+      cfuFatti = attuale.cfu;
+    }
+    var serve = (obiettivoLaurea * 30 / 110 * (cfuFatti + cfuDaFare) - somma) / cfuDaFare;
+    var testo = "";
+    if (serve > 30) {
+      testo = 'Servirebbe più di 30 di media negli esami che mancano: con i voti di adesso non ci si arriva.';
+    } else if (serve <= 18) {
+      testo = 'Ci sei già: basta passare gli esami che mancano.';
+    } else {
+      testo = 'Negli esami che mancano (' + daFare.length + ' esami, ' + cfuDaFare + ' CFU) ti serve una media pesata di almeno <b>' + scriviNumero(serve) + '</b>.';
+    }
+    html = html + '<div class="esito-calcolo">' + testo + '</div>';
+  }
+  html = html + '</div>';
+  document.getElementById("st-laurea").innerHTML = html;
+}
+
+// ---------- accettare o rifiutare un voto ----------
+var rifiutoEsame = "";
+var rifiutoOfferto = 24;
+var rifiutoSperato = 28;
+
+function cambiaRifiuto() {
+  rifiutoEsame = document.getElementById("rif-esame").value;
+  rifiutoOfferto = parseInt(document.getElementById("rif-offerto").value, 10);
+  rifiutoSperato = parseInt(document.getElementById("rif-sperato").value, 10);
+  disegnaRifiuto();
+}
+
+function disegnaRifiuto() {
+  var daFare = esamiDaFare();
+  if (daFare.length === 0) {
+    document.getElementById("st-rifiuto").innerHTML = '<div class="info">Non ci sono esami con voto ancora da dare nel piano.</div>';
+    return;
+  }
+  if (!rifiutoEsame || !trovaEsame(rifiutoEsame) || superato(trovaEsame(rifiutoEsame))) {
+    rifiutoEsame = daFare[0].id;
+  }
+  var esame = trovaEsame(rifiutoEsame);
+  var totale = cfuConVotoNelPiano();
+  var offerto = Math.min(rifiutoOfferto, 30);
+  var sperato = Math.min(rifiutoSperato, 30);
+  // quanto cambia il voto di partenza alla laurea (su 110)
+  var differenza = (sperato - offerto) * esame.cfu / totale * 110 / 30;
+  var html = '<div class="info" style="margin-bottom:8px">Ti propongono un voto e pensi di poter fare meglio rifiutando? Ecco quanto cambia il voto di partenza alla laurea.</div>' +
+    '<label for="rif-esame">Esame</label><select id="rif-esame" onchange="cambiaRifiuto()">' + opzioniEsamiDaFare(rifiutoEsame) + '</select>' +
+    '<div class="due due-2"><div><label for="rif-offerto">Voto proposto</label><select id="rif-offerto" onchange="cambiaRifiuto()">' + opzioniVoto(rifiutoOfferto, false) + '</select></div>' +
+    '<div><label for="rif-sperato">Se rifiuti, pensi di prendere</label><select id="rif-sperato" onchange="cambiaRifiuto()">' + opzioniVoto(rifiutoSperato, true) + '</select></div></div>';
+  var consiglio = "";
+  if (differenza <= 0) {
+    consiglio = "Rifiutando non guadagneresti niente: conviene accettare.";
+  } else if (differenza < 0.5) {
+    consiglio = "La differenza è piccola (meno di mezzo punto): probabilmente conviene accettare.";
+  } else if (differenza < 1) {
+    consiglio = "Circa mezzo punto o poco più: dipende da quanto sei sicuro di prendere quel voto e da quanto tempo ti costa.";
+  } else {
+    consiglio = "Più di un punto: se sei abbastanza sicuro, rifiutare può valere la pena.";
+  }
+  html = html + '<div class="esito-calcolo">Rifiutando ' + offerto + ' e prendendo ' + sperato + ', il voto di partenza alla laurea sale di <b>' + scriviNumero(differenza) + ' punti</b> su 110.<br>' + consiglio + '</div>' +
+    '<div class="info" style="margin-top:6px">Calcolo: (' + sperato + ' − ' + offerto + ') × ' + esame.cfu + ' CFU ÷ ' + totale + ' CFU con voto nel piano × 110 / 30. La lode conta come 30.</div>';
+  document.getElementById("st-rifiuto").innerHTML = html;
+}
+
+// ---------- simulazione ----------
+function aggiungiSimulazione() {
+  var esame = document.getElementById("sim-esame").value;
+  if (!esame) {
+    return;
+  }
+  var voto = parseInt(document.getElementById("sim-voto").value, 10);
+  var nuove = [];
+  for (var i = 0; i < simulazioni.length; i++) {
+    if (simulazioni[i].esame !== esame) {
+      nuove.push(simulazioni[i]);
+    }
+  }
+  nuove.push({ esame: esame, voto: Math.min(voto, 30), lode: voto === 31 });
+  simulazioni = nuove;
+  disegnaSimulazione();
+}
+
+function togliSimulazione(posizione) {
+  var nuove = [];
+  for (var i = 0; i < simulazioni.length; i++) {
+    if (i !== posizione) {
+      nuove.push(simulazioni[i]);
+    }
+  }
+  simulazioni = nuove;
+  disegnaSimulazione();
+}
+
+function disegnaSimulazione() {
+  var daFare = esamiDaFare();
+  // tolgo le simulazioni di esami nel frattempo superati o tolti dal piano
+  var valide = [];
+  for (var s = 0; s < simulazioni.length; s++) {
+    var esameSim = trovaEsame(simulazioni[s].esame);
+    if (esameSim && eNelPiano(esameSim) && !superato(esameSim)) {
+      valide.push(simulazioni[s]);
+    }
+  }
+  simulazioni = valide;
+
+  var html = '<div class="info" style="margin-bottom:8px">Prova a mettere dei voti agli esami che devi ancora dare: vedi subito come cambiano media e voto di partenza. Non viene salvato niente.</div>';
+  if (daFare.length === 0) {
+    document.getElementById("st-simulazione").innerHTML = html + '<div class="info">Non ci sono esami con voto ancora da dare nel piano.</div>';
+    return;
+  }
+  html = html + '<div class="riga-simulazione"><select id="sim-esame">' + opzioniEsamiDaFare("") + '</select>' +
+    '<select id="sim-voto">' + opzioniVoto(28, true) + '</select>' +
+    '<button class="bottone pieno" onclick="aggiungiSimulazione()">+ Prova</button></div>';
+  var conSimulazioni = votiAttuali();
+  for (var i = 0; i < simulazioni.length; i++) {
+    var esame = trovaEsame(simulazioni[i].esame);
+    var testo = String(simulazioni[i].voto);
+    if (simulazioni[i].lode) {
+      testo = "30 e lode";
+    }
+    html = html + '<div class="riga-simulata">🧪 ' + proteggi(esame.nome) + ' · ' + esame.cfu + ' CFU · <b>' + testo + '</b><button class="link-piccolo" onclick="togliSimulazione(' + i + ')">togli</button></div>';
+    conSimulazioni.push({ cfu: esame.cfu, voto: simulazioni[i].voto });
+  }
+  var prima = mediaDi(votiAttuali());
+  var dopo = mediaDi(conSimulazioni);
+  if (simulazioni.length > 0 && dopo) {
+    var mediaPrima = "–";
+    var basePrima = "–";
+    if (prima) {
+      mediaPrima = scriviNumero(prima.media);
+      basePrima = scriviNumero(prima.base);
+    }
+    html = html + '<div class="confronto"><div><span>Media pesata</span><b>' + mediaPrima + ' → ' + scriviNumero(dopo.media) + '</b></div>' +
+      '<div><span>Voto di partenza</span><b>' + basePrima + ' → ' + scriviNumero(dopo.base) + '</b></div></div>';
+  }
+  document.getElementById("st-simulazione").innerHTML = html;
+}
+
+// ---------- elenco degli esami fatti ----------
+function disegnaElencoFatti() {
+  var lista = tuttiGliEsami();
+  var fatti = [];
+  for (var i = 0; i < lista.length; i++) {
+    if (superato(lista[i])) {
+      fatti.push(lista[i]);
+    }
+  }
+  for (var a = 0; a < fatti.length; a++) {
+    for (var b = a + 1; b < fatti.length; b++) {
+      var da = dati.esiti[fatti[a].id].data || "9999";
+      var db = dati.esiti[fatti[b].id].data || "9999";
+      if (db < da) {
+        var scambio = fatti[a];
+        fatti[a] = fatti[b];
+        fatti[b] = scambio;
+      }
+    }
+  }
+  if (fatti.length === 0) {
+    document.getElementById("st-elenco").innerHTML = '<div class="info">Ancora nessun esame superato. Quando ne superi uno, aprilo nel piano e segnalo con il voto e la data.</div>';
+    return;
+  }
+  var html = '<div class="tabella-fatti"><div class="riga-fatto testa"><span>Data</span><span>Esame</span><span>CFU</span><span>Voto</span></div>';
+  for (var k = 0; k < fatti.length; k++) {
+    var esito = dati.esiti[fatti[k].id];
+    var data = "–";
+    if (esito.data) {
+      data = leggiData(esito.data).toLocaleDateString("it-IT");
+    }
+    html = html + '<button class="riga-fatto" onclick="apriEsame(\'' + fatti[k].id + '\')"><span>' + data + '</span><span>' + proteggi(fatti[k].nome) + '</span><span>' + fatti[k].cfu + '</span><span><b>' + testoVoto(esito) + '</b></span></button>';
+  }
+  document.getElementById("st-elenco").innerHTML = html + '</div>';
+}
+
+// ------------------------------------------------------------------
 // Scelta del corso
 // ------------------------------------------------------------------
 // un piano senza niente di scelto: collegandolo a un codice prende quello dell'altro dispositivo
@@ -4484,7 +5264,7 @@ async function controllaAggiornamento() {
     return;
   }
   sessionStorage.setItem("piano_versione_ricaricata", String(sulSito));
-  sessionStorage.setItem("piano_vista", vistaAttuale);
+  sessionStorage.setItem("universita_vista", vistaAttuale);
   location.replace(location.pathname + "?v=" + sulSito);
 }
 
@@ -4499,10 +5279,10 @@ function dopoAggiornamento() {
   if (location.search.indexOf("v=") >= 0) {
     history.replaceState(null, "", location.pathname);
   }
-  var vista = sessionStorage.getItem("piano_vista");
+  var vista = sessionStorage.getItem("universita_vista");
   if (vista) {
-    sessionStorage.removeItem("piano_vista");
-    if (vista !== "piano" && dati.corso) {
+    sessionStorage.removeItem("universita_vista");
+    if (vista !== "home" && dati.corso) {
       mostraVista(vista);
     }
   }
