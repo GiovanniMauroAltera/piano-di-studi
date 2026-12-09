@@ -432,6 +432,24 @@
   .guida-etichette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
   .guida-etichetta { font-size: 11.5px; border-radius: 20px; padding: 2px 9px; background: #f0f2f7; color: #374151; }
   .guida-etichetta.nel-piano { background: var(--verde-chiaro); color: #1f7a4a; font-weight: 700; }
+  .etichetta-difficolta { border: none; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; }
+  .etichetta-difficolta.facile { background: #e3f4ea; color: #1f7a4a; }
+  .etichetta-difficolta.media { background: #fdf3d7; color: #9a6700; }
+  .etichetta-difficolta.difficile { background: #fde8e6; color: #b42318; }
+  .fd-totale { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; font-weight: 800; }
+  .fd-totale b { font-size: 30px; }
+  .fd-totale small { font-size: 14px; color: var(--grigio); font-weight: 600; }
+  .fd-soglie { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; font-size: 12px; }
+  .fd-soglie span { border-radius: 20px; padding: 2px 8px; background: #f0f2f7; }
+  .fd-tabella { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .fd-tabella th { text-align: left; font-size: 11.5px; color: var(--grigio); border-bottom: 2px solid var(--linea); padding: 4px; }
+  .fd-tabella td { border-bottom: 1px solid var(--linea); padding: 7px 4px; vertical-align: top; }
+  .fd-numero { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fd-perche { font-size: 12.5px; color: var(--grigio); margin-top: 2px; line-height: 1.4; }
+  .fd-somma td { border-bottom: none; font-size: 15px; }
+  .fd-metodo { margin-top: 12px; font-size: 13.5px; line-height: 1.5; }
+  .fd-metodo summary { cursor: pointer; font-weight: 700; }
+  .fd-metodo ul { padding-left: 18px; }
   .guida-corpo { padding: 0 14px 14px; font-size: 13.5px; line-height: 1.5; }
   .guida-corpo h4 { margin: 12px 0 4px; font-size: 13.5px; }
   .guida-corpo ul { margin: 0; padding-left: 18px; }
@@ -983,7 +1001,7 @@
       <label>Esame <select id="gf-esame" onchange="disegnaElencoGuida()"></select></label>
       <label>Lingua <select id="gf-lingua" onchange="disegnaElencoGuida()"><option value="">tutte</option><option value="italiano">italiano</option><option value="inglese">inglese</option></select></label>
       <label>Frequenza <select id="gf-frequenza" onchange="disegnaElencoGuida()"><option value="">tutte</option><option value="libera">non obbligatoria</option><option value="obbligatoria">obbligatoria</option></select></label>
-      <label>Difficoltà <select id="gf-difficolta" disabled><option>presto</option></select></label>
+      <label>Difficoltà <select id="gf-difficolta" onchange="disegnaElencoGuida()"><option value="">tutte</option><option value="facile">🟢 facile</option><option value="media">🟡 media</option><option value="difficile">🔴 difficile</option></select></label>
     </div>
     <div class="guida-righe-filtri">
       <label class="spunta-laurea"><input type="checkbox" id="gf-consigliati" onchange="disegnaElencoGuida()"> solo consigliati <span style="color:#e3a008">★</span></label>
@@ -996,6 +1014,18 @@
   <div class="info" id="guida-conta" style="margin:10px 2px"></div>
   <div id="guida-elenco"></div>
 </section>
+
+<!-- perché un esame ha quella difficoltà -->
+<dialog id="finestra-difficolta">
+  <div class="finestra-testa">
+    <h3 id="fd-titolo">Difficoltà</h3>
+    <div class="info" id="fd-sotto"></div>
+  </div>
+  <div class="finestra-corpo" id="fd-corpo"></div>
+  <div class="finestra-piede">
+    <button class="bottone pieno" onclick="document.getElementById('finestra-difficolta').close()">Chiudi</button>
+  </div>
+</dialog>
 
 <!-- orario delle lezioni: un orario per ogni anno e semestre -->
 <section id="orario">
@@ -1254,6 +1284,7 @@
 
 <script src="corsi.js?v=2"></script>
 <script src="guida.js?v=1"></script>
+<script src="difficolta.js?v=1"></script>
 <script>
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
@@ -5245,7 +5276,7 @@ function preparaFiltriGuida() {
 
 function azzeraFiltriGuida() {
   document.getElementById("guida-cerca").value = "";
-  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza"];
+  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza", "gf-difficolta"];
   for (var i = 0; i < menu.length; i++) {
     document.getElementById(menu[i]).value = "";
   }
@@ -5360,6 +5391,13 @@ function passaFiltriGuida(elemento) {
       return false;
     }
   }
+  var difficolta = document.getElementById("gf-difficolta").value;
+  if (difficolta) {
+    var punti = difficoltaDi(esame.id);
+    if (!punti || punti.classe !== difficolta) {
+      return false;
+    }
+  }
   if (document.getElementById("gf-consigliati").checked && !dati.consigli[esame.id]) {
     return false;
   }
@@ -5439,6 +5477,11 @@ function cartaGuida(elemento) {
   } else {
     corpo = '<div class="guida-corpo">' + bottoniGuida(esame, elemento.delCorso, null) + '</div>';
   }
+  var punti = difficoltaDi(esame.id);
+  if (punti) {
+    etichette = '<button class="guida-etichetta etichetta-difficolta ' + punti.classe + '" title="Perché questa difficoltà" onclick="event.preventDefault(); event.stopPropagation(); apriDifficolta(\'' + esame.id + '\')">' +
+      ASPETTO_DIFFICOLTA[punti.classe].icona + ' ' + ASPETTO_DIFFICOLTA[punti.classe].nome + ' · ' + scriviNumero(punti.totale) + ' ⓘ</button>' + etichette;
+  }
   return '<details class="guida-carta" style="border-left-color:' + colore + '"><summary>' +
     '<div class="guida-titolo"><b>' + proteggi(esame.nome) + '</b><span>' + esame.cfu + ' CFU</span></div>' +
     '<div class="guida-dati">' + esame.anno + '° anno · ' + testoSemestre(esame) + ' · ' + proteggi(nomeTipoGuida(esame, elemento.delCorso)) + '</div>' +
@@ -5502,7 +5545,7 @@ function bottoniGuida(esame, delCorso, voce, fonte) {
 
 function contaFiltriAttivi() {
   var quanti = 0;
-  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza"];
+  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza", "gf-difficolta"];
   for (var i = 0; i < menu.length; i++) {
     if (document.getElementById(menu[i]).value) {
       quanti = quanti + 1;
@@ -5515,6 +5558,109 @@ function contaFiltriAttivi() {
     }
   }
   return quanti;
+}
+
+// ---------- difficoltà degli esami (DIFFICOLTA, nel file difficolta.js) ----------
+var ASPETTO_DIFFICOLTA = {
+  facile: { nome: "Facile", icona: "🟢", colore: "#1f7a4a" },
+  media: { nome: "Media", icona: "🟡", colore: "#9a6700" },
+  difficile: { nome: "Difficile", icona: "🔴", colore: "#b42318" }
+};
+var NOMI_PROVE = { orale: "orale", scritto: "scritto", pratica: "prova al computer", progetto: "progetto", homework: "homework", presentazione: "presentazione" };
+
+// 7 -> "7", 6.5 -> "6,5", 7.43 -> "7,43"
+function numeroBreve(numero) {
+  return String(Math.round(numero * 100) / 100).replace(".", ",");
+}
+
+function difficoltaDi(id) {
+  if (typeof DIFFICOLTA === "undefined") {
+    return null;
+  }
+  if (DIFFICOLTA.esami[id]) {
+    return DIFFICOLTA.esami[id];
+  }
+  return null;
+}
+
+function percentuale(peso) {
+  return Math.round(peso * 100) + "%";
+}
+
+// come è venuto fuori il voto della tipologia: 1 + i punti di ogni prova
+function spiegazioneTipologia(punti) {
+  if (punti.schedaVuota) {
+    return "La scheda ufficiale non dice ancora com'è l'esame: uso la tipologia media di tutti gli esami (" + numeroBreve(DIFFICOLTA.tipologiaMediana) + ").";
+  }
+  var conto = "1";
+  var nomi = [];
+  for (var i = 0; i < punti.prove.length; i++) {
+    var prova = punti.prove[i];
+    conto = conto + " + " + numeroBreve(DIFFICOLTA.puntiProva[prova] || 1);
+    nomi.push(NOMI_PROVE[prova] || prova);
+  }
+  var testo = "Prove: " + nomi.join(", ") + ". Conto: " + conto;
+  if (punti.tipologia >= 10) {
+    testo = testo + " (massimo 10)";
+  } else {
+    testo = testo + " = " + numeroBreve(punti.tipologia);
+  }
+  if (punti.prove.indexOf("orale") >= 0) {
+    testo = testo + ". C'è l'orale, che pesa più dello scritto.";
+  } else {
+    testo = testo + ". Niente orale.";
+  }
+  return testo;
+}
+
+function rigaDifficolta(nome, voto, peso, perche) {
+  return '<tr><td><b>' + nome + '</b><div class="fd-perche">' + perche + '</div></td>' +
+    '<td class="fd-numero">' + numeroBreve(voto) + '</td>' +
+    '<td class="fd-numero">' + percentuale(peso) + '</td>' +
+    '<td class="fd-numero"><b>' + numeroBreve(voto * peso) + '</b></td></tr>';
+}
+
+function apriDifficolta(id) {
+  var punti = difficoltaDi(id);
+  if (!punti) {
+    return;
+  }
+  var esame = trovaEsame(id);
+  var nome = nomeEsameDaId(id);
+  if (esame) {
+    nome = esame.nome;
+  }
+  var aspetto = ASPETTO_DIFFICOLTA[punti.classe];
+  var pesi = DIFFICOLTA.pesi;
+  document.getElementById("fd-titolo").textContent = aspetto.icona + " " + nome;
+  document.getElementById("fd-sotto").textContent = punti.cfu + " CFU · posizione " + punti.posizione + " su " + DIFFICOLTA.quanti + " esami (1 = il più difficile)";
+  var soglie = DIFFICOLTA.soglie;
+  var html = '<div class="fd-totale" style="color:' + aspetto.colore + '"><span>' + aspetto.nome + '</span><b>' + numeroBreve(punti.totale) + '<small> / 10</small></b></div>' +
+    '<div class="fd-soglie"><span class="facile">🟢 Facile sotto ' + numeroBreve(soglie[0]) + '</span><span class="media">🟡 Media da ' + numeroBreve(soglie[0]) + ' a ' + numeroBreve(soglie[1]) + '</span><span class="difficile">🔴 Difficile da ' + numeroBreve(soglie[1]) + '</span></div>';
+  html = html + '<table class="fd-tabella"><thead><tr><th>Parte</th><th>Voto</th><th>Peso</th><th>Conta</th></tr></thead><tbody>';
+  html = html + rigaDifficolta("Tipologia d'esame", punti.tipologia, pesi.tipologia, proteggi(spiegazioneTipologia(punti)));
+  html = html + rigaDifficolta("Contenuto", punti.contenuto, pesi.contenuto, proteggi(punti.percheContenuto));
+  html = html + rigaDifficolta("CFU / difficoltà", punti.cfuDifficolta, pesi.cfu_difficolta,
+    "Contenuto " + punti.contenuto + " diviso " + punti.cfu + " CFU, messo su 1-10 rispetto a tutti gli esami: più è alto, più roba difficile c'è per ogni CFU.");
+  html = html + rigaDifficolta("CFU / grandezza", punti.cfuGrandezza, pesi.cfu_grandezza,
+    "Grandezza del programma " + punti.grandezza + "/10 (" + proteggi(punti.percheGrandezza) + ") diviso " + punti.cfu + " CFU, messo su 1-10: più è alto, più materiale c'è per ogni CFU.");
+  html = html + rigaDifficolta("CFU", punti.puntiCfu, pesi.cfu, punti.cfu + " CFU: più CFU vuol dire più da studiare (6 CFU = 1, 9 = 5,5, 12 = 10).");
+  html = html + '<tr class="fd-somma"><td><b>Totale</b></td><td></td><td class="fd-numero">100%</td><td class="fd-numero"><b>' + numeroBreve(punti.totale) + '</b></td></tr></tbody></table>';
+  html = html + '<details class="fd-metodo"><summary>Come sono stati dati i punteggi</summary>' +
+    '<p>Ogni esame ha cinque voti da 1 a 10. Il punteggio finale è la loro media pesata: tipologia ' + percentuale(pesi.tipologia) + ', contenuto ' + percentuale(pesi.contenuto) +
+    ', CFU/difficoltà ' + percentuale(pesi.cfu_difficolta) + ', CFU/grandezza ' + percentuale(pesi.cfu_grandezza) + ', CFU ' + percentuale(pesi.cfu) + '.</p>' +
+    '<ul><li><b>Tipologia:</b> si parte da 1 e si aggiunge 4 per l\'orale, 3 per lo scritto, 3 per la prova al computer, 1,5 per il progetto, 1 per homework e presentazione (massimo 10). Più prove ci sono, più è difficile; l\'orale pesa più dello scritto; solo lavori di gruppo è il caso più facile. Le prove vengono dalla modalità d\'esame della scheda ufficiale.</li>' +
+    '<li><b>Contenuto:</b> quanto sono difficili gli argomenti, voto dato leggendo il programma ufficiale (teoria, dimostrazioni, matematica, quanto è nuovo per chi viene da statistica o dalla triennale).</li>' +
+    '<li><b>CFU / difficoltà:</b> il voto del contenuto diviso i CFU, riportato su 1-10 confrontando tutti gli esami. Un esame difficile da 6 CFU pesa più di uno uguale da 12.</li>' +
+    '<li><b>CFU / grandezza:</b> quanto è lungo il programma (voto da 1 a 10) diviso i CFU, riportato su 1-10. Tanta materia in pochi CFU = voto alto.</li>' +
+    '<li><b>CFU:</b> 6 CFU = 1, 9 CFU = 5,5, 12 CFU = 10.</li></ul>' +
+    '<p>Le classi: facile sotto ' + numeroBreve(soglie[0]) + ', media fino a ' + numeroBreve(soglie[1]) + ', difficile da ' + numeroBreve(soglie[1]) + ' in su. Due esami possono avere lo stesso punteggio e la stessa posizione.</p>' +
+    '<p class="info">Contenuto e grandezza sono stime fatte leggendo le schede ufficiali, non dati dell\'università: prendile come un orientamento.</p></details>';
+  if (punti.schedaVuota) {
+    html = '<div class="avviso" style="margin-bottom:10px">La scheda ufficiale di questo esame è ancora vuota: il punteggio è una stima e potrebbe cambiare.</div>' + html;
+  }
+  document.getElementById("fd-corpo").innerHTML = html;
+  document.getElementById("finestra-difficolta").showModal();
 }
 
 function disegnaElencoGuida() {
