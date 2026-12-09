@@ -915,7 +915,7 @@
       <div class="legenda">
     <span><i class="pallino" style="background:var(--rosso)"></i> Obbligatori</span>
     <span><i class="pallino" style="background:var(--verde)"></i> A scelta (gruppi)</span>
-    <span><i class="pallino" style="background:var(--viola)"></i> <em style="font-style:normal">Scelta libera (<i id="legenda-liberi" style="font-style:normal">12</i> CFU, qualsiasi esame della Sapienza)</em></span>
+    <span><i class="pallino" style="background:var(--viola)"></i> <em style="font-style:normal">Scelta libera (<i id="legenda-liberi" style="font-style:normal">12</i> CFU, qualsiasi esame <i id="legenda-ateneo" style="font-style:normal">della Sapienza</i>)</em></span>
     <span>✓ esame superato</span>
     <span><span style="color:#e3a008">★</span> consigliato dagli amici</span>
     <span>Clicca su una materia per note, voto e consigli</span>
@@ -995,7 +995,7 @@
 <div id="scelta-corso">
   <div class="scelta-dentro">
     <h1>Qual è il tuo corso?</h1>
-    <div class="info">Lauree magistrali della Sapienza, iscritti nel 2026/2027. Puoi cambiarlo quando vuoi.</div>
+    <div class="info">Lauree magistrali, iscritti nel 2026/2027. Puoi cambiarlo quando vuoi.</div>
     <div id="elenco-corsi"></div>
     <div class="riquadro" style="margin-top:22px">
       <b style="display:block;margin-top:8px">Hai già un account?</b>
@@ -1154,7 +1154,7 @@
 <dialog id="finestra-nuova">
   <div class="finestra-testa">
     <h3>Aggiungi una materia</h3>
-    <div class="info">Va nei <span id="fn-liberi">12</span> CFU a scelta libera (in viola). Può essere un esame di qualsiasi corso della Sapienza.</div>
+    <div class="info">Va nei <span id="fn-liberi">12</span> CFU a scelta libera (in viola). Può essere un esame di qualsiasi corso <span id="fn-ateneo">della Sapienza</span>.</div>
   </div>
   <div class="finestra-corpo">
     <label for="fn-cerca">Scegli un esame degli altri corsi</label>
@@ -1186,7 +1186,7 @@
   </div>
 </dialog>
 
-<script src="corsi.js?v=1"></script>
+<script src="corsi.js?v=2"></script>
 <script>
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
@@ -1250,6 +1250,23 @@ function impostaCorso(id) {
   ESAMI = CORSO.esami;
   GRUPPI = CORSO.gruppi;
   CFU_LIBERI = CORSO.cfuLiberi;
+}
+
+// l'ateneo del corso: se non è scritto è la Sapienza
+function ateneoDi(corso) {
+  if (corso.ateneo) {
+    return corso.ateneo;
+  }
+  return "Sapienza";
+}
+
+// «della Sapienza», «di Ca' Foscari»
+function dellAteneo(corso) {
+  var ateneo = ateneoDi(corso);
+  if (ateneo === "Sapienza") {
+    return "della Sapienza";
+  }
+  return "di " + ateneo;
 }
 
 function nomeCorso(corso) {
@@ -1675,7 +1692,7 @@ function disegnaCatalogo() {
       miei.push(lista[m]);
     }
   }
-  var testoLibera = CFU_LIBERI + " CFU tra tutti gli esami della Sapienza. Puoi aggiungere materie tue, oppure un esame dei gruppi in più: va qui da solo.";
+  var testoLibera = CFU_LIBERI + " CFU tra tutti gli esami " + dellAteneo(CORSO) + ". Puoi aggiungere materie tue, oppure un esame dei gruppi in più: va qui da solo.";
   var bottoneNuova = "";
   if (filtro === "" && !document.getElementById("solo-consigliati").checked) {
     bottoneNuova = '<button class="bottone" style="width:100%;margin-top:4px" onclick="apriNuovaMateria()">+ Aggiungi una materia</button>';
@@ -2145,7 +2162,7 @@ function esamiDegliAltriCorsi() {
   var lista = [];
   var perCodice = {};
   for (var c = 0; c < CORSI.length; c++) {
-    if (CORSI[c].id === CORSO.id) {
+    if (CORSI[c].id === CORSO.id || ateneoDi(CORSI[c]) !== ateneoDi(CORSO)) {
       continue;
     }
     for (var e = 0; e < CORSI[c].esami.length; e++) {
@@ -5787,7 +5804,7 @@ function ripristinaCopiaPrecedente() {
 }
 
 function testoSottotitolo() {
-  return "Laurea magistrale in " + nomeCorso(CORSO) + " · Sapienza · coorte 2026/2027";
+  return "Laurea magistrale in " + nomeCorso(CORSO) + " · " + ateneoDi(CORSO) + " · coorte 2026/2027";
 }
 
 function disegnaTestiCorso() {
@@ -5798,6 +5815,13 @@ function disegnaTestiCorso() {
     avviso = '<div class="avviso-corso">⚠ ' + proteggi(CORSO.avviso) + '</div>';
   }
   document.getElementById("avviso-corso").innerHTML = avviso;
+  document.getElementById("legenda-ateneo").textContent = dellAteneo(CORSO);
+  document.getElementById("fn-ateneo").textContent = dellAteneo(CORSO);
+  if (CORSO.fonte) {
+    document.getElementById("fonti").innerHTML = "Esami, CFU, anno, semestre e gruppi dal sito ufficiale " + proteggi(dellAteneo(CORSO)) + ", corso " + CORSO.codice +
+      ", immatricolati 2026/2027 (<a href=\"" + CORSO.fonte + "\" target=\"_blank\">Piano di studio</a>).";
+    return;
+  }
   var indirizzo = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + CORSO.codice + "/attendance/lessons-plan";
   document.getElementById("fonti").innerHTML = "Esami, CFU, anno, semestre e gruppi dal catalogo ufficiale Sapienza, corso " + CORSO.codice +
     ", coorte 2026/2027 (<a href=\"" + indirizzo + "\" target=\"_blank\">Insegnamenti</a>).";
@@ -5826,9 +5850,11 @@ function mostraSceltaCorso(puoAnnullare) {
       if (corso.laurea !== corso.nome) {
         sotto = "Curriculum di " + corso.laurea;
       }
+      sotto = sotto + " · " + ateneoDi(corso);
       bottoni = bottoni + '<button class="' + classe + '" onclick="scegliCorso(\'' + corso.id + '\')"><b>' + proteggi(corso.nome) + '</b><span>' + proteggi(sotto) + '</span></button>';
     }
-    html = html + '<div class="scelta-laurea">' + proteggi(lauree[l]) + '</div><div class="scelte">' + bottoni + '</div>';
+    var ateneo = ateneoDi(trovaCorsoDellaLaurea(lauree[l]));
+    html = html + '<div class="scelta-laurea">' + proteggi(lauree[l]) + ' · ' + proteggi(ateneo) + '</div><div class="scelte">' + bottoni + '</div>';
   }
   document.getElementById("elenco-corsi").innerHTML = html;
   if (puoAnnullare) {
@@ -5838,6 +5864,15 @@ function mostraSceltaCorso(puoAnnullare) {
   }
   document.getElementById("scelta-corso").classList.add("aperta");
   window.scrollTo(0, 0);
+}
+
+function trovaCorsoDellaLaurea(laurea) {
+  for (var i = 0; i < CORSI.length; i++) {
+    if (CORSI[i].laurea === laurea) {
+      return CORSI[i];
+    }
+  }
+  return CORSI[0];
 }
 
 function chiudiSceltaCorso() {

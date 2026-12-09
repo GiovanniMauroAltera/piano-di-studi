@@ -1,4 +1,4 @@
-// Corsi di laurea magistrale della Sapienza, coorte 2026/2027.
+// Corsi di laurea magistrale della Sapienza (e uno di Ca' Foscari, in fondo), coorte 2026/2027.
 // Esami, CFU, anno e semestre dal catalogo ufficiale: corsidilaurea.uniroma1.it
 // tipo: "obbligatorio" oppure la lettera del gruppo; sem: 1, 2 oppure "annuale";
 // i gruppi dicono quanti CFU bisogna scegliere tra i loro esami.
@@ -297,6 +297,41 @@ var CORSI = [
       { id: "10616485", nome: "Panel data modelling", cfu: 6, anno: 2, sem: 2, tipo: "C2" },
       { id: "10616635", nome: "Panel data modelling", cfu: 9, anno: 2, sem: 2, tipo: "C1" },
       { id: "AAF1019", nome: "Prova finale (tesi)", cfu: 21, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true }
+    ]
+  },
+  // Università Ca' Foscari Venezia, corso LMR40, curriculum Paesi arabi, immatricolati 2026/2027.
+  // Esami, CFU e anno dal piano di studio ufficiale; semestre e lingua dalla scheda di ogni insegnamento.
+  {
+    id: "lmr40-arabi",
+    nome: "Paesi arabi",
+    laurea: "Lingue dell'Asia e dell'Africa mediterranea per l'impresa e la cooperazione internazionale",
+    ateneo: "Ca' Foscari",
+    codice: "LMR40",
+    fonte: "https://www.unive.it/web/it/15925/paesi-arabi-lmr40-2626",
+    cfuLiberi: 12,
+    gruppi: [
+      { tipo: "C", cfu: 12, testo: "Affini: scegline 2 (12 CFU)" }
+    ],
+    esami: [
+      // obbligatori: lingua, informatica e materie economico-giuridiche (66 CFU)
+      { id: "LM055C", nome: "Lingua araba avanzata per le scienze sociali 1 – modulo 1", cfu: 12, anno: 1, sem: 1, tipo: "obbligatorio" },
+      { id: "LM3250", nome: "Diritto dei paesi islamici", cfu: 6, anno: 1, sem: 1, tipo: "obbligatorio" },
+      { id: "LM4000", nome: "Politica economica dei paesi islamici", cfu: 6, anno: 1, sem: 1, tipo: "obbligatorio" },
+      { id: "LM056C", nome: "Lingua araba avanzata per le scienze sociali 1 – modulo 2", cfu: 12, anno: 1, sem: 2, tipo: "obbligatorio" },
+      { id: "LM3085", nome: "Informatica (Paesi arabi)", cfu: 6, anno: 1, sem: 2, tipo: "obbligatorio" },
+      { id: "LM6125", nome: "Storia del pensiero politico dei paesi islamici", cfu: 6, anno: 1, sem: 2, tipo: "obbligatorio" },
+      { id: "LM057C", nome: "Lingua araba avanzata per le scienze sociali 2", cfu: 12, anno: 2, sem: 1, tipo: "obbligatorio" },
+      { id: "LM6190", nome: "Geografia economica e politica dei paesi arabi", cfu: 6, anno: 2, sem: 1, tipo: "obbligatorio" },
+
+      // affini: due a scelta (12 CFU)
+      { id: "LM8120", nome: "Project Management and the Mediterranean", cfu: 6, anno: 1, sem: 1, tipo: "C", lingua: "in inglese" },
+      { id: "LM2200", nome: "Scritture sacre e costruzione di ideali sociali", cfu: 6, anno: 2, sem: 1, tipo: "C" },
+      { id: "LM0215", nome: "Legal Cultures", cfu: 6, anno: 2, sem: 2, tipo: "C", lingua: "in inglese" },
+      { id: "LM5020", nome: "Relazioni internazionali del Vicino e Medio Oriente", cfu: 6, anno: 2, sem: 2, tipo: "C" },
+
+      // tirocinio e prova finale
+      { id: "LM1550", nome: "Tirocinio / stage", cfu: 6, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true },
+      { id: "LMTF24", nome: "Prova finale", cfu: 24, anno: 2, sem: 2, tipo: "obbligatorio", senzaVoto: true }
     ]
   }
 ];
