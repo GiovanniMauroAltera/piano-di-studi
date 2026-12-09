@@ -432,6 +432,20 @@
   .guida-etichette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
   .guida-etichetta { font-size: 11.5px; border-radius: 20px; padding: 2px 9px; background: #f0f2f7; color: #374151; }
   .guida-etichetta.nel-piano { background: var(--verde-chiaro); color: #1f7a4a; font-weight: 700; }
+  .bottone-assistente { margin: 12px 0 0; }
+  #finestra-assistente { width: min(640px, 96vw); height: min(760px, 92vh); display: none; flex-direction: column; overflow: hidden; }
+  #finestra-assistente[open] { display: flex; }
+  #finestra-assistente .finestra-corpo { flex: 1; overflow-y: auto; }
+  .fa-avviso { font-size: 12.5px; background: var(--giallo-chiaro); color: #7a4a00; border-radius: 10px; padding: 8px 10px; line-height: 1.45; margin-bottom: 10px; }
+  .fa-tu { margin: 8px 0 8px auto; max-width: 85%; width: fit-content; background: var(--blu); color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 12px; white-space: pre-wrap; font-size: 14px; }
+  .fa-lui { margin: 8px auto 8px 0; max-width: 92%; background: #f3f4f8; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 14px; line-height: 1.5; }
+  .fa-lui p { margin: 0 0 6px; }
+  .fa-lui p:last-child { margin-bottom: 0; }
+  .fa-lui ul { margin: 4px 0 6px; padding-left: 18px; }
+  .fa-scrive { color: var(--grigio); font-style: italic; }
+  .fa-errore { margin: 8px 0; background: #fde8e6; color: #b42318; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+  .fa-scrivi { display: flex; gap: 8px; padding: 10px 20px 0; border-top: 1px solid var(--linea); align-items: flex-end; }
+  .fa-scrivi textarea { flex: 1; min-height: 44px; max-height: 120px; resize: none; }
   .etichetta-difficolta { border: none; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700; }
   .etichetta-difficolta.facile { background: #e3f4ea; color: #1f7a4a; }
   .etichetta-difficolta.media { background: #fdf3d7; color: #9a6700; }
@@ -991,6 +1005,7 @@
     <button class="bottone" onclick="mostraVista('piano')">‹ Piano di studi</button>
   </div>
   <div class="info" id="guida-sotto"></div>
+  <button class="bottone-grande bottone-assistente" onclick="apriAssistente('')">🤖 Chiedi all'assistente<span>ti spiega gli esami e ti aiuta a sceglierli, usando solo questa guida ›</span></button>
   <div class="pannello guida-filtri">
     <input class="cerca" type="text" id="guida-cerca" placeholder="Cerca per nome, argomento o docente (es. regressione, Python)" oninput="disegnaElencoGuida()">
     <details class="guida-filtri-dettagli" id="guida-filtri-dettagli" open>
@@ -1015,6 +1030,27 @@
   <div class="info" id="guida-conta" style="margin:10px 2px"></div>
   <div id="guida-elenco"></div>
 </section>
+
+<!-- assistente della guida (Gemini, tramite la funzione «assistente» di Supabase) -->
+<dialog id="finestra-assistente">
+  <div class="finestra-testa">
+    <h3>🤖 Assistente della guida</h3>
+    <div class="info" id="fa-sotto">Risponde solo con le informazioni della Guida agli esami.</div>
+  </div>
+  <div class="finestra-corpo">
+    <div class="fa-avviso">Le domande vengono mandate a <b>Google Gemini</b> (servizio gratuito): Google può leggerle e usarle per migliorare i suoi prodotti, quindi <b>non scrivere dati personali</b>. L'assistente può sbagliare: per le cose importanti controlla la scheda ufficiale.</div>
+    <div id="fa-messaggi"></div>
+    <div id="fa-suggerimenti"></div>
+  </div>
+  <div class="fa-scrivi">
+    <textarea id="fa-domanda" rows="2" maxlength="1500" placeholder="Scrivi una domanda sugli esami…" onkeydown="tastoAssistente(event)"></textarea>
+    <button class="bottone pieno" id="fa-manda" onclick="mandaDomanda()">Invia</button>
+  </div>
+  <div class="finestra-piede">
+    <button class="bottone sinistra" onclick="nuovaConversazione()">Nuova conversazione</button>
+    <button class="bottone pieno" onclick="document.getElementById('finestra-assistente').close()">Chiudi</button>
+  </div>
+</dialog>
 
 <!-- perché un esame ha quella difficoltà -->
 <dialog id="finestra-difficolta">
@@ -5540,6 +5576,9 @@ function bottoniGuida(esame, delCorso, voce, fonte) {
   } else {
     html = html + '<button class="bottone piccolo" onclick="apriNuovaMateria()">+ Usalo per la scelta libera</button>';
   }
+  if (voce) {
+    html = html + '<button class="bottone piccolo" onclick="apriAssistente(\'' + esame.id + '\')">🤖 Chiedi all\'assistente</button>';
+  }
   if (voce && voce.link) {
     html = html + '<a class="bottone piccolo" href="' + voce.link + '" target="_blank" rel="noopener">Scheda ufficiale' + (fonte || "") + ' ↗</a>';
   }
@@ -5561,6 +5600,231 @@ function contaFiltriAttivi() {
     }
   }
   return quanti;
+}
+
+// ---------- assistente: chat con Gemini che usa solo la guida ----------
+var conversazione = [];
+var assistenteOccupato = false;
+
+// la guida del corso in testo semplice, da mandare all'assistente insieme alla domanda
+function righeEsameGuida(esame, delCorso, completa) {
+  var voce = voceGuida(esame.id);
+  var tipo = nomeTipoGuida(esame, delCorso);
+  var righe = ["### " + esame.nome + " — " + esame.cfu + " CFU, " + esame.anno + "° anno, " + testoSemestre(esame) + ", " + tipo];
+  if (delCorso) {
+    var stato = "nel piano: " + (eNelPiano(esame) ? "sì" : "no");
+    if (dati.consigli[esame.id]) {
+      stato = stato + "; consigliato dagli amici";
+    }
+    righe.push(stato);
+  }
+  if (voce) {
+    if (voce.inBreve) { righe.push("In breve: " + voce.inBreve); }
+    if (completa) {
+      if (voce.pratica) { righe.push("In pratica: " + voce.pratica); }
+      if (voce.argomenti && voce.argomenti.length > 0) { righe.push("Argomenti: " + voce.argomenti.join("; ")); }
+      if (voce.esameTesto) { righe.push("Esame (scheda ufficiale, può cambiare): " + voce.esameTesto); }
+      if (voce.prerequisiti) { righe.push("Prerequisiti: " + voce.prerequisiti); }
+      if (voce.docenti && voce.docenti.length > 0) { righe.push("Docenti: " + voce.docenti.join(", ")); }
+      if (voce.testi && voce.testi.length > 0) { righe.push("Testi: " + voce.testi.join(" | ")); }
+    } else if (voce.esame && voce.esame.length > 0) {
+      righe.push("Prove: " + voce.esame.join(", "));
+    }
+    var dettagli = [];
+    if (voce.lingua) { dettagli.push("lingua " + voce.lingua); }
+    if (voce.frequenza) { dettagli.push("frequenza " + voce.frequenza); }
+    if (dettagli.length > 0) { righe.push(dettagli.join("; ")); }
+    if (voce.nota) { righe.push("Nota: " + voce.nota); }
+  }
+  var punti = difficoltaDi(esame.id);
+  if (punti) {
+    var testoDiff = "Difficoltà (stima dell'app): " + ASPETTO_DIFFICOLTA[punti.classe].nome + " " + numeroBreve(punti.totale) + "/10, posizione " + punti.posizione + " su " + DIFFICOLTA.quanti;
+    if (completa) {
+      testoDiff = testoDiff + " — tipologia " + numeroBreve(punti.tipologia) + ", contenuto " + punti.contenuto + " (" + punti.percheContenuto + "), CFU/difficoltà " +
+        numeroBreve(punti.cfuDifficolta) + ", CFU/grandezza " + numeroBreve(punti.cfuGrandezza) + " (" + punti.percheGrandezza + "), CFU " + numeroBreve(punti.puntiCfu);
+    }
+    righe.push(testoDiff);
+  }
+  return righe.join("\n");
+}
+
+function contestoGuida() {
+  var pesi = DIFFICOLTA.pesi;
+  var testoGruppi = [];
+  for (var g = 0; g < GRUPPI.length; g++) {
+    testoGruppi.push("gruppo " + GRUPPI[g].tipo + ": " + GRUPPI[g].testo);
+  }
+  var parti = [
+    "CORSO: laurea magistrale in " + nomeCorso(CORSO) + " (" + ateneoDi(CORSO) + "), iscritti 2026/2027.",
+    "Regole del piano: esami obbligatori; " + testoGruppi.join("; ") + "; " + CFU_LIBERI + " CFU a scelta libera tra gli esami " + dellAteneo(CORSO) + ".",
+    "Difficoltà: stima dell'app da 1 a 10 = tipologia " + percentuale(pesi.tipologia) + " + contenuto " + percentuale(pesi.contenuto) + " + CFU/difficoltà " + percentuale(pesi.cfu_difficolta) +
+      " + CFU/grandezza " + percentuale(pesi.cfu_grandezza) + " + CFU " + percentuale(pesi.cfu) + "; facile sotto " + numeroBreve(DIFFICOLTA.soglie[0]) + ", difficile da " + numeroBreve(DIFFICOLTA.soglie[1]) + ".",
+    "",
+    "ESAMI DEL CORSO:"
+  ];
+  var miei = esamiPerGuida(false);
+  for (var i = 0; i < miei.length; i++) {
+    parti.push(righeEsameGuida(miei[i].esame, true, true));
+  }
+  var altri = esamiPerGuida(true);
+  var titoloAltri = false;
+  for (var j = 0; j < altri.length; j++) {
+    if (altri[j].delCorso) {
+      continue;
+    }
+    if (!titoloAltri) {
+      parti.push("");
+      parti.push("ESAMI DI ALTRI CORSI DELLO STESSO ATENEO (solo per la scelta libera, in breve):");
+      titoloAltri = true;
+    }
+    parti.push(righeEsameGuida(altri[j].esame, false, false));
+  }
+  return parti.join("\n");
+}
+
+// il testo dell'assistente: **grassetto**, elenchi con «- » e a capo
+function testoAssistente(testoGrezzo) {
+  var righe = proteggi(testoGrezzo).split("\n");
+  var html = "";
+  var inElenco = false;
+  for (var i = 0; i < righe.length; i++) {
+    var riga = righe[i].replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    var elenco = riga.match(/^\s*[-*•]\s+(.*)$/);
+    if (elenco) {
+      if (!inElenco) { html = html + "<ul>"; inElenco = true; }
+      html = html + "<li>" + elenco[1] + "</li>";
+      continue;
+    }
+    if (inElenco) { html = html + "</ul>"; inElenco = false; }
+    if (riga.trim() === "") {
+      continue;
+    }
+    html = html + "<p>" + riga + "</p>";
+  }
+  if (inElenco) { html = html + "</ul>"; }
+  return html;
+}
+
+function disegnaConversazione() {
+  var html = "";
+  for (var i = 0; i < conversazione.length; i++) {
+    var battuta = conversazione[i];
+    if (battuta.ruolo === "utente") {
+      html = html + '<div class="fa-tu">' + proteggi(battuta.testo) + '</div>';
+    } else if (battuta.ruolo === "errore") {
+      html = html + '<div class="fa-errore">' + proteggi(battuta.testo) + '</div>';
+    } else {
+      html = html + '<div class="fa-lui">' + testoAssistente(battuta.testo) + '</div>';
+    }
+  }
+  if (assistenteOccupato) {
+    html = html + '<div class="fa-lui fa-scrive">Sto leggendo la guida…</div>';
+  }
+  var contenitore = document.getElementById("fa-messaggi");
+  contenitore.innerHTML = html;
+  var suggerimenti = "";
+  if (conversazione.length === 0) {
+    var esempi = ["Quali esami a scelta non hanno l'orale?", "Quali esami del 2° semestre sono più facili?", "Cosa si studia in pratica negli esami del 1° anno?", "Quali esami sono in italiano?"];
+    suggerimenti = '<div class="info" style="margin:8px 0 4px">Per esempio:</div><div class="bottoni-tipi" style="margin-top:0">';
+    for (var e = 0; e < esempi.length; e++) {
+      suggerimenti = suggerimenti + '<button class="bottone piccolo" onclick="usaSuggerimento(' + e + ')">' + esempi[e] + '</button>';
+    }
+    suggerimenti = suggerimenti + '</div>';
+    window.esempiAssistente = esempi;
+  }
+  document.getElementById("fa-suggerimenti").innerHTML = suggerimenti;
+  var corpo = contenitore.parentElement;
+  corpo.scrollTop = corpo.scrollHeight;
+}
+
+function usaSuggerimento(posto) {
+  document.getElementById("fa-domanda").value = window.esempiAssistente[posto];
+  mandaDomanda();
+}
+
+function nuovaConversazione() {
+  conversazione = [];
+  disegnaConversazione();
+}
+
+async function aggiornaDomandeRimaste() {
+  if (!statoAccount.client || !statoAccount.utente) {
+    return;
+  }
+  try {
+    var risposta = await statoAccount.client.rpc("domande_ia_rimaste");
+    if (!risposta.error) {
+      document.getElementById("fa-sotto").textContent = "Risponde solo con le informazioni della Guida agli esami · domande rimaste oggi: " + risposta.data;
+    }
+  } catch (errore) {
+    // non importa: il numero si vedrà dopo la prima domanda
+  }
+}
+
+function apriAssistente(idEsame) {
+  if (!statoAccount.utente) {
+    avviso("Per usare l'assistente accedi con il tuo account");
+    apriAccount();
+    return;
+  }
+  if (idEsame) {
+    var esame = trovaEsame(idEsame);
+    var nome = esame ? esame.nome : nomeEsameDaId(idEsame);
+    document.getElementById("fa-domanda").value = "Spiegami l'esame «" + nome + "»: di cosa parla, cosa si fa in pratica e com'è l'esame.";
+  }
+  disegnaConversazione();
+  aggiornaDomandeRimaste();
+  document.getElementById("finestra-assistente").showModal();
+  document.getElementById("fa-domanda").focus();
+}
+
+function tastoAssistente(evento) {
+  if (evento.key === "Enter" && !evento.shiftKey) {
+    evento.preventDefault();
+    mandaDomanda();
+  }
+}
+
+async function mandaDomanda() {
+  var campo = document.getElementById("fa-domanda");
+  var domanda = campo.value.trim();
+  if (!domanda || assistenteOccupato) {
+    return;
+  }
+  var storia = [];
+  for (var i = 0; i < conversazione.length; i++) {
+    if (conversazione[i].ruolo !== "errore") {
+      storia.push({ ruolo: conversazione[i].ruolo, testo: conversazione[i].testo });
+    }
+  }
+  conversazione.push({ ruolo: "utente", testo: domanda });
+  campo.value = "";
+  assistenteOccupato = true;
+  document.getElementById("fa-manda").disabled = true;
+  disegnaConversazione();
+  try {
+    var sessione = await statoAccount.client.auth.getSession();
+    var token = sessione.data.session ? sessione.data.session.access_token : "";
+    var risposta = await fetch(ACCOUNT_INDIRIZZO + "/functions/v1/assistente", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": ACCOUNT_CHIAVE, "Authorization": "Bearer " + token },
+      body: JSON.stringify({ domanda: domanda, storia: storia.slice(-8), contesto: contestoGuida() })
+    });
+    var json = await risposta.json();
+    if (json.risposta) {
+      conversazione.push({ ruolo: "assistente", testo: json.risposta });
+      if (typeof json.rimaste === "number") {
+        document.getElementById("fa-sotto").textContent = "Risponde solo con le informazioni della Guida agli esami · domande rimaste oggi: " + json.rimaste;
+      }
+    } else {
+      conversazione.push({ ruolo: "errore", testo: json.errore || "Qualcosa è andato storto: riprova." });
+    }
+  } catch (errore) {
+    conversazione.push({ ruolo: "errore", testo: "Non riesco a raggiungere l'assistente: controlla la connessione e riprova." });
+  }
+  assistenteOccupato = false;
+  document.getElementById("fa-manda").disabled = false;
+  disegnaConversazione();
 }
 
 // ---------- difficoltà degli esami (DIFFICOLTA, nel file difficolta.js) ----------
