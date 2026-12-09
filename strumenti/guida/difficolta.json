@@ -1,49 +1,5 @@
 [
  {
-  "id": "10616532",
-  "nome": "Economics and Computation",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "progetto",
-   "orale"
-  ],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 7,
-  "cfu_difficolta": 7.43,
-  "cfu_grandezza": 10.0,
-  "punti_cfu": 1.0,
-  "totale": 7.54
- },
- {
-  "id": "10629459",
-  "nome": "Metodi matematici di ottimizzazione",
-  "corsi": [
-   "Data analytics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "progetto",
-   "scritto",
-   "orale"
-  ],
-  "c": 8,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 8,
-  "cfu_difficolta": 5.29,
-  "cfu_grandezza": 6.25,
-  "punti_cfu": 5.5,
-  "totale": 7.46
- },
- {
   "id": "10627257",
   "nome": "Stochastic Processes for Data Science",
   "corsi": [
@@ -62,30 +18,7 @@
   "cfu_difficolta": 10.0,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 7.41
- },
- {
-  "id": "10626614",
-  "nome": "Processi stocastici per le scienze applicate",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics",
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 9,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 9,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 7.33
+  "totale": 7.61
  },
  {
   "id": "10610252",
@@ -106,53 +39,52 @@
   "cfu_difficolta": 8.71,
   "cfu_grandezza": 10.0,
   "punti_cfu": 1.0,
-  "totale": 7.33
+  "totale": 7.44
  },
  {
-  "id": "10628662",
-  "nome": "Stochastic processes",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics",
-   "Official Statistics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 9,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 9,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 7.33
- },
- {
-  "id": "10621189",
-  "nome": "Advanced Machine Learning and Computer Vision",
+  "id": "10616532",
+  "nome": "Economics and Computation",
   "corsi": [
    "Data Science"
   ],
   "cfu": 6,
   "prove": [
-   "orale",
-   "homework",
+   "scritto",
    "progetto",
-   "presentazione"
+   "orale"
   ],
   "c": 7,
   "g": 7,
   "scheda_vuota": false,
-  "tipologia": 8.5,
+  "tipologia": 9.5,
   "contenuto": 7,
   "cfu_difficolta": 7.43,
   "cfu_grandezza": 10.0,
   "punti_cfu": 1.0,
-  "totale": 7.29
+  "totale": 7.44
+ },
+ {
+  "id": "10632358",
+  "nome": "Bayesian modelling",
+  "corsi": [
+   "Official Statistics"
+  ],
+  "cfu": 6,
+  "prove": [
+   "homework",
+   "scritto",
+   "progetto",
+   "presentazione"
+  ],
+  "c": 8,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 7.5,
+  "contenuto": 8,
+  "cfu_difficolta": 8.71,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 7.3
  },
  {
   "id": "10600155",
@@ -176,30 +108,119 @@
   "cfu_difficolta": 8.71,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 7.28
+  "totale": 7.27
  },
  {
-  "id": "10632358",
-  "nome": "Bayesian modelling",
+  "id": "10629459",
+  "nome": "Metodi matematici di ottimizzazione",
   "corsi": [
+   "Data analytics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "progetto",
+   "scritto",
+   "orale"
+  ],
+  "c": 8,
+  "g": 8,
+  "scheda_vuota": false,
+  "tipologia": 9.5,
+  "contenuto": 8,
+  "cfu_difficolta": 5.29,
+  "cfu_grandezza": 6.25,
+  "punti_cfu": 5.5,
+  "totale": 7.25
+ },
+ {
+  "id": "10628662",
+  "nome": "Stochastic processes",
+  "corsi": [
+   "Data analyst",
+   "Quantitative economics",
    "Official Statistics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 9,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 9,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 7.24
+ },
+ {
+  "id": "10626614",
+  "nome": "Processi stocastici per le scienze applicate",
+  "corsi": [
+   "Biostatistica",
+   "Data analytics",
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 9,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 9,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 7.24
+ },
+ {
+  "id": "10621189",
+  "nome": "Advanced Machine Learning and Computer Vision",
+  "corsi": [
+   "Data Science"
   ],
   "cfu": 6,
   "prove": [
+   "orale",
    "homework",
-   "scritto",
    "progetto",
    "presentazione"
+  ],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8.5,
+  "contenuto": 7,
+  "cfu_difficolta": 7.43,
+  "cfu_grandezza": 10.0,
+  "punti_cfu": 1.0,
+  "totale": 7.24
+ },
+ {
+  "id": "10621176",
+  "nome": "Generative Models for Audio",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
   ],
   "c": 8,
   "g": 6,
   "scheda_vuota": false,
-  "tipologia": 7.5,
+  "tipologia": 6.5,
   "contenuto": 8,
   "cfu_difficolta": 8.71,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 7.24
+  "totale": 7.1
  },
  {
   "id": "10612127",
@@ -221,7 +242,7 @@
   "cfu_difficolta": 7.43,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 7.08
+  "totale": 7.0
  },
  {
   "id": "1044406",
@@ -243,51 +264,50 @@
   "cfu_difficolta": 7.43,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 7.08
+  "totale": 7.0
  },
  {
-  "id": "10621176",
-  "nome": "Generative Models for Audio",
+  "id": "10628766",
+  "nome": "Optimization Methods for Data Science",
   "corsi": [
    "Data Science"
   ],
   "cfu": 6,
   "prove": [
    "progetto",
-   "orale"
+   "scritto"
   ],
   "c": 8,
   "g": 6,
   "scheda_vuota": false,
-  "tipologia": 6.5,
+  "tipologia": 5.5,
   "contenuto": 8,
   "cfu_difficolta": 8.71,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 6.99
+  "totale": 6.9
  },
  {
-  "id": "10631198",
-  "nome": "Fundamentals of Statistical Learning",
+  "id": "10632061",
+  "nome": "Analisi dei dati longitudinali",
   "corsi": [
-   "Data Science"
+   "Biostatistica",
+   "Demografico sociale"
   ],
-  "cfu": 12,
+  "cfu": 6,
   "prove": [
    "scritto",
-   "progetto",
-   "homework",
-   "presentazione"
+   "orale"
   ],
-  "c": 8,
-  "g": 9,
+  "c": 7,
+  "g": 6,
   "scheda_vuota": false,
-  "tipologia": 7.5,
-  "contenuto": 8,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 4.38,
-  "punti_cfu": 10.0,
-  "totale": 6.87
+  "tipologia": 8,
+  "contenuto": 7,
+  "cfu_difficolta": 7.43,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 6.8
  },
  {
   "id": "10626667",
@@ -310,143 +330,7 @@
   "cfu_difficolta": 5.29,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 6.86
- },
- {
-  "id": "10632061",
-  "nome": "Analisi dei dati longitudinali",
-  "corsi": [
-   "Biostatistica",
-   "Demografico sociale"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 7,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 7,
-  "cfu_difficolta": 7.43,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.83
- },
- {
-  "id": "LM057C",
-  "nome": "Lingua araba avanzata per le scienze sociali 2",
-  "corsi": [
-   "Paesi arabi"
-  ],
-  "cfu": 12,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 8,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 8,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 10.0,
-  "totale": 6.82
- },
- {
-  "id": "10627632",
-  "nome": "Sample surveys",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics",
-   "Official Statistics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale",
-   "progetto"
-  ],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.75
- },
- {
-  "id": "10625826",
-  "nome": "Teoria dei campioni",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics",
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale",
-   "progetto"
-  ],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.75
- },
- {
-  "id": "10628766",
-  "nome": "Optimization Methods for Data Science",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "scritto"
-  ],
-  "c": 8,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5.5,
-  "contenuto": 8,
-  "cfu_difficolta": 8.71,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.74
- },
- {
-  "id": "1055949",
-  "nome": "Bayesian modelling",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "homework",
-   "scritto",
-   "progetto",
-   "presentazione"
-  ],
-  "c": 8,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 7.5,
-  "contenuto": 8,
-  "cfu_difficolta": 5.29,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.73
+  "totale": 6.72
  },
  {
   "id": "10628618",
@@ -470,7 +354,120 @@
   "cfu_difficolta": 5.29,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 6.73
+  "totale": 6.62
+ },
+ {
+  "id": "1055949",
+  "nome": "Bayesian modelling",
+  "corsi": [
+   "Data analyst",
+   "Quantitative economics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "homework",
+   "scritto",
+   "progetto",
+   "presentazione"
+  ],
+  "c": 8,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 7.5,
+  "contenuto": 8,
+  "cfu_difficolta": 5.29,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 6.62
+ },
+ {
+  "id": "LM057C",
+  "nome": "Lingua araba avanzata per le scienze sociali 2",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 12,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 8,
+  "g": 8,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 8,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 10.0,
+  "totale": 6.6
+ },
+ {
+  "id": "10629145",
+  "nome": "Statistical Machine Learning",
+  "corsi": [
+   "Data Science",
+   "Data analyst",
+   "Quantitative economics"
+  ],
+  "cfu": 6,
+  "prove": [],
+  "c": 7,
+  "g": 6,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 7,
+  "cfu_difficolta": 7.43,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 6.5
+ },
+ {
+  "id": "10627632",
+  "nome": "Sample surveys",
+  "corsi": [
+   "Data analyst",
+   "Quantitative economics",
+   "Official Statistics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale",
+   "progetto"
+  ],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 9.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 6.5
+ },
+ {
+  "id": "10625826",
+  "nome": "Teoria dei campioni",
+  "corsi": [
+   "Biostatistica",
+   "Data analytics",
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale",
+   "progetto"
+  ],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 9.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 6.5
  },
  {
   "id": "10629620",
@@ -492,29 +489,7 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 6.66
- },
- {
-  "id": "10628014",
-  "nome": "Algorithmic Methods of Data Mining and Laboratory",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "homework",
-   "orale"
-  ],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.63
+  "totale": 6.49
  },
  {
   "id": "1038458",
@@ -535,7 +510,7 @@
   "cfu_difficolta": 4.43,
   "cfu_grandezza": 6.25,
   "punti_cfu": 5.5,
-  "totale": 6.6
+  "totale": 6.42
  },
  {
   "id": "10631982",
@@ -557,27 +532,29 @@
   "cfu_difficolta": 4.43,
   "cfu_grandezza": 6.25,
   "punti_cfu": 5.5,
-  "totale": 6.6
+  "totale": 6.42
  },
  {
-  "id": "10629145",
-  "nome": "Statistical Machine Learning",
+  "id": "10628014",
+  "nome": "Algorithmic Methods of Data Mining and Laboratory",
   "corsi": [
-   "Data Science",
-   "Data analyst",
-   "Quantitative economics"
+   "Data Science"
   ],
-  "cfu": 6,
-  "prove": [],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "homework",
+   "orale"
+  ],
   "c": 7,
-  "g": 6,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 9,
   "contenuto": 7,
-  "cfu_difficolta": 7.43,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.45
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 6.4
  },
  {
   "id": "10589835",
@@ -600,7 +577,7 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 6.41
+  "totale": 6.29
  },
  {
   "id": "10627899",
@@ -624,28 +601,28 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 6.41
+  "totale": 6.29
  },
  {
-  "id": "LM056C",
-  "nome": "Lingua araba avanzata per le scienze sociali 1 – modulo 2",
+  "id": "10631198",
+  "nome": "Fundamentals of Statistical Learning",
   "corsi": [
-   "Paesi arabi"
+   "Data Science"
   ],
   "cfu": 12,
   "prove": [
    "scritto",
-   "orale"
+   "progetto"
   ],
-  "c": 7,
-  "g": 8,
+  "c": 8,
+  "g": 9,
   "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 7,
-  "cfu_difficolta": 2.93,
-  "cfu_grandezza": 3.25,
+  "tipologia": 5.5,
+  "contenuto": 8,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 4.38,
   "punti_cfu": 10.0,
-  "totale": 6.38
+  "totale": 6.27
  },
  {
   "id": "10632211",
@@ -668,7 +645,28 @@
   "cfu_difficolta": 4.43,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 6.38
+  "totale": 6.2
+ },
+ {
+  "id": "1047222",
+  "nome": "Efficiency and Productivity Analysis",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 6.19
  },
  {
   "id": "10616485",
@@ -690,32 +688,11 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 6.28
+  "totale": 6.19
  },
  {
-  "id": "1047222",
-  "nome": "Efficiency and Productivity Analysis",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.28
- },
- {
-  "id": "LM055C",
-  "nome": "Lingua araba avanzata per le scienze sociali 1 – modulo 1",
+  "id": "LM056C",
+  "nome": "Lingua araba avanzata per le scienze sociali 1 – modulo 2",
   "corsi": [
    "Paesi arabi"
   ],
@@ -725,14 +702,36 @@
    "orale"
   ],
   "c": 7,
-  "g": 7,
+  "g": 8,
   "scheda_vuota": false,
   "tipologia": 8,
   "contenuto": 7,
   "cfu_difficolta": 2.93,
-  "cfu_grandezza": 2.13,
+  "cfu_grandezza": 3.25,
   "punti_cfu": 10.0,
-  "totale": 6.21
+  "totale": 6.12
+ },
+ {
+  "id": "10616533",
+  "nome": "Graph Mining and Applications",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "homework",
+   "presentazione",
+   "progetto"
+  ],
+  "c": 7,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 4.5,
+  "contenuto": 7,
+  "cfu_difficolta": 7.43,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 6.1
  },
  {
   "id": "10589782",
@@ -754,7 +753,7 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 6.2
+  "totale": 6.05
  },
  {
   "id": "10612088",
@@ -776,7 +775,28 @@
   "cfu_difficolta": 4.43,
   "cfu_grandezza": 3.25,
   "punti_cfu": 5.5,
-  "totale": 6.15
+  "totale": 5.97
+ },
+ {
+  "id": "LM055C",
+  "nome": "Lingua araba avanzata per le scienze sociali 1 – modulo 1",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 12,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 7,
+  "cfu_difficolta": 2.93,
+  "cfu_grandezza": 2.13,
+  "punti_cfu": 10.0,
+  "totale": 5.96
  },
  {
   "id": "10616635",
@@ -797,7 +817,26 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 6.25,
   "punti_cfu": 5.5,
-  "totale": 6.12
+  "totale": 5.9
+ },
+ {
+  "id": "10626312",
+  "nome": "Advances in data analysis and statistical modelling",
+  "corsi": [
+   "Data analyst",
+   "Quantitative economics"
+  ],
+  "cfu": 9,
+  "prove": [],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 5.9
  },
  {
   "id": "10629124",
@@ -818,30 +857,44 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 6.25,
   "punti_cfu": 5.5,
-  "totale": 6.12
+  "totale": 5.9
  },
  {
-  "id": "1038218",
-  "nome": "Computational Statistics",
+  "id": "10589834",
+  "nome": "Advances in data analysis and statistical modelling",
   "corsi": [
-   "Quantitative economics",
+   "Data analyst",
    "Official Statistics"
   ],
   "cfu": 9,
-  "prove": [
-   "scritto",
-   "pratica",
-   "progetto"
-  ],
-  "c": 6,
+  "prove": [],
+  "c": 7,
   "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 8.5,
-  "contenuto": 6,
-  "cfu_difficolta": 3.57,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 6.02
+  "totale": 5.9
+ },
+ {
+  "id": "1047208",
+  "nome": "Statistical learning",
+  "corsi": [
+   "Data analytics"
+  ],
+  "cfu": 6,
+  "prove": [],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.89
  },
  {
   "id": "10629400",
@@ -864,149 +917,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 6.25,
   "punti_cfu": 5.5,
-  "totale": 6.0
- },
- {
-  "id": "10589834",
-  "nome": "Advances in data analysis and statistical modelling",
-  "corsi": [
-   "Data analyst",
-   "Official Statistics"
-  ],
-  "cfu": 9,
-  "prove": [],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.0
- },
- {
-  "id": "10626312",
-  "nome": "Advances in data analysis and statistical modelling",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics"
-  ],
-  "cfu": 9,
-  "prove": [],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.0
- },
- {
-  "id": "10616533",
-  "nome": "Graph Mining and Applications",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "homework",
-   "presentazione",
-   "progetto"
-  ],
-  "c": 7,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 4.5,
-  "contenuto": 7,
-  "cfu_difficolta": 7.43,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.95
- },
- {
-  "id": "10630296",
-  "nome": "Probabilità e statistica",
-  "corsi": [
-   "Demografico sociale"
-  ],
-  "cfu": 12,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 6,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 6,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 10.0,
-  "totale": 5.93
- },
- {
-  "id": "1047208",
-  "nome": "Statistical learning",
-  "corsi": [
-   "Data analytics"
-  ],
-  "cfu": 6,
-  "prove": [],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.91
- },
- {
-  "id": "1044607",
-  "nome": "Disegno e analisi delle prove cliniche",
-  "corsi": [
-   "Biostatistica"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 6,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 6,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 5.9
- },
- {
-  "id": "10627831",
-  "nome": "International monetary economics",
-  "corsi": [
-   "Quantitative economics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "progetto",
-   "scritto",
-   "orale"
-  ],
-  "c": 5,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 5,
-  "cfu_difficolta": 2.71,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 5.79
+  "totale": 5.8
  },
  {
   "id": "10621175",
@@ -1027,7 +938,112 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
+  "totale": 5.79
+ },
+ {
+  "id": "1038218",
+  "nome": "Computational Statistics",
+  "corsi": [
+   "Quantitative economics",
+   "Official Statistics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "pratica",
+   "progetto"
+  ],
+  "c": 6,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8.5,
+  "contenuto": 6,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
   "totale": 5.78
+ },
+ {
+  "id": "1044607",
+  "nome": "Disegno e analisi delle prove cliniche",
+  "corsi": [
+   "Biostatistica"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 6,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 6,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 5.68
+ },
+ {
+  "id": "10630296",
+  "nome": "Probabilità e statistica",
+  "corsi": [
+   "Demografico sociale"
+  ],
+  "cfu": 12,
+  "prove": [
+   "scritto",
+   "orale"
+  ],
+  "c": 6,
+  "g": 8,
+  "scheda_vuota": false,
+  "tipologia": 8,
+  "contenuto": 6,
+  "cfu_difficolta": 2.29,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 10.0,
+  "totale": 5.65
+ },
+ {
+  "id": "10629278",
+  "nome": "Fundamentals of Networking and Signal Processing",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto"
+  ],
+  "c": 7,
+  "g": 8,
+  "scheda_vuota": false,
+  "tipologia": 4,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 6.25,
+  "punti_cfu": 5.5,
+  "totale": 5.62
+ },
+ {
+  "id": "1047214",
+  "nome": "Data Privacy and Security",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.59
  },
  {
   "id": "10631979",
@@ -1048,49 +1064,28 @@
   "cfu_difficolta": 4.86,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 5.74
+  "totale": 5.58
  },
  {
-  "id": "10629278",
-  "nome": "Fundamentals of Networking and Signal Processing",
+  "id": "10589567",
+  "nome": "Spatial statistics and statistical tools for environmental data",
   "corsi": [
-   "Data Science"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto"
-  ],
-  "c": 7,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 4,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 6.25,
-  "punti_cfu": 5.5,
-  "totale": 5.6
- },
- {
-  "id": "10621435",
-  "nome": "Smart Environments and Cyber Physical Spaces",
-  "corsi": [
-   "Data Science"
+   "Data analytics"
   ],
   "cfu": 6,
   "prove": [
-   "scritto",
-   "orale",
+   "homework",
    "progetto"
   ],
-  "c": 4,
-  "g": 6,
+  "c": 7,
+  "g": 5,
   "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 7.75,
+  "tipologia": 3.5,
+  "contenuto": 7,
+  "cfu_difficolta": 7.43,
+  "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 5.57
+  "totale": 5.56
  },
  {
   "id": "10612043",
@@ -1108,27 +1103,7 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 5.57
- },
- {
-  "id": "1047214",
-  "nome": "Data Privacy and Security",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.53
+  "totale": 5.55
  },
  {
   "id": "10589824",
@@ -1152,111 +1127,26 @@
   "totale": 5.45
  },
  {
-  "id": "10589781",
-  "nome": "Modelli statistici corso avanzato",
-  "corsi": [
-   "Data analytics",
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "pratica",
-   "presentazione"
-  ],
-  "c": 7,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 5.5,
-  "totale": 5.4
- },
- {
-  "id": "10621190",
-  "nome": "Network Science and Complex Systems",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "orale"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.37
- },
- {
-  "id": "10589567",
-  "nome": "Spatial statistics and statistical tools for environmental data",
-  "corsi": [
-   "Data analytics"
-  ],
-  "cfu": 6,
-  "prove": [
-   "homework",
-   "progetto"
-  ],
-  "c": 7,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 3.5,
-  "contenuto": 7,
-  "cfu_difficolta": 7.43,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 5.36
- },
- {
-  "id": "10626857",
-  "nome": "Empirical economics",
+  "id": "10627831",
+  "nome": "International monetary economics",
   "corsi": [
    "Quantitative economics"
   ],
   "cfu": 9,
   "prove": [
    "progetto",
+   "scritto",
    "orale"
   ],
-  "c": 6,
-  "g": 6,
+  "c": 5,
+  "g": 7,
   "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 6,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 3.25,
+  "tipologia": 9.5,
+  "contenuto": 5,
+  "cfu_difficolta": 2.71,
+  "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 5.3
- },
- {
-  "id": "10589563",
-  "nome": "Data driven decision making",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics",
-   "Data analyst"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 4,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.28
+  "totale": 5.45
  },
  {
   "id": "10626303",
@@ -1278,7 +1168,51 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 5.28
+  "totale": 5.39
+ },
+ {
+  "id": "10589563",
+  "nome": "Data driven decision making",
+  "corsi": [
+   "Biostatistica",
+   "Data analytics",
+   "Data analyst"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto"
+  ],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 4,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.39
+ },
+ {
+  "id": "10589781",
+  "nome": "Modelli statistici corso avanzato",
+  "corsi": [
+   "Data analytics",
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "pratica",
+   "presentazione"
+  ],
+  "c": 7,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 5.5,
+  "totale": 5.37
  },
  {
   "id": "1047802",
@@ -1301,7 +1235,50 @@
   "cfu_difficolta": 4.43,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 5.25
+  "totale": 5.3
+ },
+ {
+  "id": "10621435",
+  "nome": "Smart Environments and Cyber Physical Spaces",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto",
+   "orale",
+   "progetto"
+  ],
+  "c": 4,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 9.5,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.28
+ },
+ {
+  "id": "10621190",
+  "nome": "Network Science and Complex Systems",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.28
  },
  {
   "id": "10627833",
@@ -1322,7 +1299,216 @@
   "cfu_difficolta": 6.14,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 5.2
+  "totale": 5.25
+ },
+ {
+  "id": "10626857",
+  "nome": "Empirical economics",
+  "corsi": [
+   "Quantitative economics"
+  ],
+  "cfu": 9,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 6,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 5.5,
+  "totale": 5.15
+ },
+ {
+  "id": "10621659",
+  "nome": "Economics of Network Industries",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto",
+   "progetto"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.08
+ },
+ {
+  "id": "10628088",
+  "nome": "Applied econometrics",
+  "corsi": [
+   "Data analyst",
+   "Quantitative economics",
+   "Official Statistics"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto"
+  ],
+  "c": 6,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 4,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 5.05
+ },
+ {
+  "id": "10589730",
+  "nome": "Geomatics and Geoinformation",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "homework",
+   "scritto"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 4.98
+ },
+ {
+  "id": "LM3250",
+  "nome": "Diritto dei paesi islamici",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 4.98
+ },
+ {
+  "id": "LM6125",
+  "nome": "Storia del pensiero politico dei paesi islamici",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 4.98
+ },
+ {
+  "id": "10629512",
+  "nome": "Methods for nutritional epidemiology and genetics",
+  "corsi": [
+   "Biostatistica"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale",
+   "progetto"
+  ],
+  "c": 5,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.95
+ },
+ {
+  "id": "10593053",
+  "nome": "Digital Epidemiology and Precision Medicine",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 5,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.95
+ },
+ {
+  "id": "10629042",
+  "nome": "Data Driven Economics",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 5,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.95
+ },
+ {
+  "id": "10593052",
+  "nome": "Bioinformatics and Network Medicine",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 5,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.95
  },
  {
   "id": "10628131",
@@ -1345,28 +1531,7 @@
   "cfu_difficolta": 2.71,
   "cfu_grandezza": 3.25,
   "punti_cfu": 5.5,
-  "totale": 5.19
- },
- {
-  "id": "10621659",
-  "nome": "Economics of Network Industries",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "progetto"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.12
+  "totale": 4.93
  },
  {
   "id": "10626985",
@@ -1388,7 +1553,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
-  "totale": 5.07
+  "totale": 4.88
  },
  {
   "id": "10616804",
@@ -1406,7 +1571,7 @@
   "cfu_difficolta": 2.71,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 5.04
+  "totale": 4.85
  },
  {
   "id": "10630863",
@@ -1424,174 +1589,7 @@
   "cfu_difficolta": 2.71,
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
-  "totale": 5.04
- },
- {
-  "id": "10629512",
-  "nome": "Methods for nutritional epidemiology and genetics",
-  "corsi": [
-   "Biostatistica"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale",
-   "progetto"
-  ],
-  "c": 5,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 5.03
- },
- {
-  "id": "10593052",
-  "nome": "Bioinformatics and Network Medicine",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "orale"
-  ],
-  "c": 5,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 5.03
- },
- {
-  "id": "10593053",
-  "nome": "Digital Epidemiology and Precision Medicine",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "orale"
-  ],
-  "c": 5,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 5.03
- },
- {
-  "id": "10629042",
-  "nome": "Data Driven Economics",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "orale"
-  ],
-  "c": 5,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 5.03
- },
- {
-  "id": "10589730",
-  "nome": "Geomatics and Geoinformation",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "homework",
-   "scritto"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 4.99
- },
- {
-  "id": "LM3250",
-  "nome": "Diritto dei paesi islamici",
-  "corsi": [
-   "Paesi arabi"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 4.99
- },
- {
-  "id": "LM6125",
-  "nome": "Storia del pensiero politico dei paesi islamici",
-  "corsi": [
-   "Paesi arabi"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 4.99
- },
- {
-  "id": "10628088",
-  "nome": "Applied econometrics",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics",
-   "Official Statistics"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto"
-  ],
-  "c": 6,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 4,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 4.95
+  "totale": 4.85
  },
  {
   "id": "10631980",
@@ -1613,7 +1611,27 @@
   "cfu_difficolta": 4.86,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 4.78
+  "totale": 4.75
+ },
+ {
+  "id": "10589830",
+  "nome": "Stime e previsioni di popolazione",
+  "corsi": [
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "orale"
+  ],
+  "c": 5,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 5,
+  "cfu_difficolta": 2.71,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 4.55
  },
  {
   "id": "1047218",
@@ -1635,27 +1653,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 4.74
- },
- {
-  "id": "10589830",
-  "nome": "Stime e previsioni di popolazione",
-  "corsi": [
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "orale"
-  ],
-  "c": 5,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 5,
-  "cfu_difficolta": 2.71,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 4.67
+  "totale": 4.54
  },
  {
   "id": "10630207",
@@ -1677,7 +1675,27 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 10.0,
   "punti_cfu": 1.0,
-  "totale": 4.54
+  "totale": 4.51
+ },
+ {
+  "id": "10606356",
+  "nome": "Statistica medica",
+  "corsi": [
+   "Biostatistica"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 4,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 4.38
  },
  {
   "id": "10632153",
@@ -1698,7 +1716,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 4.49
+  "totale": 4.34
  },
  {
   "id": "10628694",
@@ -1719,27 +1737,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 4.49
- },
- {
-  "id": "10606356",
-  "nome": "Statistica medica",
-  "corsi": [
-   "Biostatistica"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 4,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 4.45
+  "totale": 4.34
  },
  {
   "id": "10592835",
@@ -1759,7 +1757,69 @@
   "cfu_difficolta": 2.71,
   "cfu_grandezza": 3.25,
   "punti_cfu": 5.5,
-  "totale": 4.44
+  "totale": 4.33
+ },
+ {
+  "id": "LM4000",
+  "nome": "Politica economica dei paesi islamici",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale",
+   "presentazione"
+  ],
+  "c": 4,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.24
+ },
+ {
+  "id": "10589573",
+  "nome": "Strumenti e metodi della valutazione",
+  "corsi": [
+   "Demografico sociale"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale",
+   "presentazione"
+  ],
+  "c": 4,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.24
+ },
+ {
+  "id": "LM5020",
+  "nome": "Relazioni internazionali del Vicino e Medio Oriente",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 4,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.04
  },
  {
   "id": "LM6190",
@@ -1781,49 +1841,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 4.36
- },
- {
-  "id": "LM4000",
-  "nome": "Politica economica dei paesi islamici",
-  "corsi": [
-   "Paesi arabi"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale",
-   "presentazione"
-  ],
-  "c": 4,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 4.36
- },
- {
-  "id": "10589573",
-  "nome": "Strumenti e metodi della valutazione",
-  "corsi": [
-   "Demografico sociale"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale",
-   "presentazione"
-  ],
-  "c": 4,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 4.36
+  "totale": 4.0
  },
  {
   "id": "10628835",
@@ -1841,27 +1859,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 4.15
- },
- {
-  "id": "LM5020",
-  "nome": "Relazioni internazionali del Vicino e Medio Oriente",
-  "corsi": [
-   "Paesi arabi"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 4,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 4.11
+  "totale": 4.0
  },
  {
   "id": "LM2200",
@@ -1882,48 +1880,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 4.02
- },
- {
-  "id": "10628674",
-  "nome": "Gestione e analisi dei dati di popolazione",
-  "corsi": [
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "orale"
-  ],
-  "c": 4,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 4,
-  "cfu_difficolta": 1.86,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 5.5,
-  "totale": 3.97
- },
- {
-  "id": "10589580",
-  "nome": "International demography",
-  "corsi": [
-   "Official Statistics"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale",
-   "progetto"
-  ],
-  "c": 3,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 3,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 3.94
+  "totale": 3.9
  },
  {
   "id": "10596189",
@@ -1944,7 +1901,7 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 3.86
+  "totale": 3.84
  },
  {
   "id": "LM0215",
@@ -1964,7 +1921,68 @@
   "cfu_difficolta": 3.57,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 3.86
+  "totale": 3.84
+ },
+ {
+  "id": "10628674",
+  "nome": "Gestione e analisi dei dati di popolazione",
+  "corsi": [
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "orale"
+  ],
+  "c": 4,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 4,
+  "cfu_difficolta": 1.86,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 5.5,
+  "totale": 3.81
+ },
+ {
+  "id": "10589580",
+  "nome": "International demography",
+  "corsi": [
+   "Official Statistics"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale",
+   "progetto"
+  ],
+  "c": 3,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 3,
+  "cfu_difficolta": 2.29,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 3.73
+ },
+ {
+  "id": "10628698",
+  "nome": "Demografia socio-ambientale",
+  "corsi": [
+   "Demografico sociale"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 3,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 3,
+  "cfu_difficolta": 2.29,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 3.43
  },
  {
   "id": "1056085",
@@ -1986,7 +2004,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.61
+  "totale": 3.4
  },
  {
   "id": "10627146",
@@ -2004,27 +2022,27 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.61
+  "totale": 3.4
  },
  {
-  "id": "10628698",
-  "nome": "Demografia socio-ambientale",
+  "id": "10621177",
+  "nome": "European Data Law in a Global Digital Economy",
   "corsi": [
-   "Demografico sociale"
+   "Data Science"
   ],
   "cfu": 6,
   "prove": [
-   "orale"
+   "scritto"
   ],
   "c": 3,
   "g": 5,
   "scheda_vuota": false,
-  "tipologia": 5,
+  "tipologia": 4,
   "contenuto": 3,
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
-  "totale": 3.57
+  "totale": 3.23
  },
  {
   "id": "LM8120",
@@ -2045,27 +2063,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.36
- },
- {
-  "id": "10621177",
-  "nome": "European Data Law in a Global Digital Economy",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto"
-  ],
-  "c": 3,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 4,
-  "contenuto": 3,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 3.32
+  "totale": 3.2
  },
  {
   "id": "10632212",
@@ -2085,7 +2083,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.23
+  "totale": 3.1
  },
  {
   "id": "10589539",
@@ -2105,7 +2103,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.23
+  "totale": 3.1
  },
  {
   "id": "10629542",
@@ -2125,7 +2123,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.23
+  "totale": 3.1
  },
  {
   "id": "10626986",
@@ -2147,7 +2145,7 @@
   "cfu_difficolta": 2.29,
   "cfu_grandezza": 3.25,
   "punti_cfu": 1.0,
-  "totale": 3.11
+  "totale": 3.0
  },
  {
   "id": "10629555",
@@ -2168,7 +2166,7 @@
   "cfu_difficolta": 1.0,
   "cfu_grandezza": 1.0,
   "punti_cfu": 1.0,
-  "totale": 3.1
+  "totale": 2.75
  },
  {
   "id": "LM3085",
@@ -2189,6 +2187,6 @@
   "cfu_difficolta": 1.0,
   "cfu_grandezza": 1.0,
   "punti_cfu": 1.0,
-  "totale": 2.48
+  "totale": 2.25
  }
 ]

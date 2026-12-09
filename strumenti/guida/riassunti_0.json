@@ -23,12 +23,10 @@
 "10631198": {
 "b": "Corso annuale in due moduli di statistical learning: metodi statistici per l'apprendimento dai dati, con teoria e applicazioni.",
 "p": "Si alternano lezioni di teoria e attività in laboratorio informatico con R.",
-"e": "Scritto (70%) + progetto finale con presentazione orale (30%). Chi frequenta, consegna tutti gli homework e supera le 2 prove intermedie può evitare lo scritto; vale anche per chi non frequenta lo stesso schema scritto + progetto.",
+"e": "Scritto + progetto finale. Secondo chi ha fatto il corso lo scritto si fa sempre e non c'è un orale; la scheda ufficiale invece parla anche di una presentazione orale del progetto e della possibilità di evitare lo scritto con homework e prove intermedie.",
 "m": [
 "scritto",
-"progetto",
-"homework",
-"presentazione"
+"progetto"
 ]
 },
 "10629278": {

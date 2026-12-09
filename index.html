@@ -451,6 +451,7 @@
   .fd-metodo summary { cursor: pointer; font-weight: 700; }
   .fd-metodo ul { padding-left: 18px; }
   .guida-corpo { padding: 0 14px 14px; font-size: 13.5px; line-height: 1.5; }
+  .avviso-modalita { font-size: 12.5px; color: #7a4a00; background: var(--giallo-chiaro); border-radius: 8px; padding: 6px 9px; margin-top: 6px; line-height: 1.4; }
   .guida-corpo h4 { margin: 12px 0 4px; font-size: 13.5px; }
   .guida-corpo ul { margin: 0; padding-left: 18px; }
   .guida-corpo p { margin: 0; }
@@ -1283,8 +1284,8 @@
 </dialog>
 
 <script src="corsi.js?v=2"></script>
-<script src="guida.js?v=1"></script>
-<script src="difficolta.js?v=1"></script>
+<script src="guida.js?v=2"></script>
+<script src="difficolta.js?v=2"></script>
 <script>
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
@@ -5296,7 +5297,8 @@ function disegnaGuida() {
     }
   }
   document.getElementById("guida-sotto").textContent = "Le schede vengono dai siti ufficiali " + dellAteneo(CORSO) +
-    " (docenti, programma, modalità d'esame): i riassunti sono scritti per orientarsi, per i dettagli apri la scheda ufficiale.";
+    " (docenti, programma, modalità d'esame): i riassunti sono scritti per orientarsi, per i dettagli apri la scheda ufficiale. " +
+    "Attenzione: le modalità d'esame possono essere diverse da quelle scritte sul sito, perché le decide il docente.";
   preparaFiltriGuida();
   disegnaElencoGuida();
 }
@@ -5505,7 +5507,8 @@ function corpoGuida(esame, voce, delCorso) {
     html = html + '<h4>📚 Argomenti</h4>' + elencoPuntato(voce.argomenti);
   }
   if (voce.esameTesto) {
-    html = html + '<h4>📝 Com\'è l\'esame</h4><p>' + proteggi(voce.esameTesto) + '</p>';
+    html = html + '<h4>📝 Com\'è l\'esame</h4><p>' + proteggi(voce.esameTesto) + '</p>' +
+      '<div class="avviso-modalita">⚠️ Le modalità d\'esame possono cambiare rispetto a quelle scritte sul sito: le decide il docente. Chiedi a inizio corso o a chi l\'ha già fatto.</div>';
   }
   if (voce.prerequisiti) {
     html = html + '<h4>🧩 Cosa serve sapere prima</h4><p>' + proteggi(voce.prerequisiti) + '</p>';
@@ -5638,7 +5641,8 @@ function apriDifficolta(id) {
   var html = '<div class="fd-totale" style="color:' + aspetto.colore + '"><span>' + aspetto.nome + '</span><b>' + numeroBreve(punti.totale) + '<small> / 10</small></b></div>' +
     '<div class="fd-soglie"><span class="facile">🟢 Facile sotto ' + numeroBreve(soglie[0]) + '</span><span class="media">🟡 Media da ' + numeroBreve(soglie[0]) + ' a ' + numeroBreve(soglie[1]) + '</span><span class="difficile">🔴 Difficile da ' + numeroBreve(soglie[1]) + '</span></div>';
   html = html + '<table class="fd-tabella"><thead><tr><th>Parte</th><th>Voto</th><th>Peso</th><th>Conta</th></tr></thead><tbody>';
-  html = html + rigaDifficolta("Tipologia d'esame", punti.tipologia, pesi.tipologia, proteggi(spiegazioneTipologia(punti)));
+  html = html + rigaDifficolta("Tipologia d'esame", punti.tipologia, pesi.tipologia, proteggi(spiegazioneTipologia(punti)) +
+    '<div class="avviso-modalita">Viene dalla scheda ufficiale: il docente può decidere un esame diverso.</div>');
   html = html + rigaDifficolta("Contenuto", punti.contenuto, pesi.contenuto, proteggi(punti.percheContenuto));
   html = html + rigaDifficolta("CFU / difficoltà", punti.cfuDifficolta, pesi.cfu_difficolta,
     "Contenuto " + punti.contenuto + " diviso " + punti.cfu + " CFU, messo su 1-10 rispetto a tutti gli esami: più è alto, più roba difficile c'è per ogni CFU.");
@@ -5649,7 +5653,7 @@ function apriDifficolta(id) {
   html = html + '<details class="fd-metodo"><summary>Come sono stati dati i punteggi</summary>' +
     '<p>Ogni esame ha cinque voti da 1 a 10. Il punteggio finale è la loro media pesata: tipologia ' + percentuale(pesi.tipologia) + ', contenuto ' + percentuale(pesi.contenuto) +
     ', CFU/difficoltà ' + percentuale(pesi.cfu_difficolta) + ', CFU/grandezza ' + percentuale(pesi.cfu_grandezza) + ', CFU ' + percentuale(pesi.cfu) + '.</p>' +
-    '<ul><li><b>Tipologia:</b> si parte da 1 e si aggiunge 4 per l\'orale, 3 per lo scritto, 3 per la prova al computer, 1,5 per il progetto, 1 per homework e presentazione (massimo 10). Più prove ci sono, più è difficile; l\'orale pesa più dello scritto; solo lavori di gruppo è il caso più facile. Le prove vengono dalla modalità d\'esame della scheda ufficiale.</li>' +
+    '<ul><li><b>Tipologia:</b> si parte da 1 e si aggiunge 4 per l\'orale, 3 per lo scritto, 3 per la prova al computer, 1,5 per il progetto, 1 per homework e presentazione (massimo 10). Più prove ci sono, più è difficile; l\'orale pesa più dello scritto; solo lavori di gruppo è il caso più facile. Le prove vengono dalla modalità d\'esame della scheda ufficiale, che il docente può cambiare: se l\'esame vero è diverso, anche questo voto cambia.</li>' +
     '<li><b>Contenuto:</b> quanto sono difficili gli argomenti, voto dato leggendo il programma ufficiale (teoria, dimostrazioni, matematica, quanto è nuovo per chi viene da statistica o dalla triennale).</li>' +
     '<li><b>CFU / difficoltà:</b> il voto del contenuto diviso i CFU, riportato su 1-10 confrontando tutti gli esami. Un esame difficile da 6 CFU pesa più di uno uguale da 12.</li>' +
     '<li><b>CFU / grandezza:</b> quanto è lungo il programma (voto da 1 a 10) diviso i CFU, riportato su 1-10. Tanta materia in pochi CFU = voto alto.</li>' +

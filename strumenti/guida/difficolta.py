@@ -1,10 +1,10 @@
 """Calcola il punteggio di difficoltà di ogni esame e prepara la pagina con la classifica.
 
 Cinque parti, ognuna da 1 a 10, con i pesi scelti dall'utente:
-  Tipologia 25%  - dalle modalità d'esame della guida: più prove = più difficile, l'orale pesa più dello scritto,
+  Tipologia 20%  - dalle modalità d'esame della guida: più prove = più difficile, l'orale pesa più dello scritto,
                    solo lavori (progetti, homework, presentazioni) è il caso più facile
   Contenuto 35%  - quanto sono difficili gli argomenti (voto c in valutazioni.json)
-  CFU/difficoltà 15% - difficoltà degli argomenti rispetto ai CFU (c / CFU, riportato su 1-10)
+  CFU/difficoltà 20% - difficoltà degli argomenti rispetto ai CFU (c / CFU, riportato su 1-10)
   CFU/grandezza  15% - quantità di materiale rispetto ai CFU (g / CFU, riportato su 1-10)
   CFU 10%        - più CFU = più difficile (6 -> 1, 12 -> 10)
 Uso: python difficolta.py  (dalla cartella strumenti/guida)
@@ -12,7 +12,7 @@ Uso: python difficolta.py  (dalla cartella strumenti/guida)
 import json
 import re
 
-PESI = {"tipologia": 0.25, "contenuto": 0.35, "cfu_difficolta": 0.15, "cfu_grandezza": 0.15, "cfu": 0.10}
+PESI = {"tipologia": 0.20, "contenuto": 0.35, "cfu_difficolta": 0.20, "cfu_grandezza": 0.15, "cfu": 0.10}
 # quanto aggiunge ogni tipo di prova alla tipologia (si parte da 1, massimo 10)
 PUNTI_PROVA = {"orale": 4, "scritto": 3, "pratica": 3, "progetto": 1.5, "homework": 1, "presentazione": 1}
 
