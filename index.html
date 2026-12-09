@@ -4316,7 +4316,7 @@ function disegnaCalendario() {
     classeClassi = " attiva";
   }
   var lato = '<div class="riga-titolo"><h2>Prossimi</h2><div class="scelta-vista">' +
-    '<button class="' + classeClassi + '" title="In ordine di data, divisi per classe" onclick="scegliVistaImpegni(\'classi\')">🗂️ Classi</button>' +
+    '<button class="' + classeClassi + '" title="Tutti gli impegni, divisi per classe" onclick="scegliVistaImpegni(\'classi\')">🗂️ Tutto</button>' +
     '<button class="' + classeDue + '" title="Due elenchi: università e vita quotidiana" onclick="scegliVistaImpegni(\'due\')">↔️ Uni / Vita</button></div></div>';
   if (vista === "due") {
     lato = lato + dueElenchi(future, passate);
@@ -4388,7 +4388,7 @@ function vociDelGruppo(voci, gruppo) {
   return lista;
 }
 
-// due elenchi uno accanto all'altro: se ne vede uno, scorrendo si passa all'altro
+// due elenchi uno accanto all'altro, ognuno diviso per classe: se ne vede uno, scorrendo si passa all'altro
 function dueElenchi(future, passate) {
   var linguette = '<div class="linguette-lati">';
   var pagine = '<div class="due-elenchi" id="due-elenchi" onscroll="dopoScorrimentoLati()">';
@@ -4406,9 +4406,7 @@ function dueElenchi(future, passate) {
     if (suoi.length === 0) {
       pagine = pagine + '<div class="info">Niente in programma.</div>';
     }
-    for (var i = 0; i < suoi.length; i++) {
-      pagine = pagine + rigaVoce(suoi[i], true);
-    }
+    pagine = pagine + elencoPerClassi(suoi);
     pagine = pagine + elencoPassati(suoiPassati) + '</div>';
   }
   return linguette + '</div>' + pagine + '</div>';
