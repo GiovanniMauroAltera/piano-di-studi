@@ -113,7 +113,7 @@ open("classifica_difficolta.html", "w", encoding="utf-8").write(pagina)
 print("pagina: classifica_difficolta.html")
 
 # ---------- il file per l'app: difficolta.js ----------
-SOGLIE = [5.03, 6.15]  # scelte dall'utente il 9/12/2026: facile < 5,03 <= media < 6,15 <= difficile
+SOGLIE = [4.95, 5.97]  # scelte dall'utente il 9/12/2026 (dopo i nuovi pesi): facile < 4,95 <= media < 5,97 <= difficile
 motivi = json.load(open("motivi.json", encoding="utf-8"))
 esami_app = {}
 posizione = 0

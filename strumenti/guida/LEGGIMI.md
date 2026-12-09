@@ -7,5 +7,5 @@
 
 ## Difficoltà (difficolta.js)
 `python difficolta.py` (da questa cartella) calcola i punteggi da guida.js, `valutazioni.json` (voti di contenuto e grandezza) e `motivi.json` (il perché dei voti), scrive `../../difficolta.js` e la pagina `classifica_difficolta.html`.
-Pesi: tipologia 25%, contenuto 35%, CFU/difficoltà 15%, CFU/grandezza 15%, CFU 10%. Soglie scelte dall'utente: facile < 5,03 ≤ media < 6,15 ≤ difficile.
+Pesi: tipologia 20%, contenuto 35%, CFU/difficoltà 20%, CFU/grandezza 15%, CFU 10%. Soglie scelte dall'utente: facile < 4,95 ≤ media < 5,97 ≤ difficile.
 Se cambia difficolta.js, alzare il numero in `difficolta.js?v=` dentro index.html.
