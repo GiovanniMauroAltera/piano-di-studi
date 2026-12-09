@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="color-scheme" content="light only">
 <title>La mia università</title>
 <link rel="icon" type="image/png" href="icona.png">
@@ -39,6 +39,8 @@
     font-size: 15px;
   }
   button, input, select, textarea { font: inherit; }
+  /* niente zoom col doppio tocco: la pagina resta ferma */
+  html { touch-action: manipulation; }
 
   /* ---------- testata ---------- */
   header {
@@ -686,6 +688,10 @@
   /* telefono: in basso due schede, «Il mio piano» e «Tutti gli esami» */
   @media screen and (max-width: 760px) {
     body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+    /* sul telefono i campi a meno di 16 px fanno ingrandire la pagina quando li tocchi */
+    input, select, textarea { font-size: 16px !important; }
+    /* con la tastiera aperta la barra in basso si nasconde invece di salire o galleggiare */
+    body.tastiera-aperta .schede-telefono { display: none; }
     header { padding: 29px 14px 10px; }
     #scelta-corso { padding-top: 45px; }
     h1 { font-size: 20px; }
@@ -1148,6 +1154,43 @@
 </dialog>
 
 <script src="corsi.js?v=1"></script>
+<script>
+// La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
+document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
+document.addEventListener("gesturechange", function (evento) { evento.preventDefault(); });
+document.addEventListener("touchmove", function (evento) {
+  if (evento.touches.length > 1) {
+    evento.preventDefault();
+  }
+}, { passive: false });
+
+// Quando si apre la tastiera la parte visibile diventa più bassa: allora nascondo la barra in basso
+function controllaTastiera() {
+  if (!window.visualViewport) {
+    return;
+  }
+  const altezzaVisibile = window.visualViewport.height;
+  const altezzaPagina = window.innerHeight;
+  const attivo = document.activeElement;
+  let staScrivendo = false;
+  if (attivo) {
+    const nome = attivo.tagName;
+    if (nome === "INPUT" || nome === "TEXTAREA" || nome === "SELECT") {
+      staScrivendo = true;
+    }
+  }
+  if (staScrivendo && altezzaVisibile < altezzaPagina - 120) {
+    document.body.classList.add("tastiera-aperta");
+  } else {
+    document.body.classList.remove("tastiera-aperta");
+  }
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", controllaTastiera);
+}
+document.addEventListener("focusin", function () { setTimeout(controllaTastiera, 300); });
+document.addEventListener("focusout", function () { setTimeout(controllaTastiera, 300); });
+</script>
 <script>
 // ------------------------------------------------------------------
 // Il corso scelto: i dati di tutti i corsi sono in corsi.js (CORSI)
