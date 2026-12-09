@@ -423,6 +423,9 @@
   .laurea-riga { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--linea); font-size: 14px; flex-wrap: wrap; }
   .laurea-riga b { font-size: 16px; }
   .laurea-totale b { font-size: 22px; color: var(--blu); }
+  .spunta-laurea { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .spunta-laurea input { width: 17px; height: 17px; margin: 0; }
+  .nota-laurea { font-size: 12.5px; color: var(--grigio); }
   .input-piccolo { width: 70px !important; padding: 4px 6px !important; display: inline-block; margin: 0 4px; }
   .esito-calcolo { background: #f8eef0; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
   .riga-simulazione { display: grid; grid-template-columns: 1fr 120px auto; gap: 6px; }
@@ -1287,7 +1290,12 @@ var CHIAVE = "piano_di_studi_dati";
 //   consigli: { id: { da: "Marco" } }           esami consigliati dagli amici
 // ------------------------------------------------------------------
 function datiVuoti() {
-  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [], orari: {}, coloriEsami: {}, semestreOrario: "" };
+  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [], orari: {}, coloriEsami: {}, semestreOrario: "", laurea: laureaVuota() };
+}
+
+// le scelte per il voto di laurea: tesi e bonus (in corso, estero, ...)
+function laureaVuota() {
+  return { tesi: null, inCorso: true, estero: false, mobilita: 0, doppioTitolo: false, tirocinioEstero: false };
 }
 
 // i dati vecchi non hanno esiti e consigli: li aggiungo vuoti
@@ -1302,6 +1310,7 @@ function completaDati(letti) {
   if (!letti.impegni) { letti.impegni = []; }
   if (!letti.orari) { letti.orari = {}; }
   if (!letti.coloriEsami) { letti.coloriEsami = {}; }
+  if (!letti.laurea) { letti.laurea = laureaVuota(); }
   // i piani fatti prima della scelta del corso sono di Data Science
   if (letti.corso === undefined) { letti.corso = "ds"; }
   return letti;
@@ -5510,12 +5519,172 @@ function disegnaDistribuzione(fatti) {
 }
 
 // ---------- voto di laurea ----------
-var puntiTesi = 0;
+// Regole ufficiali per chi si iscrive nel 2026/27:
+// - Data Science (Sapienza): media × 11/3, +1 laurea in corso (2 anni), +1 per almeno tre 30 e lode,
+//   tesi fino a 7 punti (6 e 7 solo per tesi con forte impatto o pubblicazioni); lode all'unanimità.
+// - Scienze statistiche e Statistical Methods (Sapienza): media × 110/30, +1 in corso,
+//   +1 per almeno 3 lodi OPPURE almeno 3 mesi di studio all'estero (un punto solo), tesi da 0 a 7;
+//   lode proponibile con partenza almeno 104, 110 raggiunto e tesi almeno «ottima» (5).
+// - Ca' Foscari (tutte le magistrali, LMR40 compreso): media × 110/30, tesi da 1 a 8,
+//   bonus: esami all'estero riconosciuti 1 punto (12 CFU) o 2 (24 CFU), doppio titolo 2 (non insieme
+//   alla mobilità), tirocinio all'estero 2; niente punti per «in corso» o per le lodi; lode a discrezione.
 var obiettivoLaurea = 105;
 
-function cambiaPuntiTesi(valore) {
-  puntiTesi = parseFloat(valore) || 0;
+function regoleLaurea(corso) {
+  if (ateneoDi(corso) === "Ca' Foscari") {
+    return { tipo: "cafoscari", tesiMin: 1, tesiMax: 8, tesiIniziale: 4, fonte: "https://www.unive.it/pag/8329/" };
+  }
+  var fonte = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + corso.codice + "/attendance";
+  if (corso.codice === "33519") {
+    return { tipo: "ds", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: fonte };
+  }
+  return { tipo: "statistica", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: fonte };
+}
+
+// «te ne manca 1», «te ne mancano 2»
+function testoLodiMancanti(lodi) {
+  var testo = "ne hai " + lodi;
+  if (lodi === 2) {
+    testo = testo + ", te ne manca 1";
+  } else if (lodi < 2) {
+    testo = testo + ", te ne mancano " + (3 - lodi);
+  }
+  return testo;
+}
+
+function quanteLodi() {
+  var fatti = esamiConVoto();
+  var lodi = 0;
+  for (var i = 0; i < fatti.length; i++) {
+    if (fatti[i].esito.lode) {
+      lodi = lodi + 1;
+    }
+  }
+  return lodi;
+}
+
+function puntiTesiScelti(regole) {
+  var tesi = dati.laurea.tesi;
+  if (tesi === null || tesi === undefined || isNaN(tesi)) {
+    tesi = regole.tesiIniziale;
+  }
+  if (tesi < regole.tesiMin) {
+    tesi = regole.tesiMin;
+  }
+  if (tesi > regole.tesiMax) {
+    tesi = regole.tesiMax;
+  }
+  return tesi;
+}
+
+// i giudizi della tesi a Scienze statistiche e Statistical Methods
+function giudizioTesi(regole, punti) {
+  if (regole.tipo === "statistica") {
+    if (punti <= 2) { return "sufficiente"; }
+    if (punti <= 4) { return "buona"; }
+    if (punti <= 6) { return "ottima"; }
+    return "eccellente";
+  }
+  if (regole.tipo === "ds" && punti >= 6) {
+    return "solo per tesi con forte impatto o pubblicazioni";
+  }
+  return "";
+}
+
+// le righe dei bonus: { testo, punti, controllo (html), nota }
+function bonusLaurea(regole) {
+  var scelte = dati.laurea;
+  var lodi = quanteLodi();
+  var righe = [];
+  var spunta = "";
+  if (regole.tipo === "ds" || regole.tipo === "statistica") {
+    spunta = "";
+    if (scelte.inCorso) { spunta = " checked"; }
+    var durata = "in corso";
+    if (regole.tipo === "ds") {
+      durata = "entro la durata del corso (2 anni)";
+    }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'inCorso\', this.checked)"> Laurea ' + durata + '</label>',
+      punti: scelte.inCorso ? 1 : 0 });
+  }
+  if (regole.tipo === "ds") {
+    var notaLodi = testoLodiMancanti(lodi);
+    righe.push({ testo: 'Almeno tre 30 e lode <span class="nota-laurea">(' + notaLodi + ')</span>', punti: lodi >= 3 ? 1 : 0 });
+  }
+  if (regole.tipo === "statistica") {
+    spunta = "";
+    if (scelte.estero) { spunta = " checked"; }
+    var notaLodiStat = testoLodiMancanti(lodi);
+    righe.push({ testo: 'Almeno 3 lodi <span class="nota-laurea">(' + notaLodiStat + ')</span> oppure ' +
+      '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'estero\', this.checked)"> almeno 3 mesi di studio all\'estero</label>' +
+      '<span class="nota-laurea"> · vale 1 punto solo, anche se hai tutte e due</span>',
+      punti: (lodi >= 3 || scelte.estero) ? 1 : 0 });
+  }
+  if (regole.tipo === "cafoscari") {
+    var mobilita = 0;
+    if (scelte.mobilita >= 24) {
+      mobilita = 2;
+    } else if (scelte.mobilita >= 12) {
+      mobilita = 1;
+    }
+    var nota = "";
+    if (scelte.doppioTitolo && mobilita > 0) {
+      mobilita = 0;
+      nota = '<span class="nota-laurea"> · non si somma al doppio titolo</span>';
+    }
+    righe.push({ testo: 'Esami all\'estero riconosciuti (Erasmus e scambi) <select class="input-piccolo" style="width:auto !important" onchange="cambiaSceltaLaurea(\'mobilita\', parseInt(this.value, 10))">' +
+      opzione(0, "nessuno", scelte.mobilita) + opzione(12, "almeno 12 CFU", scelte.mobilita) + opzione(24, "almeno 24 CFU", scelte.mobilita) + '</select>' + nota,
+      punti: mobilita });
+    spunta = "";
+    if (scelte.doppioTitolo) { spunta = " checked"; }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'doppioTitolo\', this.checked)"> Doppio titolo (joint / double degree)</label>',
+      punti: scelte.doppioTitolo ? 2 : 0 });
+    spunta = "";
+    if (scelte.tirocinioEstero) { spunta = " checked"; }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'tirocinioEstero\', this.checked)"> Tirocinio all\'estero (almeno un mese)</label>',
+      punti: scelte.tirocinioEstero ? 2 : 0 });
+  }
+  return righe;
+}
+
+function cambiaSceltaLaurea(nome, valore) {
+  dati.laurea[nome] = valore;
+  salvaDati();
   disegnaLaurea();
+}
+
+function cambiaPuntiTesi(valore) {
+  var numero = parseFloat(valore);
+  if (isNaN(numero)) {
+    numero = null;
+  }
+  dati.laurea.tesi = numero;
+  salvaDati();
+  disegnaLaurea();
+}
+
+// cosa dire sulla lode, secondo le regole del corso
+function testoLode(regole, base, tesi, arrotondato) {
+  if (arrotondato < 110) {
+    return "";
+  }
+  if (regole.tipo === "ds") {
+    return "La lode la può aggiungere la commissione, all'unanimità.";
+  }
+  if (regole.tipo === "statistica") {
+    if (base >= 104 && tesi >= 5) {
+      return "Puoi avere la lode: la commissione può proporla (partenza almeno 104 e tesi almeno ottima).";
+    }
+    var manca = [];
+    if (base < 104) {
+      manca.push("un voto di partenza di almeno 104 (ora " + scriviNumero(base) + ")");
+    }
+    if (tesi < 5) {
+      manca.push("una tesi almeno ottima (5 punti)");
+    }
+    return "Per la lode servirebbero " + manca.join(" e ") + ".";
+  }
+  return "Con 110 la lode è a discrezione della commissione.";
 }
 
 function cambiaObiettivo(valore) {
@@ -5526,19 +5695,42 @@ function cambiaObiettivo(valore) {
 function disegnaLaurea() {
   var attuale = mediaDi(votiAttuali());
   var html = "";
+  var regole = regoleLaurea(CORSO);
   if (!attuale) {
     html = '<div class="info">Quando avrai qualche voto, qui vedrai il possibile voto di laurea.</div>';
   } else {
-    var finale = attuale.base + puntiTesi;
+    var tesi = puntiTesiScelti(regole);
+    var righe = bonusLaurea(regole);
+    var bonus = 0;
+    var htmlBonus = "";
+    for (var r = 0; r < righe.length; r++) {
+      bonus = bonus + righe[r].punti;
+      htmlBonus = htmlBonus + '<div class="laurea-riga"><span>' + righe[r].testo + '</span><b>+ ' + righe[r].punti + '</b></div>';
+    }
+    var finale = attuale.base + bonus + tesi;
     var arrotondato = Math.round(finale);
     var testoFinale = String(Math.min(arrotondato, 110));
-    if (arrotondato > 110) {
-      testoFinale = "110 (e lode, se la commissione la dà)";
+    var lode = testoLode(regole, attuale.base, tesi, arrotondato);
+    var giudizio = giudizioTesi(regole, tesi);
+    if (giudizio) {
+      giudizio = ' <span class="nota-laurea">(' + giudizio + ')</span>';
     }
-    html = '<div class="laurea-riga"><span>Voto di partenza (media pesata × 110 / 30)</span><b>' + scriviNumero(attuale.base) + '</b></div>' +
-      '<div class="laurea-riga"><span>Punti che pensi di prendere con la tesi <input type="number" min="0" max="15" step="0.5" value="' + puntiTesi + '" onchange="cambiaPuntiTesi(this.value)" class="input-piccolo"></span><b>+ ' + scriviNumero(puntiTesi) + '</b></div>' +
-      '<div class="laurea-riga laurea-totale"><span>Possibile voto di laurea</span><b>' + testoFinale + '</b></div>' +
-      '<div class="info" style="margin-top:6px">I punti per la tesi (e le regole per la lode) cambiano da corso a corso: controlla il regolamento del tuo.</div>';
+    var spiegazioneBonus = "Le lodi le conto dai tuoi voti; le altre voci le spunti tu.";
+    if (regole.tipo === "cafoscari") {
+      spiegazioneBonus = "Qui non ci sono punti per la laurea in corso o per le lodi: i bonus sono solo per estero e doppio titolo.";
+    }
+    var formula = "media pesata × 110 / 30";
+    if (regole.tipo === "ds") {
+      formula = "media pesata × 11 / 3";
+    }
+    html = '<div class="laurea-riga"><span>Voto di partenza (' + formula + ')</span><b>' + scriviNumero(attuale.base) + '</b></div>' +
+      htmlBonus +
+      '<div class="laurea-riga"><span>Tesi <input type="number" min="' + regole.tesiMin + '" max="' + regole.tesiMax + '" step="1" value="' + tesi + '" onchange="cambiaPuntiTesi(this.value)" class="input-piccolo"> da ' + regole.tesiMin + ' a ' + regole.tesiMax + giudizio + '</span><b>+ ' + tesi + '</b></div>' +
+      '<div class="laurea-riga laurea-totale"><span>Possibile voto di laurea</span><b>' + testoFinale + '</b></div>';
+    if (lode) {
+      html = html + '<div class="esito-calcolo">🎓 ' + lode + '</div>';
+    }
+    html = html + '<div class="info" style="margin-top:6px">Regole di chi si iscrive nel 2026/27, dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';
   }
 
   // che media serve negli esami che mancano per arrivare a un certo voto di partenza
