@@ -6028,6 +6028,71 @@ function libreriaAccountCaricata() {
   }
 }
 
+// ------------------------------------------------------------------
+// Contatore delle visite: anonimo, ogni dispositivo conta una volta al giorno.
+// Si manda solo un codice a caso del dispositivo e se c'è un account (sì/no):
+// niente nomi, email o dati del piano. Le visite non le può leggere nessuno
+// dall'app: solo il proprietario, dal pannello di Supabase (query «Visite»).
+// ------------------------------------------------------------------
+var CHIAVE_DISPOSITIVO = "universita_dispositivo";
+var CHIAVE_ULTIMA_VISITA = "universita_ultima_visita";
+
+function codiceDispositivo() {
+  var codice = localStorage.getItem(CHIAVE_DISPOSITIVO);
+  if (!codice) {
+    var lettere = "abcdefghijklmnopqrstuvwxyz0123456789";
+    codice = "d";
+    for (var i = 0; i < 20; i++) {
+      codice = codice + lettere.charAt(Math.floor(Math.random() * lettere.length));
+    }
+    localStorage.setItem(CHIAVE_DISPOSITIVO, codice);
+  }
+  return codice;
+}
+
+async function contaVisita() {
+  // solo sul sito vero: le prove sul PC non contano
+  if (location.hostname !== "giovannimauroaltera.github.io") {
+    return;
+  }
+  var conAccount = false;
+  if (statoAccount.utente) {
+    conAccount = true;
+  }
+  var oggi = oggiInTesto();
+  var ultima = localStorage.getItem(CHIAVE_ULTIMA_VISITA);
+  // già contata oggi; si manda di nuovo solo se adesso c'è l'account e prima no
+  if (ultima === oggi + "|si") {
+    return;
+  }
+  if (ultima === oggi + "|no" && !conAccount) {
+    return;
+  }
+  try {
+    var risposta = await fetch(ACCOUNT_INDIRIZZO + "/rest/v1/rpc/conta_visita", {
+      method: "POST",
+      headers: { "apikey": ACCOUNT_CHIAVE, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_dispositivo: codiceDispositivo(), p_con_account: conAccount })
+    });
+    if (risposta.ok) {
+      var segno = "no";
+      if (conAccount) {
+        segno = "si";
+      }
+      localStorage.setItem(CHIAVE_ULTIMA_VISITA, oggi + "|" + segno);
+    }
+  } catch (errore) {
+    // senza rete non si conta: pazienza
+  }
+}
+
+// chi tiene l'app aperta e la riprende il giorno dopo conta di nuovo
+function contaVisitaSeVisibile() {
+  if (document.visibilityState === "visible") {
+    contaVisita();
+  }
+}
+
 // la libreria avvisa qui di ogni accesso, uscita o recupero della password
 function cambioAccount(evento, sessione) {
   var prima = null;
@@ -6038,6 +6103,9 @@ function cambioAccount(evento, sessione) {
     statoAccount.utente = sessione.user;
   } else {
     statoAccount.utente = null;
+  }
+  if (evento === "SIGNED_IN") {
+    setTimeout(contaVisita, 1000);
   }
   if (evento === "PASSWORD_RECOVERY") {
     statoAccount.recupero = true;
@@ -6524,6 +6592,9 @@ setInterval(controllaAggiornamentoSeVisibile, 5 * 60000);
 document.addEventListener("click", toccoFuoriDalMenu);
 document.addEventListener("keydown", tastoPerMenu);
 document.addEventListener("visibilitychange", controllaAggiornamentoSeVisibile);
+document.addEventListener("visibilitychange", contaVisitaSeVisibile);
+// la visita si conta dopo qualche secondo, quando si sa già se c'è un account
+setTimeout(contaVisita, 5000);
 </script>
 </body>
 </html>
