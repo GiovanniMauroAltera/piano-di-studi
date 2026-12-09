@@ -1,0 +1,320 @@
+{
+"10628014": {
+"b": "Le principali tecniche algoritmiche di data mining per dati semistrutturati o non strutturati: testi, transazioni, grafi e reti di informazione.",
+"p": "Lezioni di teoria più un laboratorio in aula in cui si analizzano dati con strumenti di programmazione.",
+"e": "A scelta: homework + hackathon + scritto, oppure solo scritto; probabilmente anche un orale.",
+"m": [
+"scritto",
+"homework",
+"orale"
+]
+},
+"10629400": {
+"b": "Tre blocchi: basi di machine learning (regressione, classificazione, alberi e random forest, reti neurali, CNN, transformer), network science e altri temi di data science.",
+"p": "Molto pratico: esercizi e progetto in gruppi di 3-5 persone, oltre alla teoria.",
+"e": "Tre parti: quiz a scelta multipla di 30 minuti sulla teoria (34%); parte pratica in gruppi di 3-5 con due compiti in Python e un progetto finale presentato (33%); quiz di 30 minuti sul laboratorio di network science (33%).",
+"m": [
+"scritto",
+"homework",
+"progetto",
+"presentazione"
+]
+},
+"10631198": {
+"b": "Corso annuale in due moduli di statistical learning: metodi statistici per l'apprendimento dai dati, con teoria e applicazioni.",
+"p": "Si alternano lezioni di teoria e attività in laboratorio informatico con R.",
+"e": "Scritto (70%) + progetto finale con presentazione orale (30%). Chi frequenta, consegna tutti gli homework e supera le 2 prove intermedie può evitare lo scritto; vale anche per chi non frequenta lo stesso schema scritto + progetto.",
+"m": [
+"scritto",
+"progetto",
+"homework",
+"presentazione"
+]
+},
+"10629278": {
+"b": "Due moduli: Signal Processing (segnali continui e discreti, Fourier, filtri, campionamento, quantizzazione, PCA) e Networking (reti di telecomunicazione).",
+"p": "Più teorico ed esercitativo: tanti esercizi su segnali e reti.",
+"e": "Due prove scritte: 1,5 ore per Signal Processing (10 domande o esercizi brevi) e 2 ore per Networking.",
+"m": [
+"scritto"
+]
+},
+"10628766": {
+"b": "Ottimizzazione per il machine learning: come si addestrano reti neurali profonde e support vector machine e quali algoritmi di ottimizzazione si usano.",
+"p": "Si implementano e addestrano modelli con software standard di ottimizzazione su dati reali.",
+"e": "Durante il corso: due progetti con due prove scritte (multipla e/o aperta); fuori dal corso: un progetto e uno scritto. Il progetto si discute con la docente.",
+"m": [
+"progetto",
+"scritto"
+]
+},
+"10627257": {
+"b": "Processi stocastici in tre parti: processi stocastici combinatori, processi gaussiani e causalità probabilistica.",
+"p": "Corso matematico, con dimostrazioni ed esercizi; si usano programmi in R ma programmare non è essenziale.",
+"e": "Solo orale: una presentazione di 15 minuti alla lavagna su un tema scelto tra tre, poi domande con dimostrazioni ed esercizi.",
+"m": [
+"orale",
+"presentazione"
+]
+},
+"10629145": {
+"b": "Machine learning statistico. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
+"p": "",
+"e": "",
+"m": [],
+"nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
+},
+"10632153": {
+"b": "Gestione dei dati per la data science: raccolta, modellazione, interrogazione e trasformazione dei dati con database relazionali e non relazionali, qualità e integrazione dei dati.",
+"p": "Esempi guidati, esercitazioni pratiche e un progetto su un dataset reale.",
+"e": "Progetto pratico su un dataset o uno scenario, presentato e discusso all'orale.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"10626985": {
+"b": "Le basi del cloud computing: elaborazione e archiviazione di grandi dati, scalabilità, affidabilità, sicurezza, piattaforme come Amazon e Google, MapReduce e Spark.",
+"p": "Molto pratico: laboratori con Docker e Amazon Web Services (programma AWS Academy), seminari e flipped classroom.",
+"e": "Lab assignment + progetto + orale.",
+"m": [
+"homework",
+"progetto",
+"orale"
+]
+},
+"10629620": {
+"b": "Ranking e ricerca per similarità (PageRank, HITS, ricerca dei vicini, minhash) e analisi di testi e documenti.",
+"p": "Esercitazioni pratiche e progetti consegnati durante il corso.",
+"e": "Progetti durante il corso + scritto (su tutto o sulle parti dei progetti non consegnati) + orale; si può sempre scegliere solo scritto e orale.",
+"m": [
+"progetto",
+"scritto",
+"orale"
+]
+},
+"1047214": {
+"b": "Proteggere privacy e sicurezza dei dati: crittografia, firme digitali, protocolli come TLS, sicurezza nel cloud e privacy differenziale.",
+"p": "Lezioni frontali con slide: corso teorico, senza progetti.",
+"e": "Solo orale alla fine del corso: si espongono 3 argomenti tra quelli fatti a lezione.",
+"m": [
+"orale"
+]
+},
+"10621189": {
+"b": "Machine learning avanzato applicato alla computer vision con reti neurali profonde: classificazione, object detection, pose estimation, re-identification e modelli multi-task.",
+"p": "Teoria più tanto coding in Python e PyTorch, con assignment e un progetto finale in gruppo.",
+"e": "Teoria 50% con un orale; pratica 50% con assignment in Python/PyTorch e un progetto finale presentato, in gruppi da 2 a 4.",
+"m": [
+"orale",
+"homework",
+"progetto",
+"presentazione"
+]
+},
+"10621190": {
+"b": "Sistemi complessi e network science: teoria dei grafi, reti casuali, small-world e scale-free, centralità, community detection e processi dinamici sulle reti.",
+"p": "Lezioni di teoria e analisi di reti reali, con un progetto personale.",
+"e": "Presentazione e discussione di un progetto, seguita da un colloquio orale.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"1044406": {
+"b": "Calcolo su dati di grandi dimensioni: MapReduce e Apache Spark, mining di grafi enormi, hashing e campionamento per la ricerca dei vicini, riduzione della dimensionalità, sketch per i flussi di dati.",
+"p": "Lezioni di teoria e di laboratorio; serve programmare (Spark).",
+"e": "Homework teorici e pratici durante il corso + scritto + orale.",
+"m": [
+"homework",
+"scritto",
+"orale"
+]
+},
+"10610252": {
+"b": "Elaborazione dei segnali per il machine learning: Fourier, filtri, campionamento, ottimizzazione convessa, rappresentazioni sparse, completamento di matrici e segnali sui grafi.",
+"p": "Lezioni con esercitazioni e un progetto informatico su un argomento del corso.",
+"e": "Orale + discussione di un progetto informatico.",
+"m": [
+"orale",
+"progetto"
+]
+},
+"10621435": {
+"b": "Internet of Things e ambienti intelligenti: tecnologie wireless, protocolli IoT a basso consumo (Zigbee, BLE, LoRaWAN), reti veicolari e campionamento dei segnali.",
+"p": "Lezioni ed esercitazioni, con la possibilità di fare compiti o progetti.",
+"e": "Standard: 2 domande aperte scritte (2/3) + colloquio (1/3). Oppure con compiti o progetti al posto delle domande, sempre con colloquio.",
+"m": [
+"scritto",
+"orale",
+"progetto"
+]
+},
+"10616533": {
+"b": "Mining di grafi: modelli di reti reali, propagazione e formazione delle opinioni, influence maximization, community detection e approcci di machine learning sui grafi (graph transformer, embedding).",
+"p": "Lezioni di teoria e di laboratorio.",
+"e": "Una o più tra: homework, presentazioni, progetto.",
+"m": [
+"homework",
+"presentazione",
+"progetto"
+]
+},
+"10616532": {
+"b": "Teoria dei giochi algoritmica: aste e mechanism design, equilibri di mercato, matching stabile, price of anarchy, scelta sociale e apprendimento nei giochi.",
+"p": "Lezioni, esercizi e presentazioni di ricerca recente: è un corso con molta matematica.",
+"e": "Scritto + progetto + discussione orale.",
+"m": [
+"scritto",
+"progetto",
+"orale"
+]
+},
+"10626986": {
+"b": "Modelli quantitativi per l'analisi economica e il management, dal quadro teorico all'uso dei dati fino all'applicazione a problemi reali.",
+"p": "Laboratori, brevi esercitazioni individuali e un project work di gruppo con presentazione orale.",
+"e": "Compiti individuali, attività in aula e presentazione orale (30-40%) + project work di gruppo su dati reali, con presentazione e discussione (60-70%). Niente esame classico.",
+"m": [
+"progetto",
+"presentazione",
+"homework"
+],
+"frequenza": "consigliata"
+},
+"10629042": {
+"b": "Econometria applicata: regressione semplice e multipla, variabili strumentali, dati panel, regression discontinuity e difference-in-differences.",
+"p": "Lezioni di teoria, sessioni di laboratorio e presentazione di articoli; si fa un progetto empirico.",
+"e": "Progetto empirico 40% + partecipazione in aula 10% + orale 50%.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"10593052": {
+"b": "Bioinformatica e medicina delle reti: basi di biologia molecolare, database biologici, reti per scoprire geni legati alle malattie e riposizionamento dei farmaci.",
+"p": "Lezioni e seminari teorici e pratici.",
+"e": "Prova progettuale + orale.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"1056085": {
+"b": "Big data nelle statistiche ufficiali: come rendono le statistiche più tempestive e dettagliate (nowcasting), sfide, rischi e governo dei dati.",
+"p": "Lezioni in presenza e un progetto individuale.",
+"e": "Orale con valutazione di un progetto individuale.",
+"m": [
+"orale",
+"progetto"
+]
+},
+"10593053": {
+"b": "Epidemiologia digitale e medicina di precisione: network science, biologia molecolare, trascrittomica, reti geniche e modelli matematici delle epidemie.",
+"p": "Lezioni ed esercitazioni pratiche su reti biologiche ed epidemie.",
+"e": "Progetto svolto e discusso + orale sulla teoria.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"10621175": {
+"b": "Reti neurali per la data science: regressione, reti fully-connected, convolutive, per grafi e basate su attenzione, continual learning e interpretabilità.",
+"p": "Ogni argomento ha un laboratorio in TensorFlow.",
+"e": "Un homework finale + un orale, da fare quando vuoi durante l'anno.",
+"m": [
+"homework",
+"orale"
+]
+},
+"10621659": {
+"b": "Economia delle industrie di rete in due unità: economie di scala, effetti di rete, potere di mercato e strategie di prezzo (bundling, lock-in, prezzi personalizzati).",
+"p": "Lezioni, esercizi pratici e sessioni di problem solving.",
+"e": "Scritto con domande sugli argomenti del corso, completato da un esercizio simile a quelli fatti in aula (metà e metà) oppure da un project work in piccolo gruppo (30% progetto, 70% scritto): sceglie il docente durante il corso.",
+"m": [
+"scritto",
+"progetto"
+]
+},
+"1047218": {
+"b": "Telerilevamento e osservazione della Terra: fisica dell'energia elettromagnetica, sensori ottici e a microonde, satelliti ed elaborazione delle immagini.",
+"p": "Si prepara un elaborato (presentazione in PowerPoint) da soli o in piccoli gruppi.",
+"e": "Orale + elaborato scritto (presentazione ppt da consegnare una settimana prima), individuale o in gruppi fino a 3.",
+"m": [
+"orale",
+"progetto",
+"presentazione"
+]
+},
+"10589730": {
+"b": "Geomatica: sistemi di riferimento e coordinate, proiezioni cartografiche, GPS, fotogrammetria e telerilevamento.",
+"p": "Esercitazioni (trasformazioni di coordinate, posizionamento GPS) di cui si scrivono relazioni; lezioni registrate.",
+"e": "Almeno due relazioni scritte sulle esercitazioni (anche con Google Earth Engine; quelle in più alzano il voto) da consegnare una settimana prima + un questionario scritto di due ore in aula.",
+"m": [
+"homework",
+"scritto"
+]
+},
+"1047222": {
+"b": "Analisi di efficienza e produttività: dati panel, modelli di produzione, frontiere stocastiche e approcci parametrici ed empirici.",
+"p": "Teoria e applicazioni empiriche su dataset reali.",
+"e": "Scritto e orale.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10621177": {
+"b": "Diritto europeo dei dati: circolazione e protezione dei dati (GDPR e altre norme UE), governance dei dati e regole sull'intelligenza artificiale.",
+"p": "Corso giuridico: slide, discussione in aula ed esempi di test d'esame.",
+"e": "Test scritto a risposta multipla + domande a risposta aperta.",
+"m": [
+"scritto"
+]
+},
+"10621176": {
+"b": "Modelli generativi profondi per l'audio: modellazione probabilistica, rappresentazioni dei segnali audio, famiglie di modelli generativi e sintesi del suono.",
+"p": "Si sviluppa, implementa e valuta un modello generativo per l'audio su un problema concreto.",
+"e": "Progetto (individuale o di gruppo) + orale di discussione.",
+"m": [
+"progetto",
+"orale"
+]
+},
+"10626667": {
+"b": "Teoria delle decisioni: inferenza bayesiana, decisioni in condizioni di incertezza e loro applicazioni statistiche.",
+"p": "Teoria alternata a modelli notevoli e tanti esercizi.",
+"e": "Scritto di circa 2 ore con esercizi (per chi frequenta, forse prove in itinere) + orale.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10631982": {
+"b": "Dati longitudinali (modelli a effetti misti) e analisi di sopravvivenza (censura, Kaplan-Meier, modello di Cox).",
+"p": "Lezioni teoriche e pratiche.",
+"e": "Scritto con quattro domande a risposta aperta + orale che parte dallo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10626614": {
+"b": "Processi stocastici in due moduli: catene di Markov, valori attesi condizionati, passeggiate aleatorie, martingale, moto browniano e cenni di integrazione stocastica.",
+"p": "Corso matematico con dimostrazioni; lezioni frontali e tutoraggi.",
+"e": "Scritto con domande sugli argomenti, anche dimostrazioni, poi un breve colloquio orale.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10625826": {
+"b": "Teoria dei campioni: disegni di campionamento (casuale semplice, stratificato, a grappoli, a due stadi), stimatore di Horvitz-Thompson e stima della varianza.",
+"p": "Lezioni frontali; per l'esame puoi scrivere un rapporto su un tema scelto.",
+"e": "A scelta: rapporto scritto su un argomento proposto dal docente (50%) + orale (50%), oppure scritto (50%) + orale (50%) sugli argomenti del corso.",
+"m": [
+"scritto",
+"orale",
+"progetto"
+]
+}
+}

@@ -1,0 +1,335 @@
+{
+"10632061": {
+"b": "Dati longitudinali (strutture di covarianza, modelli a effetti misti) e analisi di sopravvivenza (censura, stime non parametriche, modello a rischi proporzionali).",
+"p": "Lezioni teoriche e pratiche.",
+"e": "Scritto con quattro domande a risposta aperta + orale che parte dallo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10627833": {
+"b": "Demografia matematica: funzioni di rischio e sopravvivenza, modelli per mortalità, fecondità e migrazioni, modello di Lee-Carter, popolazioni stabili e stazionarie.",
+"p": "Lezioni teoriche e pratiche in presenza.",
+"e": "Solo orale alla fine del corso, su teoria e risoluzione di problemi.",
+"m": [
+"orale"
+]
+},
+"10629512": {
+"b": "Epidemiologia nutrizionale e genetica: misure di rischio, bias e confondimento, disegni di studio e questionari alimentari, inferenza causale.",
+"p": "Lezioni frontali e un progetto, con qualche seminario di docenti esterni.",
+"e": "Orale (50%) + valutazione di un progetto (50%).",
+"m": [
+"orale",
+"progetto"
+]
+},
+"10589782": {
+"b": "Metodi statistici per dati genetici: analisi, classificazione, riduzione della dimensionalità e modelli a variabili latenti, con applicazioni a dati reali.",
+"p": "Teoria, uso di software su dati reali e lavori di gruppo.",
+"e": "Prova di laboratorio al computer + orale + lavoro di gruppo (presentazione critica di un articolo scientifico).",
+"m": [
+"pratica",
+"orale",
+"presentazione"
+]
+},
+"1044607": {
+"b": "Progettare e analizzare le prove cliniche: randomizzazione, placebo, intention-to-treat, fasi della sperimentazione, con approccio frequentista e bayesiano.",
+"p": "Teoria e applicazioni pratiche, anche con software statistico.",
+"e": "Scritto con teoria ed esercizi; l'orale si fa solo dopo aver superato lo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10589539": {
+"b": "Statistica sanitaria: concetti e strumenti per misurare lo stato di salute di una popolazione, nei suoi aspetti oggettivi e soggettivi.",
+"p": "Lezioni con materiali su una piattaforma comune; si approfondisce un tema a scelta.",
+"e": "Colloquio orale sui temi del corso e discussione di un tema approfondito, concordato con la docente.",
+"m": [
+"orale"
+]
+},
+"1047802": {
+"b": "Statistica spaziale e dati ambientali: interpolazione spaziale, modelli geostatistici, stima bayesiana, modelli lattice, valori estremi e modelli spazio-temporali (in inglese).",
+"p": "Ogni lezione ha una parte teorica e una applicata in R; si fanno homework durante il corso.",
+"e": "Niente esame classico: il voto viene dagli homework consegnati e da un report finale individuale in inglese.",
+"m": [
+"homework",
+"progetto"
+]
+},
+"10589563": {
+"b": "Decisioni guidate dai dati: modelli di scelta e ottimizzazione, teoria del valore multi-attributo, decisioni multicriterio, ottimizzazione multi-obiettivo e scelte collettive.",
+"p": "Lezioni frontali con esercitazioni.",
+"e": "Scritto con esercizi simili a quelli del corso e domande aperte.",
+"m": [
+"scritto"
+]
+},
+"10592835": {
+"b": "Bioinformatica e medicina computazionale: dati molecolari e banche dati, geni differenzialmente espressi, reti complesse e reti biologiche, network medicine.",
+"p": "Teoria e pratica integrate, con lezioni frontali e attività.",
+"e": "Orale con domande aperte sugli argomenti e applicazione dei concetti a casi concreti.",
+"m": [
+"orale"
+]
+},
+"10612088": {
+"b": "Inferenza causale: esperimenti randomizzati, matching e propensity score, variabili strumentali, difference-in-differences e regression discontinuity.",
+"p": "Lezioni teoriche, esercizi e casi reali.",
+"e": "Scritto con esercizi e teoria (80%) + orale (20%); le prove intermedie facoltative esonerano dallo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10606356": {
+"b": "Statistica medica ed epidemiologia: misure di occorrenza e di effetto, disegni di studio (coorte, caso-controllo, RCT), bias e confondimento, test diagnostici e metanalisi.",
+"p": "Lezioni con interazione ed esercitazioni sulla lettura critica di studi.",
+"e": "Discussione critica di uno studio epidemiologico + domande orali.",
+"m": [
+"orale"
+]
+},
+"10631980": {
+"b": "Unsupervised learning: clustering gerarchico, partizionale, fuzzy, kernel e spectral, riduzione della dimensionalità, clustering per dati categorici e misti.",
+"p": "Lezioni teoriche ed esercitazioni in aula informatica con R/RStudio.",
+"e": "Scritto di 1,5 ore (metà voto) + progetto (metà voto), tutti e due obbligatori.",
+"m": [
+"scritto",
+"progetto"
+]
+},
+"10631979": {
+"b": "Gestione ed elaborazione di big data: sistemi distribuiti, database NoSQL (Redis, Cassandra, MongoDB, Neo4J) con Python, e calcolo distribuito sui big data.",
+"p": "Corso in aula di laboratorio, meglio con il proprio portatile: si programma tanto.",
+"e": "Prova di laboratorio in cui si costruisce un prototipo di applicazione distribuita su un database NoSQL + orale in cui lo si discute.",
+"m": [
+"pratica",
+"orale"
+]
+},
+"10627899": {
+"b": "Statistica computazionale in R: generazione di variabili casuali, metodi Monte Carlo, bootstrap e jackknife, test di permutazione, ottimizzazione e algoritmo EM.",
+"p": "Lezioni ed esercitazioni in laboratorio informatico con R; nella versione da 9 CFU anche fuzzy clustering e progetti di gruppo.",
+"e": "6 CFU: scritto al computer di 2 ore (domande teoriche 2/3, domande pratiche in R 1/3), da superare in tutte e due le parti. 9 CFU: lo stesso scritto + un progetto di gruppo.",
+"m": [
+"scritto",
+"pratica",
+"progetto"
+]
+},
+"10629459": {
+"b": "Ottimizzazione: non lineare (metodi del gradiente, punti interni), lineare (simplesso, dualità) e a variabili intere, con applicazioni a logistica, dati, economia e finanza.",
+"p": "Lezioni teoriche e di laboratorio; si scrive una tesina sulle attività di laboratorio.",
+"e": "Tesina individuale sul laboratorio + scritto di sbarramento (brevi esercizi, max 2 ore) + orale.",
+"m": [
+"progetto",
+"scritto",
+"orale"
+]
+},
+"10629555": {
+"b": "Le basi della statistica applicata: statistica descrittiva, probabilità, stima, test di ipotesi, correlazione e regressione lineare semplice.",
+"p": "Esercitazioni pratiche su dataset reali con R o Excel.",
+"e": "Scritto con esercizi (50%) + orale (50%).",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10612043": {
+"b": "Metodi di previsione. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
+"p": "",
+"e": "",
+"m": [],
+"nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
+},
+"10589781": {
+"b": "Modelli statistici avanzati per la classificazione: modelli a mistura finita e loro estensioni, classificazione delle unità e delle variabili, riduzione della dimensionalità.",
+"p": "Applicazioni su dati reali con R o Matlab e discussione di articoli scientifici.",
+"e": "Prova di laboratorio su dati reali con il software del corso + lavoro di gruppo (presentazione critica di un articolo).",
+"m": [
+"pratica",
+"presentazione"
+]
+},
+"10589824": {
+"b": "Analisi delle strutture relazionali: matrici di prossimità, componenti principali, correlazione canonica, analisi della ridondanza e altri metodi multivariati.",
+"p": "Teoria e laboratorio; durante il corso si fanno esercitazioni su dati reali con brevi relazioni.",
+"e": "Orale sulla teoria; le esercitazioni con relazioni tecniche si fanno durante il corso.",
+"m": [
+"orale",
+"homework"
+]
+},
+"10596189": {
+"b": "Social network analysis: storia della network analysis, matrici di adiacenza, misure di centralità e altri strumenti per analizzare reti sociali.",
+"p": "Si applicano i metodi a basi di dati relazionali con il software SAS Viya.",
+"e": "Per chi frequenta: prova pratica al computer di 4 ore con 5 esercizi in SAS (codice, risultati e commento).",
+"m": [
+"pratica"
+]
+},
+"1047208": {
+"b": "Statistical learning. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
+"p": "",
+"e": "",
+"m": [],
+"nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
+},
+"10612127": {
+"b": "Econometria finanziaria: regressione lineare, modelli ARMA, radici unitarie, volatilità con ARCH e GARCH, volatilità stocastica e realizzata.",
+"p": "Lezioni teoriche ed esercitazioni in laboratorio; ci sono esercizi valutati durante il corso.",
+"e": "Esercizi valutati durante il corso + scritto e orale finale.",
+"m": [
+"homework",
+"scritto",
+"orale"
+]
+},
+"10628674": {
+"b": "Demografia avanzata sui dati di popolazione: censimento permanente, dati amministrativi, integrazione di dati (data matching e statistical matching), dati territoriali.",
+"p": "Corso tradizionale, centrato sulla gestione di diversi tipi di dati di popolazione.",
+"e": "Solo orale, di circa 45 minuti.",
+"m": [
+"orale"
+]
+},
+"10630296": {
+"b": "Probabilità (assiomi, Bayes, variabili aleatorie, legge dei grandi numeri, teorema del limite centrale) e statistica (stima puntuale e per intervalli, test di ipotesi).",
+"p": "Lezioni teoriche frontali.",
+"e": "Scritto con domande a testo libero + orale su argomenti teorici.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10628698": {
+"b": "Demografia e sviluppo: popolazione ed economia, capitale umano, fecondità, mortalità e migrazioni, invecchiamento e welfare, popolazione-sviluppo-ambiente.",
+"p": "Lezioni con uno o due seminari e un lavoro individuale o di gruppo sui dati.",
+"e": "Solo orale; per chi frequenta la prima domanda è sul lavoro di gruppo.",
+"m": [
+"orale"
+]
+},
+"10589830": {
+"b": "Stime e previsioni di popolazione: modello cohort-component, previsioni di mortalità, fecondità e migrazioni, modelli multiregionali e previsioni stocastiche.",
+"p": "Lezioni con seminari e un lavoro di gruppo sul modello di previsione stocastica.",
+"e": "Solo orale; per chi frequenta la prima domanda è sul lavoro di gruppo.",
+"m": [
+"orale"
+]
+},
+"10589573": {
+"b": "Valutazione delle politiche pubbliche: monitoraggio e valutazione d'impatto, teoria del cambiamento, disegni sperimentali e quasi-sperimentali, indicatori.",
+"p": "Lezioni e approfondimento individuale su un caso studio.",
+"e": "Orale sugli argomenti del corso + presentazione di un caso studio individuale.",
+"m": [
+"orale",
+"presentazione"
+]
+},
+"1038458": {
+"b": "Dati longitudinali (modelli a effetti misti) e analisi di sopravvivenza (censura, Kaplan-Meier, modello di Cox).",
+"p": "Lezioni teoriche e pratiche.",
+"e": "Scritto con quattro domande a risposta aperta + orale che parte dallo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10628662": {
+"b": "Processi stocastici (in inglese): passeggiate aleatorie, moto browniano, processi di ramificazione e altri processi, con dimostrazioni rigorose.",
+"p": "Corso molto matematico: teoremi e dimostrazioni.",
+"e": "Scritto con tre domande su tre argomenti (anche dimostrazioni) + orale che discute lo scritto.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10632211": {
+"b": "Metodi statistici e algoritmici per il supervised learning.",
+"p": "",
+"e": "Scritto con esercizi e teoria (90%) + orale (10%); le prove intermedie facoltative esonerano dallo scritto.",
+"m": [
+"scritto",
+"orale"
+],
+"nota": "La scheda ufficiale riporta lo stesso programma di «Metodi per l'inferenza causale»: probabilmente è un errore del sito, controlla la scheda."
+},
+"10628131": {
+"b": "Ragionamento statistico: probabilità, variabili aleatorie discrete, continue e multivariate, stima puntuale, intervalli di confidenza e test di ipotesi.",
+"p": "Lezioni frontali con esempi ed esercizi.",
+"e": "Scritto di 90 minuti (teoria ed esercizi, senza materiale) + orale che può alzare o abbassare il voto di 4 punti; due prove intermedie facoltative.",
+"m": [
+"scritto",
+"orale"
+]
+},
+"10626312": {
+"b": "Analisi dei dati e modelli statistici avanzati. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
+"p": "",
+"e": "",
+"m": [],
+"nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
+},
+"10628618": {
+"b": "Modelli bayesiani: impostazione, stima e uso dei modelli statistici bayesiani.",
+"p": "Lezioni con slide e lavagna e lezioni in laboratorio informatico con R.",
+"e": "Homework durante il semestre + scritto + presentazione e discussione di un progetto finale.",
+"m": [
+"homework",
+"scritto",
+"progetto",
+"presentazione"
+]
+},
+"10627632": {
+"b": "Indagini campionarie: disegni di campionamento (casuale semplice, stratificato, a grappoli, a due stadi), stimatore di Horvitz-Thompson e stima della varianza.",
+"p": "Lezioni frontali; per l'esame puoi scrivere un rapporto su un tema scelto.",
+"e": "A scelta: rapporto scritto su un argomento proposto dal docente (50%) + orale (50%), oppure scritto (50%) + orale (50%) sugli argomenti del corso.",
+"m": [
+"scritto",
+"orale",
+"progetto"
+]
+},
+"10628088": {
+"b": "Econometria applicata all'inferenza causale: risultati potenziali, propensity score, stima doppiamente robusta, variabili strumentali, regression discontinuity e difference-in-differences.",
+"p": "Lezioni in aula con slide e lavagna.",
+"e": "Solo scritto, con domande e spiegazione di argomenti del programma.",
+"m": [
+"scritto"
+]
+},
+"10626303": {
+"b": "Algoritmi e strutture dati: ordinamento, ricerca, visite di grafi, divide et impera, algoritmi greedy e programmazione dinamica, dall'analisi teorica all'implementazione.",
+"p": "Si progettano, analizzano e implementano algoritmi.",
+"e": "Due prove: teoria (domande chiuse e aperte) e programmazione (esercizi su carta), tutte e due da almeno 18; voto = media; a volte un colloquio.",
+"m": [
+"scritto"
+]
+},
+"10630207": {
+"b": "Big data analytics: qualità e pulizia dei dati, Pandas, espressioni regolari, web scraping, poi machine learning classico, reti neurali, reti convolutive e NLP.",
+"p": "Tanta programmazione in Python con notebook su Google Colab e dataset reali.",
+"e": "Esame finale al computer; niente esoneri.",
+"m": [
+"pratica"
+]
+},
+"10589835": {
+"b": "Statistica computazionale in R: generazione di variabili casuali, metodi Monte Carlo, bootstrap e jackknife, test di permutazione, ottimizzazione e algoritmo EM.",
+"p": "Lezioni ed esercitazioni in laboratorio informatico con R; nella versione da 9 CFU anche fuzzy clustering e progetti di gruppo.",
+"e": "6 CFU: scritto al computer di 2 ore (domande teoriche 2/3, domande pratiche in R 1/3), da superare in tutte e due le parti. 9 CFU: lo stesso scritto + un progetto di gruppo.",
+"m": [
+"scritto",
+"pratica",
+"progetto"
+]
+}
+}

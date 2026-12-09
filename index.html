@@ -131,6 +131,7 @@
   .bottone.pieno { background: var(--blu); color: #fff; border-color: var(--blu); }
   .bottone.pieno:hover { background: #6a1d2a; }
   .bottone.pericolo { color: var(--rosso); }
+  a.bottone { text-decoration: none; display: inline-block; font-size: 13px; }
 
   /* ---------- struttura ---------- */
   main {
@@ -408,6 +409,34 @@
   .testa-piano-numeri { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   .testa-piano-numeri .totale { margin-left: auto; }
   .testa-piano .legenda { margin-top: 10px; }
+  #guida { display: none; padding: 22px 28px 40px; max-width: 900px; margin: 0 auto; }
+  body.vista-guida #guida { display: block; }
+  .bottone-guida { background: var(--carta); color: var(--blu); border: 2px solid var(--blu); margin-top: 10px; }
+  .guida-filtri { margin-top: 10px; }
+  .guida-righe-filtri { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; align-items: center; font-size: 13.5px; }
+  .guida-filtri-dettagli > summary { cursor: pointer; font-weight: 700; font-size: 14px; margin-top: 10px; }
+  .guida-filtri-dettagli > summary span { font-weight: 400; color: var(--grigio); font-size: 13px; }
+  .guida-griglia-filtri { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 12px; margin-top: 10px; }
+  .guida-griglia-filtri label { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: 12px; font-weight: 600; color: var(--grigio); }
+  .guida-griglia-filtri select { width: 100%; padding: 6px 8px; }
+  .guida-righe-filtri label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; font-size: 13px; }
+  .guida-righe-filtri select { width: auto; padding: 5px 8px; font-weight: 400; }
+  .guida-carta { background: var(--carta); border: 1px solid var(--linea); border-left: 5px solid var(--linea); border-radius: 12px; margin-bottom: 10px; }
+  .guida-carta > summary { list-style: none; cursor: pointer; padding: 12px 14px; }
+  .guida-carta > summary::-webkit-details-marker { display: none; }
+  .guida-titolo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .guida-titolo b { font-size: 15px; }
+  .guida-titolo span { white-space: nowrap; font-weight: 700; font-size: 13.5px; }
+  .guida-dati { font-size: 12.5px; color: var(--grigio); margin-top: 3px; }
+  .guida-breve { font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
+  .guida-etichette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .guida-etichetta { font-size: 11.5px; border-radius: 20px; padding: 2px 9px; background: #f0f2f7; color: #374151; }
+  .guida-etichetta.nel-piano { background: var(--verde-chiaro); color: #1f7a4a; font-weight: 700; }
+  .guida-corpo { padding: 0 14px 14px; font-size: 13.5px; line-height: 1.5; }
+  .guida-corpo h4 { margin: 12px 0 4px; font-size: 13.5px; }
+  .guida-corpo ul { margin: 0; padding-left: 18px; }
+  .guida-corpo p { margin: 0; }
+  .guida-bottoni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .bottone-grande { display: block; width: 100%; margin-top: 22px; background: var(--blu); color: #fff; border: none; border-radius: 14px; padding: 16px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
   .bottone-grande span { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 2px; }
   .bottone-grande:hover { background: #6a1d2a; }
@@ -768,7 +797,7 @@
     .schede-telefono button b { font-size: 22px; font-weight: 400; line-height: 1.1; }
     .schede-telefono { gap: 5px; }
     .schede-telefono button { font-size: 11.5px; letter-spacing: -.2px; }
-    #home, #statistiche { padding: 14px 12px 20px; }
+    #home, #statistiche, #guida { padding: 14px 12px 20px; }
     .kpi-griglia { grid-template-columns: 1fr 1fr; gap: 8px; }
     .kpi { padding: 11px 12px; }
     .kpi-numero { font-size: 24px; }
@@ -844,6 +873,7 @@
       <button class="bottone bottone-menu" id="bottone-menu" onclick="apriChiudiMenu()" aria-haspopup="true" aria-expanded="false">☰ Menu<i class="pallino-sync" id="pallino-sync"></i></button>
       <div class="menu" id="menu">
         <button id="bottone-sync" onclick="dalMenu('account')">👤 Accedi o registrati</button>
+        <button onclick="dalMenu('guida')">📖 Guida agli esami</button>
         <button onclick="dalMenu('materia')">➕ Aggiungi una materia</button>
         <button onclick="dalMenu('pdf')">📄 Scarica PDF</button>
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
@@ -931,8 +961,41 @@
     </div>
     <div id="piano"></div>
     <button class="bottone-grande" onclick="mostraVista('esami')">📚 Scegli gli esami del piano<span>obbligatori, gruppi a scelta, scelta libera ›</span></button>
+    <button class="bottone-grande bottone-guida" onclick="mostraVista('guida')">📖 Guida agli esami<span>di cosa parlano, come si fa l'esame, filtri per semestre, lingua e modalità ›</span></button>
   </section>
 </main>
+
+<!-- guida agli esami: schede dai siti ufficiali, con filtri -->
+<section id="guida">
+  <div class="cal-testa">
+    <h2>📖 Guida agli esami</h2>
+    <button class="bottone" onclick="mostraVista('piano')">‹ Piano di studi</button>
+  </div>
+  <div class="info" id="guida-sotto"></div>
+  <div class="pannello guida-filtri">
+    <input class="cerca" type="text" id="guida-cerca" placeholder="Cerca per nome, argomento o docente (es. regressione, Python)" oninput="disegnaElencoGuida()">
+    <details class="guida-filtri-dettagli" id="guida-filtri-dettagli" open>
+    <summary>⚙️ Filtri <span id="guida-filtri-attivi"></span></summary>
+    <div class="guida-griglia-filtri">
+      <label>Anno <select id="gf-anno" onchange="disegnaElencoGuida()"><option value="">tutti</option><option value="1">1°</option><option value="2">2°</option></select></label>
+      <label>Semestre <select id="gf-sem" onchange="disegnaElencoGuida()"><option value="">tutti</option><option value="1">1°</option><option value="2">2°</option></select></label>
+      <label>Tipo <select id="gf-tipo" onchange="disegnaElencoGuida()"></select></label>
+      <label>Esame <select id="gf-esame" onchange="disegnaElencoGuida()"></select></label>
+      <label>Lingua <select id="gf-lingua" onchange="disegnaElencoGuida()"><option value="">tutte</option><option value="italiano">italiano</option><option value="inglese">inglese</option></select></label>
+      <label>Frequenza <select id="gf-frequenza" onchange="disegnaElencoGuida()"><option value="">tutte</option><option value="libera">non obbligatoria</option><option value="obbligatoria">obbligatoria</option></select></label>
+      <label>Difficoltà <select id="gf-difficolta" disabled><option>presto</option></select></label>
+    </div>
+    <div class="guida-righe-filtri">
+      <label class="spunta-laurea"><input type="checkbox" id="gf-consigliati" onchange="disegnaElencoGuida()"> solo consigliati <span style="color:#e3a008">★</span></label>
+      <label class="spunta-laurea"><input type="checkbox" id="gf-non-piano" onchange="disegnaElencoGuida()"> solo quelli non nel piano</label>
+      <label class="spunta-laurea"><input type="checkbox" id="gf-altri" onchange="disegnaElencoGuida()"> anche gli altri corsi (per la scelta libera)</label>
+      <button class="link-piccolo" onclick="azzeraFiltriGuida()">azzera i filtri</button>
+    </div>
+    </details>
+  </div>
+  <div class="info" id="guida-conta" style="margin:10px 2px"></div>
+  <div id="guida-elenco"></div>
+</section>
 
 <!-- orario delle lezioni: un orario per ogni anno e semestre -->
 <section id="orario">
@@ -1190,6 +1253,7 @@
 </dialog>
 
 <script src="corsi.js?v=2"></script>
+<script src="guida.js?v=1"></script>
 <script>
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
@@ -2650,7 +2714,7 @@ var vistaAttuale = "home";
 
 function mostraVista(quale) {
   vistaAttuale = quale;
-  var tutte = ["home", "piano", "esami", "calendario", "orario", "statistiche"];
+  var tutte = ["home", "piano", "esami", "calendario", "orario", "statistiche", "guida"];
   for (var t = 0; t < tutte.length; t++) {
     document.body.classList.remove("vista-" + tutte[t]);
   }
@@ -2659,9 +2723,10 @@ function mostraVista(quale) {
   if (quale === "calendario") { disegnaCalendario(); }
   if (quale === "orario") { disegnaOrario(); }
   if (quale === "statistiche") { disegnaStatistiche(); }
-  // gli esami fanno parte del piano di studi
+  if (quale === "guida") { disegnaGuida(); }
+  // gli esami e la guida fanno parte del piano di studi
   var accesa = quale;
-  if (quale === "esami") {
+  if (quale === "esami" || quale === "guida") {
     accesa = "piano";
   }
   var nomi = ["home", "piano", "calendario", "orario", "statistiche"];
@@ -2902,6 +2967,7 @@ function dalMenu(cosa) {
   chiudiMenu();
   if (cosa === "account") { apriAccount(); }
   if (cosa === "materia") { apriNuovaMateria(); }
+  if (cosa === "guida") { mostraVista("guida"); }
   if (cosa === "pdf") { scaricaPdf(); }
   if (cosa === "salva") { salvaCopia(); }
   if (cosa === "ripristina") { document.getElementById("file-copia").click(); }
@@ -5088,6 +5154,424 @@ function eliminaLezione() {
   document.getElementById("finestra-lezione").close();
   salvaDati();
   disegnaOrario();
+}
+
+// ------------------------------------------------------------------
+// Guida agli esami: per ogni esame una scheda (GUIDA, nel file guida.js) fatta
+// dalle schede ufficiali degli insegnamenti, con filtri e ricerca.
+// ------------------------------------------------------------------
+var MODI_ESAME = [
+  { chiave: "scritto", nome: "scritto" },
+  { chiave: "orale", nome: "orale" },
+  { chiave: "progetto", nome: "progetto" },
+  { chiave: "homework", nome: "homework / esercizi a casa" },
+  { chiave: "presentazione", nome: "presentazione" },
+  { chiave: "pratica", nome: "prova al computer" }
+];
+
+function voceGuida(id) {
+  if (typeof GUIDA === "undefined") {
+    return null;
+  }
+  if (GUIDA[id]) {
+    return GUIDA[id];
+  }
+  return null;
+}
+
+function nomeModoEsame(chiave) {
+  for (var i = 0; i < MODI_ESAME.length; i++) {
+    if (MODI_ESAME[i].chiave === chiave) {
+      return MODI_ESAME[i].nome;
+    }
+  }
+  return chiave;
+}
+
+// gli esami da mostrare: quelli del corso, e se richiesto quelli degli altri corsi dello stesso ateneo
+function esamiPerGuida(conAltri) {
+  var lista = [];
+  var visti = {};
+  var miei = tuttiGliEsami();
+  for (var i = 0; i < miei.length; i++) {
+    if (miei[i].senzaVoto) {
+      continue;
+    }
+    lista.push({ esame: miei[i], delCorso: true });
+    visti[miei[i].id] = true;
+  }
+  if (conAltri) {
+    var altri = esamiDegliAltriCorsi();
+    for (var j = 0; j < altri.length; j++) {
+      if (!visti[altri[j].id]) {
+        lista.push({ esame: altri[j], delCorso: false });
+        visti[altri[j].id] = true;
+      }
+    }
+  }
+  return lista;
+}
+
+function tipoPerGuida(esame) {
+  if (esame.tipo === "obbligatorio") {
+    return "obbligatorio";
+  }
+  if (esame.tipo === "mio") {
+    return "mio";
+  }
+  if (esame.tipo) {
+    return "gruppo-" + esame.tipo;
+  }
+  return "altro-corso";
+}
+
+function preparaFiltriGuida() {
+  var scelto = document.getElementById("gf-tipo").value;
+  var opzioni = opzione("", "tutti", scelto) + opzione("obbligatorio", "obbligatori", scelto) + opzione("scelta", "a scelta (gruppi)", scelto);
+  for (var g = 0; g < GRUPPI.length; g++) {
+    opzioni = opzioni + opzione("gruppo-" + GRUPPI[g].tipo, "gruppo " + GRUPPI[g].tipo, scelto);
+  }
+  document.getElementById("gf-tipo").innerHTML = opzioni;
+  var sceltoEsame = document.getElementById("gf-esame").value;
+  var modi = opzione("", "qualsiasi", sceltoEsame);
+  for (var m = 0; m < MODI_ESAME.length; m++) {
+    modi = modi + opzione(MODI_ESAME[m].chiave, "con " + MODI_ESAME[m].nome, sceltoEsame);
+  }
+  modi = modi + opzione("solo-scritto", "solo scritto (niente orale)", sceltoEsame);
+  modi = modi + opzione("solo-orale", "solo orale", sceltoEsame);
+  modi = modi + opzione("senza-orale", "senza orale", sceltoEsame);
+  document.getElementById("gf-esame").innerHTML = modi;
+}
+
+function azzeraFiltriGuida() {
+  document.getElementById("guida-cerca").value = "";
+  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza"];
+  for (var i = 0; i < menu.length; i++) {
+    document.getElementById(menu[i]).value = "";
+  }
+  document.getElementById("gf-consigliati").checked = false;
+  document.getElementById("gf-non-piano").checked = false;
+  document.getElementById("gf-altri").checked = false;
+  disegnaElencoGuida();
+}
+
+var filtriGuidaPreparati = false;
+
+function disegnaGuida() {
+  if (!filtriGuidaPreparati) {
+    filtriGuidaPreparati = true;
+    if (window.innerWidth < 760) {
+      document.getElementById("guida-filtri-dettagli").open = false;
+    }
+  }
+  document.getElementById("guida-sotto").textContent = "Le schede vengono dai siti ufficiali " + dellAteneo(CORSO) +
+    " (docenti, programma, modalità d'esame): i riassunti sono scritti per orientarsi, per i dettagli apri la scheda ufficiale.";
+  preparaFiltriGuida();
+  disegnaElencoGuida();
+}
+
+function testoMinuscolo(testo) {
+  if (!testo) {
+    return "";
+  }
+  return String(testo).toLowerCase();
+}
+
+// il testo in cui cercare: nome, docenti, riassunto, argomenti
+function testoRicercaGuida(esame, voce) {
+  var pezzi = [esame.nome];
+  if (voce) {
+    pezzi.push(voce.inBreve || "");
+    pezzi.push(voce.pratica || "");
+    if (voce.docenti) {
+      pezzi.push(voce.docenti.join(" "));
+    }
+    if (voce.argomenti) {
+      pezzi.push(voce.argomenti.join(" "));
+    }
+  }
+  return testoMinuscolo(pezzi.join(" "));
+}
+
+function passaFiltriGuida(elemento) {
+  var esame = elemento.esame;
+  var voce = voceGuida(esame.id);
+  var anno = document.getElementById("gf-anno").value;
+  var sem = document.getElementById("gf-sem").value;
+  var tipo = document.getElementById("gf-tipo").value;
+  var modo = document.getElementById("gf-esame").value;
+  var lingua = document.getElementById("gf-lingua").value;
+  var frequenza = document.getElementById("gf-frequenza").value;
+  var cerca = testoMinuscolo(document.getElementById("guida-cerca").value.trim());
+  if (anno && String(esame.anno) !== anno) {
+    return false;
+  }
+  if (sem && String(esame.sem) !== sem && esame.sem !== "annuale") {
+    return false;
+  }
+  if (tipo) {
+    var suo = tipoPerGuida(esame);
+    if (tipo === "scelta") {
+      if (suo.indexOf("gruppo-") !== 0) {
+        return false;
+      }
+    } else if (suo !== tipo) {
+      return false;
+    }
+  }
+  var modi = [];
+  if (voce && voce.esame) {
+    modi = voce.esame;
+  }
+  if (modo) {
+    if (!voce) {
+      return false;
+    }
+    if (modo === "solo-scritto") {
+      if (modi.indexOf("scritto") < 0 || modi.indexOf("orale") >= 0) {
+        return false;
+      }
+    } else if (modo === "solo-orale") {
+      if (modi.length !== 1 || modi[0] !== "orale") {
+        return false;
+      }
+    } else if (modo === "senza-orale") {
+      if (modi.length === 0 || modi.indexOf("orale") >= 0) {
+        return false;
+      }
+    } else if (modi.indexOf(modo) < 0) {
+      return false;
+    }
+  }
+  if (lingua) {
+    if (!voce || voce.lingua !== lingua) {
+      return false;
+    }
+  }
+  if (frequenza) {
+    if (!voce) {
+      return false;
+    }
+    var obbligatoria = voce.frequenza === "obbligatoria";
+    if (frequenza === "obbligatoria" && !obbligatoria) {
+      return false;
+    }
+    if (frequenza === "libera" && obbligatoria) {
+      return false;
+    }
+  }
+  if (document.getElementById("gf-consigliati").checked && !dati.consigli[esame.id]) {
+    return false;
+  }
+  if (document.getElementById("gf-non-piano").checked && elemento.delCorso && eNelPiano(esame)) {
+    return false;
+  }
+  if (cerca && testoRicercaGuida(esame, voce).indexOf(cerca) < 0) {
+    return false;
+  }
+  return true;
+}
+
+function testoSemestre(esame) {
+  if (esame.sem === "annuale") {
+    return "annuale";
+  }
+  return esame.sem + "° semestre";
+}
+
+function coloreTipoGuida(esame, delCorso) {
+  if (!delCorso) {
+    return "var(--viola)";
+  }
+  if (esame.tipo === "obbligatorio") {
+    return "var(--rosso)";
+  }
+  if (esame.tipo === "mio") {
+    return "var(--viola)";
+  }
+  return "var(--verde)";
+}
+
+function nomeTipoGuida(esame, delCorso) {
+  if (!delCorso) {
+    var corsi = "";
+    if (esame.corsi) {
+      corsi = " (" + esame.corsi.join(", ") + ")";
+    }
+    return "altro corso" + corsi + " · per la scelta libera";
+  }
+  if (esame.tipo === "obbligatorio") {
+    return "obbligatorio";
+  }
+  if (esame.tipo === "mio") {
+    return "aggiunto da te";
+  }
+  return "a scelta · gruppo " + esame.tipo;
+}
+
+function cartaGuida(elemento) {
+  var esame = elemento.esame;
+  var voce = voceGuida(esame.id);
+  var colore = coloreTipoGuida(esame, elemento.delCorso);
+  var etichette = "";
+  if (elemento.delCorso && eNelPiano(esame)) {
+    etichette = etichette + '<span class="guida-etichetta nel-piano">✓ nel piano</span>';
+  }
+  if (dati.consigli[esame.id]) {
+    etichette = etichette + '<span class="guida-etichetta">★ consigliato</span>';
+  }
+  var corpo = "";
+  var breve = '<div class="guida-breve info">Scheda non ancora disponibile sul sito ufficiale.</div>';
+  if (voce) {
+    if (voce.esame) {
+      for (var m = 0; m < voce.esame.length; m++) {
+        etichette = etichette + '<span class="guida-etichetta">📝 ' + nomeModoEsame(voce.esame[m]) + '</span>';
+      }
+    }
+    if (voce.lingua) {
+      etichette = etichette + '<span class="guida-etichetta">🗣 ' + voce.lingua + '</span>';
+    }
+    if (voce.frequenza === "obbligatoria") {
+      etichette = etichette + '<span class="guida-etichetta">frequenza obbligatoria</span>';
+    }
+    breve = '<div class="guida-breve">' + proteggi(voce.inBreve || "") + '</div>';
+    corpo = corpoGuida(esame, voce, elemento.delCorso);
+  } else {
+    corpo = '<div class="guida-corpo">' + bottoniGuida(esame, elemento.delCorso, null) + '</div>';
+  }
+  return '<details class="guida-carta" style="border-left-color:' + colore + '"><summary>' +
+    '<div class="guida-titolo"><b>' + proteggi(esame.nome) + '</b><span>' + esame.cfu + ' CFU</span></div>' +
+    '<div class="guida-dati">' + esame.anno + '° anno · ' + testoSemestre(esame) + ' · ' + proteggi(nomeTipoGuida(esame, elemento.delCorso)) + '</div>' +
+    breve + '<div class="guida-etichette">' + etichette + '</div></summary>' + corpo + '</details>';
+}
+
+function elencoPuntato(lista) {
+  var html = "<ul>";
+  for (var i = 0; i < lista.length; i++) {
+    html = html + "<li>" + proteggi(lista[i]) + "</li>";
+  }
+  return html + "</ul>";
+}
+
+function corpoGuida(esame, voce, delCorso) {
+  var html = '<div class="guida-corpo">';
+  if (voce.pratica) {
+    html = html + '<h4>🛠 In pratica</h4><p>' + proteggi(voce.pratica) + '</p>';
+  }
+  if (voce.argomenti && voce.argomenti.length > 0) {
+    html = html + '<h4>📚 Argomenti</h4>' + elencoPuntato(voce.argomenti);
+  }
+  if (voce.esameTesto) {
+    html = html + '<h4>📝 Com\'è l\'esame</h4><p>' + proteggi(voce.esameTesto) + '</p>';
+  }
+  if (voce.prerequisiti) {
+    html = html + '<h4>🧩 Cosa serve sapere prima</h4><p>' + proteggi(voce.prerequisiti) + '</p>';
+  }
+  if (voce.docenti && voce.docenti.length > 0) {
+    html = html + '<h4>👩‍🏫 Docenti</h4><p>' + proteggi(voce.docenti.join(", ")) + '</p>';
+  }
+  if (voce.testi && voce.testi.length > 0) {
+    html = html + '<h4>📖 Testi</h4>' + elencoPuntato(voce.testi);
+  }
+  var fonte = "";
+  if (voce.fonte) {
+    fonte = " " + voce.fonte;
+  }
+  if (voce.nota) {
+    html = html + '<div class="avviso" style="margin-top:10px">' + proteggi(voce.nota) + '</div>';
+  }
+  html = html + bottoniGuida(esame, delCorso, voce, fonte) + '</div>';
+  return html;
+}
+
+function bottoniGuida(esame, delCorso, voce, fonte) {
+  var html = '<div class="guida-bottoni">';
+  if (delCorso) {
+    html = html + '<button class="bottone piccolo" onclick="apriEsame(\'' + esame.id + '\')">Apri l\'esame (note, voto, ★)</button>';
+    if (esame.tipo !== "obbligatorio" && !eNelPiano(esame)) {
+      html = html + '<button class="bottone piccolo pieno" onclick="apriEsame(\'' + esame.id + '\')">+ Mettilo nel piano</button>';
+    }
+  } else {
+    html = html + '<button class="bottone piccolo" onclick="apriNuovaMateria()">+ Usalo per la scelta libera</button>';
+  }
+  if (voce && voce.link) {
+    html = html + '<a class="bottone piccolo" href="' + voce.link + '" target="_blank" rel="noopener">Scheda ufficiale' + (fonte || "") + ' ↗</a>';
+  }
+  return html + '</div>';
+}
+
+function contaFiltriAttivi() {
+  var quanti = 0;
+  var menu = ["gf-anno", "gf-sem", "gf-tipo", "gf-esame", "gf-lingua", "gf-frequenza"];
+  for (var i = 0; i < menu.length; i++) {
+    if (document.getElementById(menu[i]).value) {
+      quanti = quanti + 1;
+    }
+  }
+  var caselle = ["gf-consigliati", "gf-non-piano", "gf-altri"];
+  for (var c = 0; c < caselle.length; c++) {
+    if (document.getElementById(caselle[c]).checked) {
+      quanti = quanti + 1;
+    }
+  }
+  return quanti;
+}
+
+function disegnaElencoGuida() {
+  var attivi = contaFiltriAttivi();
+  var testoAttivi = "";
+  if (attivi === 1) {
+    testoAttivi = "(1 attivo)";
+  } else if (attivi > 1) {
+    testoAttivi = "(" + attivi + " attivi)";
+  }
+  document.getElementById("guida-filtri-attivi").textContent = testoAttivi;
+  var conAltri = document.getElementById("gf-altri").checked;
+  var tutti = esamiPerGuida(conAltri);
+  var scelti = [];
+  for (var i = 0; i < tutti.length; i++) {
+    if (passaFiltriGuida(tutti[i])) {
+      scelti.push(tutti[i]);
+    }
+  }
+  // in ordine: anno, semestre, poi obbligatori prima dei gruppi, poi nome
+  for (var a = 0; a < scelti.length; a++) {
+    for (var b = a + 1; b < scelti.length; b++) {
+      if (chiaveOrdineGuida(scelti[b]) < chiaveOrdineGuida(scelti[a])) {
+        var scambio = scelti[a];
+        scelti[a] = scelti[b];
+        scelti[b] = scambio;
+      }
+    }
+  }
+  var html = "";
+  for (var j = 0; j < scelti.length; j++) {
+    html = html + cartaGuida(scelti[j]);
+  }
+  if (scelti.length === 0) {
+    html = '<div class="pannello info">Nessun esame con questi filtri.</div>';
+  }
+  document.getElementById("guida-elenco").innerHTML = html;
+  var testoConta = scelti.length + " esami";
+  if (scelti.length === 1) {
+    testoConta = "1 esame";
+  }
+  document.getElementById("guida-conta").textContent = testoConta + " · tocca un esame per aprire la sua scheda";
+}
+
+function chiaveOrdineGuida(elemento) {
+  var esame = elemento.esame;
+  var sem = esame.sem;
+  if (sem === "annuale") {
+    sem = 0;
+  }
+  var gruppo = "0";
+  if (!elemento.delCorso) {
+    gruppo = "9";
+  } else if (esame.tipo !== "obbligatorio") {
+    gruppo = "1" + esame.tipo;
+  }
+  return esame.anno + "-" + sem + "-" + gruppo + "-" + esame.nome.toLowerCase();
 }
 
 // ------------------------------------------------------------------
