@@ -478,6 +478,9 @@
   .due-menu select { border-width: 2px; }
   .stella-riga { background: none; border: none; cursor: pointer; font-size: 17px; line-height: 1; padding: 2px 0 0; color: #b8bfcc; }
   .stella-riga.accesa { color: inherit; }
+  .nascondi-riga { background: #fff; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; font: inherit; font-size: 11.5px; color: var(--grigio); padding: 3px 7px; margin-top: 2px; white-space: nowrap; }
+  .nascondi-riga:hover { border-color: var(--grigio); color: var(--testo); }
+  .nota-elenco { font-size: 12px; color: var(--grigio); margin-top: 10px; }
   .classe-testa { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 2px solid; }
   .classe-testa b { font-size: 12px; border-radius: 10px; padding: 1px 8px; }
   .scelta-vista { display: flex; background: #f0f2f7; border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 10px; flex-shrink: 0; }
@@ -1078,6 +1081,7 @@
     <textarea id="fi-info" placeholder="Argomenti, aula, modalità, cosa consegnare, con chi..."></textarea>
     <label class="spunta"><input type="checkbox" id="fi-stella"> ⭐ In evidenza nella Home (anche se è lontano)</label>
     <label class="spunta" id="fi-riga-fatto"><input type="checkbox" id="fi-fatto"> Fatto</label>
+    <div class="avviso" id="fi-riga-nascosto">🙈 Non si vede più nell'elenco sotto il calendario. <button class="link-piccolo" onclick="rimettiNellElenco()">Rimettilo nell'elenco</button></div>
     <div class="riquadro" id="fi-telefono"></div>
     <div id="fi-messaggio" style="color:#9a5b00;font-size:13px;margin-top:6px"></div>
   </div>
@@ -3364,6 +3368,43 @@ function vociFuture() {
   return ordinaVoci(lista, false);
 }
 
+// una voce nascosta con il tasto «Nascondi» (se è nascosto l'impegno, anche le sue tappe)
+function voceNascosta(voce) {
+  if (voce.impegno.nascosto) {
+    return true;
+  }
+  if (voce.tappa && voce.tappa.nascosto) {
+    return true;
+  }
+  return false;
+}
+
+// l'ultimo giorno di una voce: la tappa, oppure la fine dell'impegno
+function ultimoGiornoVoce(voce) {
+  if (voce.tappa) {
+    return voce.tappa.data;
+  }
+  return fineImpegno(voce.impegno);
+}
+
+// l'elenco sotto il calendario: ogni cosa resta fino a 2 giorni dopo la sua data,
+// poi resta solo nel calendario; quelle nascoste non ci sono più
+var GIORNI_DOPO_NELL_ELENCO = 2;
+
+function vociElenco() {
+  var tutte = tutteLeVoci(null, true);
+  var lista = [];
+  for (var i = 0; i < tutte.length; i++) {
+    if (voceNascosta(tutte[i])) {
+      continue;
+    }
+    if (giorniDaOggi(ultimoGiornoVoce(tutte[i])) >= -GIORNI_DOPO_NELL_ELENCO) {
+      lista.push(tutte[i]);
+    }
+  }
+  return ordinaVoci(lista, false);
+}
+
 function vociPassate() {
   var tutte = tutteLeVoci(null, true);
   var lista = [];
@@ -3428,7 +3469,15 @@ function titoloImpegno(impegno, conEsame) {
   return titolo;
 }
 
-function rigaImpegno(impegno, conEsame, daEsame) {
+function bottoneNascondi(idImpegno, idTappa) {
+  var tappa = "null";
+  if (idTappa) {
+    tappa = "'" + idTappa + "'";
+  }
+  return '<button class="nascondi-riga" title="Non farlo più vedere nell\'elenco (resta nel calendario)" onclick="event.stopPropagation(); nascondiVoce(\'' + idImpegno + '\', ' + tappa + ')">Nascondi</button>';
+}
+
+function rigaImpegno(impegno, conEsame, daEsame, conNascondi) {
   var t = tipoImpegno(impegno.tipo);
   var data = leggiData(dataRiferimento(impegno));
   var classe = "impegno";
@@ -3459,6 +3508,10 @@ function rigaImpegno(impegno, conEsame, daEsame) {
   if (impegno.stella) {
     stella = '<button class="stella-riga accesa" title="Togli dalla Home" onclick="event.stopPropagation(); cambiaStella(\'' + impegno.id + '\')">⭐</button>';
   }
+  // una cosa fatta non va più nella Home: al posto della stella c'è «Nascondi»
+  if (impegno.fatto && conNascondi) {
+    stella = bottoneNascondi(impegno.id, null);
+  }
   var etichettaData = MESI_CORTI[data.getMonth()];
   if (impegno.dataFine) {
     if (dataRiferimento(impegno) === impegno.dataFine) {
@@ -3475,7 +3528,7 @@ function rigaImpegno(impegno, conEsame, daEsame) {
     '</div>';
 }
 
-function rigaTappa(impegno, tappa, conEsame) {
+function rigaTappa(impegno, tappa, conEsame, conNascondi) {
   var data = leggiData(tappa.data);
   var classe = "impegno";
   if (tappa.fatto) {
@@ -3489,19 +3542,23 @@ function rigaTappa(impegno, tappa, conEsame) {
   if (tappa.fatto) {
     spunta = " checked";
   }
+  var nascondi = "";
+  if (tappa.fatto && conNascondi) {
+    nascondi = bottoneNascondi(impegno.id, tappa.id);
+  }
   return '<div class="' + classe + '" style="border-left-color:' + COLORE_TAPPA + '" onclick="apriImpegno(\'' + impegno.id + '\', null, null, null, false)">' +
     '<div class="impegno-data" style="background:' + CHIARO_TAPPA + ';color:' + COLORE_TAPPA + '"><b>' + data.getDate() + '</b><span>' + MESI_CORTI[data.getMonth()] + '</span></div>' +
     '<div class="impegno-testo"><div class="impegno-titolo">🔸 ' + proteggi(tappa.nome) + '<span> · tappa di ' + proteggi(di) + '</span></div>' +
-    '<div class="impegno-quando">' + testoDataGiorno(tappa.data) + ' · <b>' + testoQuando(tappa.data) + '</b></div></div>' +
+    '<div class="impegno-quando">' + testoDataGiorno(tappa.data) + ' · <b>' + testoQuando(tappa.data) + '</b></div></div>' + nascondi +
     '<input type="checkbox" title="Fatto"' + spunta + ' onclick="event.stopPropagation(); cambiaFattoTappa(\'' + impegno.id + '\', \'' + tappa.id + '\')">' +
     '</div>';
 }
 
-function rigaVoce(voce, conEsame) {
+function rigaVoce(voce, conEsame, conNascondi) {
   if (voce.tappa) {
-    return rigaTappa(voce.impegno, voce.tappa, conEsame);
+    return rigaTappa(voce.impegno, voce.tappa, conEsame, conNascondi);
   }
-  return rigaImpegno(voce.impegno, conEsame, false);
+  return rigaImpegno(voce.impegno, conEsame, false, conNascondi);
 }
 
 function bottoniNuovoImpegno(esameId, data, daEsame) {
@@ -3552,7 +3609,7 @@ function disegnaProssimiPiano() {
   var daFare = [];
   var inEvidenza = [];
   for (var i = 0; i < future.length; i++) {
-    if (voceFatta(future[i])) {
+    if (voceFatta(future[i]) || voceNascosta(future[i])) {
       continue;
     }
     if (daFare.length < 3) {
@@ -3644,11 +3701,16 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     document.getElementById("fi-info").value = impegno.info || "";
     document.getElementById("fi-fatto").checked = impegno.fatto;
     document.getElementById("fi-stella").checked = impegno.stella ? true : false;
+    if (haQualcosaDiNascosto(impegno)) {
+      document.getElementById("fi-riga-nascosto").style.display = "";
+    } else {
+      document.getElementById("fi-riga-nascosto").style.display = "none";
+    }
     document.getElementById("fi-riga-fatto").style.display = "";
     document.getElementById("fi-elimina").style.display = "";
     var tappe = tappeDi(impegno);
     for (var t = 0; t < tappe.length; t++) {
-      tappeInModifica.push({ id: tappe[t].id, data: tappe[t].data, nome: tappe[t].nome, fatto: tappe[t].fatto });
+      tappeInModifica.push({ id: tappe[t].id, data: tappe[t].data, nome: tappe[t].nome, fatto: tappe[t].fatto, nascosto: tappe[t].nascosto ? true : false });
     }
   } else {
     document.getElementById("fi-titolo").textContent = "Nuovo impegno";
@@ -3660,6 +3722,7 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     document.getElementById("fi-info").value = "";
     document.getElementById("fi-fatto").checked = false;
     document.getElementById("fi-stella").checked = false;
+    document.getElementById("fi-riga-nascosto").style.display = "none";
     document.getElementById("fi-riga-fatto").style.display = "none";
     document.getElementById("fi-elimina").style.display = "none";
   }
@@ -3964,6 +4027,46 @@ function cambiaFatto(id) {
   var impegno = trovaImpegno(id);
   impegno.fatto = !impegno.fatto;
   dopoCambioImpegni();
+}
+
+function nascondiVoce(idImpegno, idTappa) {
+  var impegno = trovaImpegno(idImpegno);
+  if (idTappa) {
+    trovaTappa(impegno, idTappa).nascosto = true;
+  } else {
+    impegno.nascosto = true;
+  }
+  dopoCambioImpegni();
+  avviso("Non si vede più nell'elenco: resta nel calendario");
+}
+
+// dalla finestra: l'impegno e le sue tappe tornano nell'elenco
+function rimettiNellElenco() {
+  var impegno = trovaImpegno(impegnoAperto);
+  impegno.nascosto = false;
+  var tappe = tappeDi(impegno);
+  for (var i = 0; i < tappe.length; i++) {
+    tappe[i].nascosto = false;
+  }
+  for (var j = 0; j < tappeInModifica.length; j++) {
+    tappeInModifica[j].nascosto = false;
+  }
+  document.getElementById("fi-riga-nascosto").style.display = "none";
+  dopoCambioImpegni();
+  avviso("Di nuovo nell'elenco");
+}
+
+function haQualcosaDiNascosto(impegno) {
+  if (impegno.nascosto) {
+    return true;
+  }
+  var tappe = tappeDi(impegno);
+  for (var i = 0; i < tappe.length; i++) {
+    if (tappe[i].nascosto) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function cambiaStella(id) {
@@ -4304,9 +4407,8 @@ function disegnaCalendario() {
   html = html + bottoniNuovoImpegno(null, giornoScelto, false) + '</div>';
   document.getElementById("cal-mese").innerHTML = html;
 
-  // prossimi e passati, in una delle due visualizzazioni
-  var future = vociFuture();
-  var passate = vociPassate();
+  // l'elenco (fino a 2 giorni dopo la data), in una delle due visualizzazioni
+  var future = vociElenco();
   var vista = vistaImpegni();
   var classeClassi = "";
   var classeDue = "";
@@ -4319,14 +4421,14 @@ function disegnaCalendario() {
     '<button class="' + classeClassi + '" title="Tutti gli impegni, divisi per classe" onclick="scegliVistaImpegni(\'classi\')">🗂️ Tutto</button>' +
     '<button class="' + classeDue + '" title="Due elenchi: università e vita quotidiana" onclick="scegliVistaImpegni(\'due\')">↔️ Uni / Vita</button></div></div>';
   if (vista === "due") {
-    lato = lato + dueElenchi(future, passate);
+    lato = lato + dueElenchi(future);
   } else {
     if (future.length === 0) {
       lato = lato + '<div class="info">Niente in programma.</div>';
     }
     lato = lato + elencoPerClassi(future);
-    lato = lato + elencoPassati(passate);
   }
+  lato = lato + '<div class="nota-elenco">Le cose restano qui fino a 2 giorni dopo la loro data; nel calendario restano sempre.</div>';
   document.getElementById("cal-prossimi").innerHTML = lato;
   if (vista === "due") {
     mettiLato(latoMostrato, false);
@@ -4361,21 +4463,10 @@ function elencoPerClassi(voci) {
     html = html + '<div class="classe-testa" style="color:' + classe.colore + ';border-color:' + classe.chiaro + '">' +
       '<span>' + classe.icona + ' ' + proteggi(classe.nome) + '</span><b style="background:' + classe.chiaro + '">' + classe.voci.length + '</b></div>';
     for (var j = 0; j < classe.voci.length; j++) {
-      html = html + rigaVoce(classe.voci[j], true);
+      html = html + rigaVoce(classe.voci[j], true, true);
     }
   }
   return html;
-}
-
-function elencoPassati(passate) {
-  if (passate.length === 0) {
-    return "";
-  }
-  var html = '<details class="passati"><summary>Passati (' + passate.length + ')</summary>';
-  for (var p = 0; p < passate.length; p++) {
-    html = html + rigaVoce(passate[p], true);
-  }
-  return html + '</details>';
 }
 
 function vociDelGruppo(voci, gruppo) {
@@ -4389,13 +4480,12 @@ function vociDelGruppo(voci, gruppo) {
 }
 
 // due elenchi uno accanto all'altro, ognuno diviso per classe: se ne vede uno, scorrendo si passa all'altro
-function dueElenchi(future, passate) {
+function dueElenchi(future) {
   var linguette = '<div class="linguette-lati">';
   var pagine = '<div class="due-elenchi" id="due-elenchi" onscroll="dopoScorrimentoLati()">';
   for (var g = 0; g < GRUPPI_IMPEGNO.length; g++) {
     var gruppo = GRUPPI_IMPEGNO[g];
     var suoi = vociDelGruppo(future, gruppo.gruppo);
-    var suoiPassati = vociDelGruppo(passate, gruppo.gruppo);
     var classe = "";
     if (g === latoMostrato) {
       classe = " attiva";
@@ -4407,7 +4497,7 @@ function dueElenchi(future, passate) {
       pagine = pagine + '<div class="info">Niente in programma.</div>';
     }
     pagine = pagine + elencoPerClassi(suoi);
-    pagine = pagine + elencoPassati(suoiPassati) + '</div>';
+    pagine = pagine + '</div>';
   }
   return linguette + '</div>' + pagine + '</div>';
 }
