@@ -473,6 +473,25 @@
   .bottoni-tipi { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .bottone.piccolo { padding: 4px 9px; font-size: 13px; }
   .tipi { display: flex; flex-wrap: wrap; gap: 6px; }
+  .due-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .etichetta-menu { font-size: 12.5px; color: var(--grigio); margin-bottom: 3px; }
+  .due-menu select { border-width: 2px; }
+  .stella-riga { background: none; border: none; cursor: pointer; font-size: 17px; line-height: 1; padding: 2px 0 0; color: #b8bfcc; }
+  .stella-riga.accesa { color: inherit; }
+  .classe-testa { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 2px solid; }
+  .classe-testa b { font-size: 12px; border-radius: 10px; padding: 1px 8px; }
+  .scelta-vista { display: flex; background: #f0f2f7; border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 10px; flex-shrink: 0; }
+  .scelta-vista button { border: none; background: none; border-radius: 8px; padding: 5px 9px; font: inherit; font-size: 12.5px; color: var(--grigio); cursor: pointer; white-space: nowrap; }
+  .scelta-vista button.attiva { background: var(--carta); color: var(--testo); font-weight: 600; box-shadow: 0 1px 3px rgba(30, 40, 70, .12); }
+  .linguette-lati { display: flex; gap: 6px; margin-bottom: 8px; }
+  .linguetta { flex: 1; border: 1px solid var(--linea); background: #fff; border-radius: 10px; padding: 7px 6px; font: inherit; font-size: 13px; font-weight: 600; color: var(--grigio); cursor: pointer; }
+  .linguetta span { font-weight: 400; opacity: .8; }
+  .linguetta.attiva { border-color: var(--blu); background: var(--blu); color: #fff; }
+  .cal-colonne > * { min-width: 0; }
+  .due-elenchi { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .due-elenchi::-webkit-scrollbar { display: none; }
+  .elenco-lato { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 0 1px; }
+  .sottotitolo-home { font-size: 13px; font-weight: 700; color: var(--grigio); margin: 12px 0 6px; }
   .tipo { border: 2px solid var(--linea); background: #fff; border-radius: 20px; padding: 5px 11px; cursor: pointer; font: inherit; font-size: 13.5px; }
   .tipo.scelto { font-weight: 700; }
   .due.due-2 { grid-template-columns: 1fr 1fr; }
@@ -928,7 +947,7 @@
     <h2>📅 Calendario</h2>
     <div class="bottoni-tipi" style="margin-top:0">
       <button class="bottone" onclick="esportaTuttiIcs()" title="Un file con tutti gli impegni da oggi in poi, da aprire con il calendario del telefono o importare in Google Calendar">📲 Esporta nel calendario del telefono</button>
-      <button class="bottone pieno" onclick="apriImpegno(null, null, null, null, false)">+ Nuovo impegno</button>
+      <button class="bottone pieno" onclick="apriImpegno(null, null, '', null, false)">+ Nuovo impegno</button>
     </div>
   </div>
   <div class="legenda" id="cal-legenda"></div>
@@ -1015,10 +1034,19 @@
   </div>
   <div class="finestra-corpo">
     <label>Che cos'è</label>
-    <div class="tipi" id="fi-tipi"></div>
+    <div class="due-menu">
+      <div>
+        <div class="etichetta-menu">🎓 Università</div>
+        <select id="fi-menu-uni" onchange="scegliDaMenu('uni')"></select>
+      </div>
+      <div id="fi-blocco-vita">
+        <div class="etichetta-menu">🗓️ Impegni</div>
+        <select id="fi-menu-vita" onchange="scegliDaMenu('vita')"></select>
+      </div>
+    </div>
     <div id="fi-riga-nome">
       <label for="fi-nome">Come lo chiami?</label>
-      <input type="text" id="fi-nome" placeholder="Es. No lezione, Sciopero, Visita all'ISTAT" maxlength="60">
+      <input type="text" id="fi-nome" placeholder="Es. No lezione, Sciopero, Visita all'ISTAT, Matrimonio" maxlength="60">
       <div class="bottoni-tipi" id="fi-nomi-usati"></div>
     </div>
     <div id="fi-riga-esame">
@@ -1048,6 +1076,7 @@
     </div>
     <label for="fi-info">Informazioni</label>
     <textarea id="fi-info" placeholder="Argomenti, aula, modalità, cosa consegnare, con chi..."></textarea>
+    <label class="spunta"><input type="checkbox" id="fi-stella"> ⭐ In evidenza nella Home (anche se è lontano)</label>
     <label class="spunta" id="fi-riga-fatto"><input type="checkbox" id="fi-fatto"> Fatto</label>
     <div class="riquadro" id="fi-telefono"></div>
     <div id="fi-messaggio" style="color:#9a5b00;font-size:13px;margin-top:6px"></div>
@@ -2992,13 +3021,70 @@ function scollega() {
 // dataFine c'è solo per gli impegni che durano più giorni, e solo loro hanno le tappe.
 // ------------------------------------------------------------------
 var TIPI_IMPEGNO = [
-  { tipo: "esame", nome: "Esame", icona: "🎓", colore: "#822433", chiaro: "#f6e9eb", data: "Data dell'esame", pdfColore: [130, 36, 51], pdfChiaro: [246, 233, 235] },
-  { tipo: "esonero", nome: "Esonero", icona: "📝", colore: "#c2410c", chiaro: "#fdeee3", data: "Data dell'esonero", pdfColore: [194, 65, 12], pdfChiaro: [253, 238, 227] },
-  { tipo: "classwork", nome: "Classwork", icona: "✏️", colore: "#0f766e", chiaro: "#e1f4f1", data: "Data del classwork", pdfColore: [15, 118, 110], pdfChiaro: [225, 244, 241] },
-  { tipo: "progetto", nome: "Progetto", icona: "💻", colore: "#a21caf", chiaro: "#f8e8fa", data: "Scadenza del progetto", pdfColore: [162, 28, 175], pdfChiaro: [248, 232, 250] },
-  { tipo: "presentazione", nome: "Presentazione", icona: "🎤", colore: "#a16207", chiaro: "#fdf3d7", data: "Data della presentazione", pdfColore: [161, 98, 7], pdfChiaro: [253, 243, 215] },
-  { tipo: "altro", nome: "Altro", icona: "📌", colore: "#475569", chiaro: "#eef0f4", data: "Data", pdfColore: [71, 85, 105], pdfChiaro: [238, 240, 244] }
+  { tipo: "esame", gruppo: "uni", nome: "Esame", icona: "🎓", colore: "#822433", chiaro: "#f6e9eb", data: "Data dell'esame", pdfColore: [130, 36, 51], pdfChiaro: [246, 233, 235] },
+  { tipo: "esonero", gruppo: "uni", nome: "Esonero", icona: "📝", colore: "#c2410c", chiaro: "#fdeee3", data: "Data dell'esonero", pdfColore: [194, 65, 12], pdfChiaro: [253, 238, 227] },
+  { tipo: "classwork", gruppo: "uni", nome: "Classwork", icona: "✏️", colore: "#0f766e", chiaro: "#e1f4f1", data: "Data del classwork", pdfColore: [15, 118, 110], pdfChiaro: [225, 244, 241] },
+  { tipo: "progetto", gruppo: "uni", nome: "Progetto", icona: "💻", colore: "#a21caf", chiaro: "#f8e8fa", data: "Scadenza del progetto", pdfColore: [162, 28, 175], pdfChiaro: [248, 232, 250] },
+  { tipo: "presentazione", gruppo: "uni", nome: "Presentazione", icona: "🎤", colore: "#a16207", chiaro: "#fdf3d7", data: "Data della presentazione", pdfColore: [161, 98, 7], pdfChiaro: [253, 243, 215] },
+  { tipo: "altro", gruppo: "uni", nome: "Altro", icona: "📌", colore: "#475569", chiaro: "#eef0f4", data: "Data", pdfColore: [71, 85, 105], pdfChiaro: [238, 240, 244] },
+  // la vita di tutti i giorni (il colore chiaro lo calcola schiarisciColore)
+  { tipo: "pullman", gruppo: "vita", nome: "Pullman", icona: "🚌", colore: "#2563eb", data: "Data" },
+  { tipo: "treno", gruppo: "vita", nome: "Treno", icona: "🚆", colore: "#1e40af", data: "Data" },
+  { tipo: "viaggio", gruppo: "vita", nome: "Viaggio", icona: "✈️", colore: "#0891b2", data: "Partenza" },
+  { tipo: "visita", gruppo: "vita", nome: "Visita medica", icona: "🩺", colore: "#059669", data: "Data della visita" },
+  { tipo: "dentista", gruppo: "vita", nome: "Dentista", icona: "🦷", colore: "#0d9488", data: "Data" },
+  { tipo: "colazione", gruppo: "vita", nome: "Colazione", icona: "🥐", colore: "#d97706", data: "Data" },
+  { tipo: "pranzo", gruppo: "vita", nome: "Pranzo", icona: "🍝", colore: "#65a30d", data: "Data" },
+  { tipo: "cena", gruppo: "vita", nome: "Cena", icona: "🍽️", colore: "#b45309", data: "Data" },
+  { tipo: "aperitivo", gruppo: "vita", nome: "Aperitivo", icona: "🍹", colore: "#db2777", data: "Data" },
+  { tipo: "uscita", gruppo: "vita", nome: "Uscita", icona: "🎉", colore: "#7c3aed", data: "Data" },
+  { tipo: "compleanno", gruppo: "vita", nome: "Compleanno", icona: "🎂", colore: "#c026d3", data: "Data" },
+  { tipo: "pacco", gruppo: "vita", nome: "Consegna pacco", icona: "📦", colore: "#92400e", data: "Data della consegna" },
+  { tipo: "palestra", gruppo: "vita", nome: "Palestra / sport", icona: "🏋️", colore: "#4d7c0f", data: "Data" },
+  { tipo: "lavoro", gruppo: "vita", nome: "Lavoro", icona: "💼", colore: "#334155", data: "Data" },
+  { tipo: "spesa", gruppo: "vita", nome: "Spesa", icona: "🛒", colore: "#16a34a", data: "Data" },
+  { tipo: "pagamento", gruppo: "vita", nome: "Pagamento / bolletta", icona: "💶", colore: "#ca8a04", data: "Scadenza" },
+  { tipo: "parrucchiere", gruppo: "vita", nome: "Parrucchiere", icona: "✂️", colore: "#9d174d", data: "Data" },
+  { tipo: "appuntamento", gruppo: "vita", nome: "Appuntamento", icona: "🤝", colore: "#4f46e5", data: "Data" },
+  { tipo: "altro-vita", gruppo: "vita", nome: "Altro", icona: "📌", colore: "#64748b", data: "Data" }
 ];
+var GRUPPI_IMPEGNO = [
+  { gruppo: "uni", nome: "Università", icona: "🎓" },
+  { gruppo: "vita", nome: "Vita quotidiana", icona: "🗓️" }
+];
+
+// un colore mescolato col bianco: "quanto" è la parte di bianco (0–1)
+function schiarisciColore(colore, quanto) {
+  var rosso = parseInt(colore.substring(1, 3), 16);
+  var verde = parseInt(colore.substring(3, 5), 16);
+  var blu = parseInt(colore.substring(5, 7), 16);
+  rosso = Math.round(rosso + (255 - rosso) * quanto);
+  verde = Math.round(verde + (255 - verde) * quanto);
+  blu = Math.round(blu + (255 - blu) * quanto);
+  return [rosso, verde, blu];
+}
+
+function coloreInTesto(rgb) {
+  var testo = "#";
+  for (var i = 0; i < 3; i++) {
+    var parte = rgb[i].toString(16);
+    if (parte.length < 2) {
+      parte = "0" + parte;
+    }
+    testo = testo + parte;
+  }
+  return testo;
+}
+
+// i tipi della vita quotidiana hanno solo il colore pieno: il resto si calcola
+for (var nt = 0; nt < TIPI_IMPEGNO.length; nt++) {
+  if (!TIPI_IMPEGNO[nt].chiaro) {
+    var chiaroRgb = schiarisciColore(TIPI_IMPEGNO[nt].colore, 0.88);
+    TIPI_IMPEGNO[nt].chiaro = coloreInTesto(chiaroRgb);
+    TIPI_IMPEGNO[nt].pdfColore = schiarisciColore(TIPI_IMPEGNO[nt].colore, 0);
+    TIPI_IMPEGNO[nt].pdfChiaro = chiaroRgb;
+  }
+}
 var COLORE_TAPPA = "#ea580c";
 var CHIARO_TAPPA = "#fff1e6";
 var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -3009,6 +3095,7 @@ var impegnoAperto = null;
 var impegnoDaEsame = false;
 var esameFisso = "";
 var tipoScelto = "esame";
+var latoMostrato = 0;
 var eliminaArmato = false;
 var tappeInModifica = [];
 var meseMostrato = null;
@@ -3023,12 +3110,32 @@ function tipoImpegno(tipo) {
   return TIPI_IMPEGNO[0];
 }
 
+// "altro" (università) e "altro-vita": il nome lo scrive l'utente
+function eAltro(tipo) {
+  return tipo === "altro" || tipo === "altro-vita";
+}
+
+function gruppoDelTipo(tipo) {
+  return tipoImpegno(tipo).gruppo;
+}
+
 // il nome da mostrare: quello scritto dall'utente per "altro", altrimenti il tipo
 function nomeImpegno(impegno) {
-  if (impegno.tipo === "altro" && impegno.titolo) {
+  if (eAltro(impegno.tipo) && impegno.titolo) {
     return impegno.titolo;
   }
   return tipoImpegno(impegno.tipo).nome;
+}
+
+// la classe di un impegno: il suo tipo, oppure il nome scritto per "altro"
+// (così tutti gli «Sciopero» finiscono insieme nella classe «Sciopero»)
+function classeDi(impegno) {
+  var t = tipoImpegno(impegno.tipo);
+  var chiave = t.tipo;
+  if (eAltro(impegno.tipo) && impegno.titolo) {
+    chiave = t.tipo + ":" + impegno.titolo.trim().toLowerCase();
+  }
+  return { chiave: chiave, nome: nomeImpegno(impegno), icona: t.icona, colore: t.colore, chiaro: t.chiaro, gruppo: t.gruppo };
 }
 
 // ---------- date ----------
@@ -3348,6 +3455,10 @@ function rigaImpegno(impegno, conEsame, daEsame) {
   if (impegno.fatto) {
     spunta = " checked";
   }
+  var stella = '<button class="stella-riga" title="Mostralo nella Home" onclick="event.stopPropagation(); cambiaStella(\'' + impegno.id + '\')">☆</button>';
+  if (impegno.stella) {
+    stella = '<button class="stella-riga accesa" title="Togli dalla Home" onclick="event.stopPropagation(); cambiaStella(\'' + impegno.id + '\')">⭐</button>';
+  }
   var etichettaData = MESI_CORTI[data.getMonth()];
   if (impegno.dataFine) {
     if (dataRiferimento(impegno) === impegno.dataFine) {
@@ -3359,7 +3470,7 @@ function rigaImpegno(impegno, conEsame, daEsame) {
   return '<div class="' + classe + '" style="border-left-color:' + t.colore + '" onclick="apriImpegno(\'' + impegno.id + '\', null, null, null, ' + daEsame + ')">' +
     '<div class="impegno-data" style="background:' + t.chiaro + ';color:' + t.colore + '"><b>' + data.getDate() + '</b><span>' + etichettaData + '</span></div>' +
     '<div class="impegno-testo"><div class="impegno-titolo">' + titoloImpegno(impegno, conEsame) + '</div>' +
-    '<div class="impegno-quando">' + quandoImpegno(impegno) + '</div>' + info + tappe + '</div>' +
+    '<div class="impegno-quando">' + quandoImpegno(impegno) + '</div>' + info + tappe + '</div>' + stella +
     '<input type="checkbox" title="Fatto"' + spunta + ' onclick="event.stopPropagation(); cambiaFatto(\'' + impegno.id + '\')">' +
     '</div>';
 }
@@ -3402,9 +3513,16 @@ function bottoniNuovoImpegno(esameId, data, daEsame) {
   if (data) {
     giorno = "'" + data + "'";
   }
+  // nel calendario un bottone solo: il tipo si sceglie nella finestra
+  if (!daEsame) {
+    return '<div class="bottoni-tipi"><button class="bottone piccolo" onclick="apriImpegno(null, null, \'\', ' + giorno + ', false)">+ Aggiungi in questo giorno</button></div>';
+  }
   var html = '<div class="bottoni-tipi">';
   for (var i = 0; i < TIPI_IMPEGNO.length; i++) {
     var t = TIPI_IMPEGNO[i];
+    if (t.gruppo !== "uni") {
+      continue;
+    }
     var nome = t.nome;
     if (t.tipo === "altro") {
       nome = "Altro (scrivi tu)";
@@ -3432,9 +3550,16 @@ function disegnaDiarioEsame(id) {
 function disegnaProssimiPiano() {
   var future = vociFuture();
   var daFare = [];
+  var inEvidenza = [];
   for (var i = 0; i < future.length; i++) {
-    if (!voceFatta(future[i]) && daFare.length < 3) {
+    if (voceFatta(future[i])) {
+      continue;
+    }
+    if (daFare.length < 3) {
       daFare.push(future[i]);
+    } else if (!future[i].tappa && future[i].impegno.stella) {
+      // con la stella si vede anche se è più lontano dei primi tre
+      inEvidenza.push(future[i]);
     }
   }
   var html = '<div class="riga-titolo"><h2>📅 Prossimi impegni</h2><button class="link-piccolo" onclick="mostraVista(\'calendario\')">Apri il calendario</button></div>';
@@ -3443,6 +3568,12 @@ function disegnaProssimiPiano() {
   }
   for (var j = 0; j < daFare.length; j++) {
     html = html + rigaVoce(daFare[j], true);
+  }
+  if (inEvidenza.length > 0) {
+    html = html + '<div class="sottotitolo-home">⭐ In evidenza</div>';
+    for (var k = 0; k < inEvidenza.length; k++) {
+      html = html + rigaVoce(inEvidenza[k], true);
+    }
   }
   document.getElementById("prossimi-piano").innerHTML = html;
 }
@@ -3458,7 +3589,8 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     esameId = impegno.esame;
     tipo = impegno.tipo;
   }
-  if (!tipo) {
+  // null = esame; "" = ancora da scegliere nei due menu
+  if (tipo === null || tipo === undefined) {
     tipo = "esame";
   }
   if (!esameId) {
@@ -3498,7 +3630,7 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     document.getElementById("fi-sotto").textContent = nomeEsameDaId(esameId);
   } else {
     document.getElementById("fi-riga-esame").style.display = "";
-    document.getElementById("fi-sotto").textContent = "Esame, esonero, classwork, progetto, presentazione o quello che vuoi tu";
+    document.getElementById("fi-sotto").textContent = "Una cosa dell'università o della vita di tutti i giorni";
   }
 
   tappeInModifica = [];
@@ -3511,6 +3643,7 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     document.getElementById("fi-ora").value = impegno.ora || "";
     document.getElementById("fi-info").value = impegno.info || "";
     document.getElementById("fi-fatto").checked = impegno.fatto;
+    document.getElementById("fi-stella").checked = impegno.stella ? true : false;
     document.getElementById("fi-riga-fatto").style.display = "";
     document.getElementById("fi-elimina").style.display = "";
     var tappe = tappeDi(impegno);
@@ -3526,6 +3659,7 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
     document.getElementById("fi-ora").value = "";
     document.getElementById("fi-info").value = "";
     document.getElementById("fi-fatto").checked = false;
+    document.getElementById("fi-stella").checked = false;
     document.getElementById("fi-riga-fatto").style.display = "none";
     document.getElementById("fi-elimina").style.display = "none";
   }
@@ -3538,12 +3672,12 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
   document.getElementById("finestra-impegno").showModal();
 }
 
-// i nomi già usati per "altro", per sceglierli con un tocco
+// i nomi già usati per "altro" (dello stesso gruppo), per sceglierli con un tocco
 function nomiUsati() {
   var lista = [];
   for (var i = 0; i < dati.impegni.length; i++) {
     var titolo = dati.impegni[i].titolo;
-    if (dati.impegni[i].tipo === "altro" && titolo && lista.indexOf(titolo) < 0) {
+    if (dati.impegni[i].tipo === tipoScelto && eAltro(tipoScelto) && titolo && lista.indexOf(titolo) < 0) {
       lista.push(titolo);
     }
   }
@@ -3554,26 +3688,68 @@ function usaNome(posizione) {
   document.getElementById("fi-nome").value = nomiUsati()[posizione];
 }
 
+// due menu a tendina: uno per l'università, uno per la vita di tutti i giorni
 function disegnaTipi() {
-  var html = "";
-  for (var i = 0; i < TIPI_IMPEGNO.length; i++) {
-    var t = TIPI_IMPEGNO[i];
-    var stile = "";
-    var classe = "tipo";
-    if (t.tipo === tipoScelto) {
-      classe = classe + " scelto";
-      stile = ' style="border-color:' + t.colore + ';background:' + t.chiaro + ';color:' + t.colore + '"';
-    }
-    var nome = t.nome;
-    if (t.tipo === "altro") {
-      nome = "Altro (scrivi tu)";
-    }
-    html = html + '<button class="' + classe + '"' + stile + ' onclick="scegliTipo(\'' + t.tipo + '\')">' + t.icona + ' ' + nome + '</button>';
+  var scelto = null;
+  if (tipoScelto) {
+    scelto = tipoImpegno(tipoScelto);
   }
-  document.getElementById("fi-tipi").innerHTML = html;
+  for (var g = 0; g < GRUPPI_IMPEGNO.length; g++) {
+    var gruppo = GRUPPI_IMPEGNO[g].gruppo;
+    var opzioni = '<option value="">— scegli —</option>';
+    for (var i = 0; i < TIPI_IMPEGNO.length; i++) {
+      var t = TIPI_IMPEGNO[i];
+      if (t.gruppo !== gruppo) {
+        continue;
+      }
+      var nome = t.nome;
+      if (eAltro(t.tipo)) {
+        nome = "Altro (scrivi tu)";
+      }
+      var selezionato = "";
+      if (scelto && t.tipo === scelto.tipo) {
+        selezionato = " selected";
+      }
+      opzioni = opzioni + '<option value="' + t.tipo + '"' + selezionato + '>' + t.icona + ' ' + nome + '</option>';
+    }
+    var menu = document.getElementById("fi-menu-" + gruppo);
+    menu.innerHTML = opzioni;
+    // il menu con la scelta si colora come il tipo
+    if (scelto && scelto.gruppo === gruppo) {
+      menu.style.borderColor = scelto.colore;
+      menu.style.background = scelto.chiaro;
+      menu.style.color = scelto.colore;
+      menu.style.fontWeight = "700";
+    } else {
+      menu.style.borderColor = "";
+      menu.style.background = "";
+      menu.style.color = "";
+      menu.style.fontWeight = "";
+    }
+  }
+  // il suggerimento nelle informazioni cambia tra università e vita
+  var suggerimento = "Argomenti, aula, modalità, cosa consegnare, con chi...";
+  if (scelto && scelto.gruppo === "vita") {
+    suggerimento = "Dove, con chi, a che ora partire, cosa portare...";
+  }
+  document.getElementById("fi-info").placeholder = suggerimento;
+  // dal diario di un esame si sceglie solo tra le cose dell'università
+  if (impegnoDaEsame) {
+    document.getElementById("fi-blocco-vita").style.display = "none";
+  } else {
+    document.getElementById("fi-blocco-vita").style.display = "";
+  }
+  // l'esame c'entra solo con le cose dell'università
+  if (!impegnoDaEsame) {
+    if (scelto && scelto.gruppo === "vita") {
+      document.getElementById("fi-riga-esame").style.display = "none";
+    } else {
+      document.getElementById("fi-riga-esame").style.display = "";
+    }
+  }
 
   // il nome si scrive solo per "altro"
-  if (tipoScelto === "altro") {
+  if (eAltro(tipoScelto)) {
     document.getElementById("fi-riga-nome").style.display = "";
     var usati = nomiUsati();
     var bottoni = "";
@@ -3592,6 +3768,15 @@ function scegliTipo(tipo) {
   disegnaTipi();
 }
 
+// scegliendo da un menu, l'altro torna su «— scegli —»
+function scegliDaMenu(gruppo) {
+  var valore = document.getElementById("fi-menu-" + gruppo).value;
+  if (valore === "" && tipoScelto && gruppoDelTipo(tipoScelto) !== gruppo) {
+    return;
+  }
+  scegliTipo(valore);
+}
+
 // un giorno solo: data e ora; più giorni: inizio, fine e tappe
 function aggiornaDurata() {
   var piuGiorni = document.getElementById("fi-piu-giorni").checked;
@@ -3601,7 +3786,11 @@ function aggiornaDurata() {
     document.getElementById("fi-riga-fine").style.display = "";
     document.getElementById("fi-tappe-riquadro").style.display = "";
   } else {
-    document.getElementById("fi-etichetta-data").textContent = tipoImpegno(tipoScelto).data;
+    var etichetta = "Data";
+    if (tipoScelto) {
+      etichetta = tipoImpegno(tipoScelto).data;
+    }
+    document.getElementById("fi-etichetta-data").textContent = etichetta;
     document.getElementById("fi-riga-ora").style.display = "";
     document.getElementById("fi-riga-fine").style.display = "none";
     document.getElementById("fi-tappe-riquadro").style.display = "none";
@@ -3674,7 +3863,14 @@ function salvaImpegno() {
   var data = document.getElementById("fi-data").value;
   var piuGiorni = document.getElementById("fi-piu-giorni").checked;
   var fine = document.getElementById("fi-fine").value;
-  if (tipoScelto === "altro" && titolo === "") {
+  if (!tipoScelto) {
+    messaggio.textContent = "Scegli che cos'è da uno dei due menu (Università o Impegni).";
+    return;
+  }
+  if (gruppoDelTipo(tipoScelto) === "vita") {
+    esame = "";
+  }
+  if (eAltro(tipoScelto) && titolo === "") {
     messaggio.textContent = "Scrivi come lo chiami (per esempio «No lezione»).";
     return;
   }
@@ -3721,9 +3917,10 @@ function salvaImpegno() {
   impegno.esame = esame;
   impegno.tipo = tipoScelto;
   impegno.titolo = "";
-  if (tipoScelto === "altro") {
+  if (eAltro(tipoScelto)) {
     impegno.titolo = titolo;
   }
+  impegno.stella = document.getElementById("fi-stella").checked;
   impegno.data = data;
   impegno.dataFine = "";
   impegno.ora = document.getElementById("fi-ora").value;
@@ -3767,6 +3964,15 @@ function cambiaFatto(id) {
   var impegno = trovaImpegno(id);
   impegno.fatto = !impegno.fatto;
   dopoCambioImpegni();
+}
+
+function cambiaStella(id) {
+  var impegno = trovaImpegno(id);
+  impegno.stella = !impegno.stella;
+  dopoCambioImpegni();
+  if (impegno.stella) {
+    avviso("⭐ Lo vedrai nella Home finché non è passato");
+  }
 }
 
 function cambiaFattoTappa(idImpegno, idTappa) {
@@ -4002,7 +4208,7 @@ function chipVoce(voce, giorno) {
     colore = t.colore;
     chiaro = t.chiaro;
     icona = t.icona;
-    if (voce.impegno.tipo === "altro" || !voce.impegno.esame) {
+    if (eAltro(voce.impegno.tipo) || !voce.impegno.esame) {
       testo = nomeImpegno(voce.impegno);
     } else {
       testo = nomeEsameDaId(voce.impegno.esame);
@@ -4028,12 +4234,21 @@ function disegnaCalendario() {
     giornoScelto = oggiInTesto();
   }
 
-  // legenda dei tipi
+  // legenda: le classi che ci sono davvero
+  var classi = classiPresenti(tutteLeVoci(null, false));
   var legenda = "";
-  for (var t = 0; t < TIPI_IMPEGNO.length; t++) {
-    legenda = legenda + '<span><i class="pallino" style="background:' + TIPI_IMPEGNO[t].colore + '"></i> ' + TIPI_IMPEGNO[t].icona + ' ' + TIPI_IMPEGNO[t].nome + '</span>';
+  var ciSonoTappe = false;
+  for (var t = 0; t < classi.length; t++) {
+    legenda = legenda + '<span><i class="pallino" style="background:' + classi[t].colore + '"></i> ' + classi[t].icona + ' ' + proteggi(classi[t].nome) + '</span>';
   }
-  legenda = legenda + '<span><i class="pallino" style="background:' + COLORE_TAPPA + '"></i> 🔸 Tappa</span>';
+  for (var ti = 0; ti < dati.impegni.length; ti++) {
+    if (tappeDi(dati.impegni[ti]).length > 0) {
+      ciSonoTappe = true;
+    }
+  }
+  if (ciSonoTappe) {
+    legenda = legenda + '<span><i class="pallino" style="background:' + COLORE_TAPPA + '"></i> 🔸 Tappa</span>';
+  }
   document.getElementById("cal-legenda").innerHTML = legenda;
 
   var anno = meseMostrato.getFullYear();
@@ -4089,24 +4304,168 @@ function disegnaCalendario() {
   html = html + bottoniNuovoImpegno(null, giornoScelto, false) + '</div>';
   document.getElementById("cal-mese").innerHTML = html;
 
-  // prossimi e passati
+  // prossimi e passati, in una delle due visualizzazioni
   var future = vociFuture();
-  var lato = '<h2>Prossimi</h2>';
-  if (future.length === 0) {
-    lato = lato + '<div class="info">Niente in programma.</div>';
-  }
-  for (var f = 0; f < future.length; f++) {
-    lato = lato + rigaVoce(future[f], true);
-  }
   var passate = vociPassate();
-  if (passate.length > 0) {
-    lato = lato + '<details class="passati"><summary>Passati (' + passate.length + ')</summary>';
-    for (var p = 0; p < passate.length; p++) {
-      lato = lato + rigaVoce(passate[p], true);
+  var vista = vistaImpegni();
+  var classeClassi = "";
+  var classeDue = "";
+  if (vista === "due") {
+    classeDue = " attiva";
+  } else {
+    classeClassi = " attiva";
+  }
+  var lato = '<div class="riga-titolo"><h2>Prossimi</h2><div class="scelta-vista">' +
+    '<button class="' + classeClassi + '" title="In ordine di data, divisi per classe" onclick="scegliVistaImpegni(\'classi\')">🗂️ Classi</button>' +
+    '<button class="' + classeDue + '" title="Due elenchi: università e vita quotidiana" onclick="scegliVistaImpegni(\'due\')">↔️ Uni / Vita</button></div></div>';
+  if (vista === "due") {
+    lato = lato + dueElenchi(future, passate);
+  } else {
+    if (future.length === 0) {
+      lato = lato + '<div class="info">Niente in programma.</div>';
     }
-    lato = lato + '</details>';
+    lato = lato + elencoPerClassi(future);
+    lato = lato + elencoPassati(passate);
   }
   document.getElementById("cal-prossimi").innerHTML = lato;
+  if (vista === "due") {
+    mettiLato(latoMostrato, false);
+  }
+}
+
+// ---------- classi e visualizzazioni dell'elenco ----------
+// le classi delle voci, nell'ordine in cui compaiono (le voci sono già in ordine di data)
+function classiPresenti(voci) {
+  var classi = [];
+  var chiavi = [];
+  for (var i = 0; i < voci.length; i++) {
+    var classe = classeDi(voci[i].impegno);
+    var posto = chiavi.indexOf(classe.chiave);
+    if (posto < 0) {
+      classe.voci = [];
+      classi.push(classe);
+      chiavi.push(classe.chiave);
+      posto = classi.length - 1;
+    }
+    classi[posto].voci.push(voci[i]);
+  }
+  return classi;
+}
+
+// in ordine di data, divisi per classe: prima la classe con la cosa più vicina
+function elencoPerClassi(voci) {
+  var classi = classiPresenti(voci);
+  var html = "";
+  for (var i = 0; i < classi.length; i++) {
+    var classe = classi[i];
+    html = html + '<div class="classe-testa" style="color:' + classe.colore + ';border-color:' + classe.chiaro + '">' +
+      '<span>' + classe.icona + ' ' + proteggi(classe.nome) + '</span><b style="background:' + classe.chiaro + '">' + classe.voci.length + '</b></div>';
+    for (var j = 0; j < classe.voci.length; j++) {
+      html = html + rigaVoce(classe.voci[j], true);
+    }
+  }
+  return html;
+}
+
+function elencoPassati(passate) {
+  if (passate.length === 0) {
+    return "";
+  }
+  var html = '<details class="passati"><summary>Passati (' + passate.length + ')</summary>';
+  for (var p = 0; p < passate.length; p++) {
+    html = html + rigaVoce(passate[p], true);
+  }
+  return html + '</details>';
+}
+
+function vociDelGruppo(voci, gruppo) {
+  var lista = [];
+  for (var i = 0; i < voci.length; i++) {
+    if (gruppoDelTipo(voci[i].impegno.tipo) === gruppo) {
+      lista.push(voci[i]);
+    }
+  }
+  return lista;
+}
+
+// due elenchi uno accanto all'altro: se ne vede uno, scorrendo si passa all'altro
+function dueElenchi(future, passate) {
+  var linguette = '<div class="linguette-lati">';
+  var pagine = '<div class="due-elenchi" id="due-elenchi" onscroll="dopoScorrimentoLati()">';
+  for (var g = 0; g < GRUPPI_IMPEGNO.length; g++) {
+    var gruppo = GRUPPI_IMPEGNO[g];
+    var suoi = vociDelGruppo(future, gruppo.gruppo);
+    var suoiPassati = vociDelGruppo(passate, gruppo.gruppo);
+    var classe = "";
+    if (g === latoMostrato) {
+      classe = " attiva";
+    }
+    linguette = linguette + '<button class="linguetta' + classe + '" id="linguetta-' + g + '" onclick="mettiLato(' + g + ', true)">' +
+      gruppo.icona + ' ' + gruppo.nome + ' <span>' + suoi.length + '</span></button>';
+    pagine = pagine + '<div class="elenco-lato">';
+    if (suoi.length === 0) {
+      pagine = pagine + '<div class="info">Niente in programma.</div>';
+    }
+    for (var i = 0; i < suoi.length; i++) {
+      pagine = pagine + rigaVoce(suoi[i], true);
+    }
+    pagine = pagine + elencoPassati(suoiPassati) + '</div>';
+  }
+  return linguette + '</div>' + pagine + '</div>';
+}
+
+function vistaImpegni() {
+  var vista = localStorage.getItem("universita_vista_impegni");
+  if (vista === "due") {
+    return "due";
+  }
+  return "classi";
+}
+
+function scegliVistaImpegni(vista) {
+  localStorage.setItem("universita_vista_impegni", vista);
+  disegnaCalendario();
+}
+
+// porta in vista l'elenco numero "lato" (0 università, 1 vita)
+function mettiLato(lato, conAnimazione) {
+  latoMostrato = lato;
+  var contenitore = document.getElementById("due-elenchi");
+  if (!contenitore) {
+    return;
+  }
+  var comportamento = "auto";
+  if (conAnimazione) {
+    comportamento = "smooth";
+  }
+  contenitore.scrollTo({ left: lato * contenitore.clientWidth, behavior: comportamento });
+  segnaLinguetta(lato);
+}
+
+function segnaLinguetta(lato) {
+  for (var g = 0; g < GRUPPI_IMPEGNO.length; g++) {
+    var linguetta = document.getElementById("linguetta-" + g);
+    if (!linguetta) {
+      continue;
+    }
+    if (g === lato) {
+      linguetta.classList.add("attiva");
+    } else {
+      linguetta.classList.remove("attiva");
+    }
+  }
+}
+
+function dopoScorrimentoLati() {
+  var contenitore = document.getElementById("due-elenchi");
+  if (!contenitore || contenitore.clientWidth === 0) {
+    return;
+  }
+  var lato = Math.round(contenitore.scrollLeft / contenitore.clientWidth);
+  if (lato !== latoMostrato) {
+    latoMostrato = lato;
+    segnaLinguetta(lato);
+  }
 }
 
 // colori e icona della prossima scadenza di un esame (carte del piano e PDF)
