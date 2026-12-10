@@ -918,18 +918,19 @@
   <div class="riga-testata">
     <div class="titolo-app">
       <h1>La mia università</h1>
-      <div class="sottotitolo"><span id="sottotitolo"></span> · <button class="link-piccolo" onclick="mostraSceltaCorso(true)">cambia corso</button></div>
+      <div class="sottotitolo"><span id="sottotitolo"></span></div>
     </div>
     <div class="menu-contenitore" id="menu-contenitore">
       <button class="bottone bottone-menu" id="bottone-menu" onclick="apriChiudiMenu()" aria-haspopup="true" aria-expanded="false">☰ Menu<i class="pallino-sync" id="pallino-sync"></i></button>
       <div class="menu" id="menu">
         <button id="bottone-sync" onclick="dalMenu('account')">👤 Accedi o registrati</button>
-        <button onclick="dalMenu('guida')">📖 Guida agli esami</button>
-        <button onclick="dalMenu('giro')">🧭 Rifai il giro dell'app</button>
-        <button onclick="dalMenu('materia')">➕ Aggiungi una materia</button>
-        <button onclick="dalMenu('pdf')">📄 Scarica PDF</button>
+        <button onclick="dalMenu('corso')">🎓 Cambia corso</button>
+        <button onclick="dalMenu('pdf')">📄 Piano di studi in PDF</button>
+        <button onclick="dalMenu('giro')">🧭 Tutorial dell'app</button>
+        <button onclick="dalMenu('condividi')">📤 Condividi l'app</button>
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
         <button onclick="dalMenu('ripristina')">📂 Ripristina copia</button>
+        <button onclick="dalMenu('privacy')">🔒 Privacy e condizioni</button>
       </div>
       <input type="file" id="file-copia" accept=".json" style="display:none" onchange="ripristinaCopia(this)">
     </div>
@@ -3106,12 +3107,35 @@ function chiudiMenu() {
   document.getElementById("bottone-menu").setAttribute("aria-expanded", "false");
 }
 
+// manda il link dell'app agli amici: la condivisione del telefono, oppure il link copiato
+async function condividiApp() {
+  var indirizzo = "https://giovannimauroaltera.github.io/piano-di-studi/";
+  var testoInvito = "Guarda «La mia università»: piano di studi, voti, calendario, orario e guida agli esami, gratis.";
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "La mia università", text: testoInvito, url: indirizzo });
+    } catch (errore) {
+      // chiusa senza condividere: va bene così
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(testoInvito + " " + indirizzo);
+    avviso("Link copiato: incollalo dove vuoi");
+  } catch (errore) {
+    window.prompt("Copia il link dell'app:", indirizzo);
+  }
+}
+
 function dalMenu(cosa) {
   chiudiMenu();
   if (cosa === "account") { apriAccount(); }
   if (cosa === "materia") { apriNuovaMateria(); }
   if (cosa === "guida") { mostraVista("guida"); }
   if (cosa === "giro") { iniziaGiro(); }
+  if (cosa === "corso") { mostraSceltaCorso(true); }
+  if (cosa === "condividi") { condividiApp(); }
+  if (cosa === "privacy") { window.open("privacy.html", "_blank", "noopener"); }
   if (cosa === "pdf") { scaricaPdf(); }
   if (cosa === "salva") { salvaCopia(); }
   if (cosa === "ripristina") { document.getElementById("file-copia").click(); }
@@ -5739,7 +5763,7 @@ var PASSI_GIRO = [
   { vista: "statistiche", tasto: function () { return tastoSezione("statistiche"); },
     frase: "Nelle **Statistiche** ci sono la media e i grafici dei voti, il **voto di laurea** con i bonus del tuo corso e le simulazioni: «che media mi serve?» e «accetto o rifiuto un voto?»." },
   { vista: "home", tasto: function () { return document.getElementById("bottone-menu"); },
-    frase: "Ultima cosa: dal **☰ Menu** crei l'account per avere il piano su telefono e PC, scarichi il PDF e salvi una copia. Il giro lo ritrovi lì. Buono studio! 🎓" }
+    frase: "Ultima cosa: dal **☰ Menu** crei l'account per avere il piano su telefono e PC, scarichi il **piano di studi in PDF** e salvi una copia. Questo tutorial lo ritrovi lì. Buono studio! 🎓" }
 ];
 
 function fraseCivetta(testoFrase) {
@@ -5768,7 +5792,7 @@ function proponiGiro() {
 function rifiutaGiro() {
   localStorage.setItem(CHIAVE_GIRO, "fatto");
   chiudiGiro();
-  avviso("Se cambi idea, il giro è nel ☰ Menu");
+  avviso("Se cambi idea, trovi il tutorial nel ☰ Menu");
 }
 
 function iniziaGiro() {
