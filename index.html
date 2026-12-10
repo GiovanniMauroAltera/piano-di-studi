@@ -933,6 +933,7 @@
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
         <button onclick="dalMenu('ripristina')">📂 Ripristina copia</button>
         <button onclick="dalMenu('privacy')">🔒 Privacy e condizioni</button>
+        <button onclick="dalMenu('lingua')" id="bottone-lingua">🌐 English</button>
       </div>
       <input type="file" id="file-copia" accept=".json" style="display:none" onchange="ripristinaCopia(this)">
     </div>
@@ -1362,7 +1363,18 @@
 <script src="corsi.js?v=3"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
+<script src="lingua-en.js?v=4"></script>
+<script src="guida-en.js?v=1"></script>
 <script>
+// Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
+var LINGUA = "it";
+if (localStorage.getItem("universita_lingua") === "en") {
+  LINGUA = "en";
+  document.documentElement.lang = "en";
+}
+function inglese() {
+  return LINGUA === "en";
+}
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
 document.addEventListener("gesturechange", function (evento) { evento.preventDefault(); });
@@ -1728,6 +1740,9 @@ function testoConsiglio(esame) {
 }
 
 function scriviNumero(numero) {
+  if (inglese()) {
+    return numero.toFixed(2);
+  }
   return numero.toFixed(2).replace(".", ",");
 }
 
@@ -2451,7 +2466,11 @@ function scegliLibero(posizione) {
     sem = 1;
   }
   document.getElementById("fn-sem").value = String(sem);
-  document.getElementById("fn-nota").value = "Dal corso: " + voce.corsi.join(", ") + " (codice " + voce.id + ")";
+  if (inglese()) {
+    document.getElementById("fn-nota").value = "From the degree: " + voce.corsi.join(", ") + " (code " + voce.id + ")";
+  } else {
+    document.getElementById("fn-nota").value = "Dal corso: " + voce.corsi.join(", ") + " (codice " + voce.id + ")";
+  }
   disegnaElencoLiberi();
 }
 
@@ -2513,6 +2532,27 @@ var COLORI_PDF = {
   viola: { pieno: [122, 76, 201], chiaro: [242, 236, 252] }
 };
 
+// in inglese ogni testo scritto nel PDF passa dal dizionario (i nomi degli esami restano uguali)
+function preparaPdfInglese(doc) {
+  if (!inglese()) {
+    return;
+  }
+  var testoVero = doc.text;
+  doc.text = function () {
+    var argomenti = Array.prototype.slice.call(arguments);
+    if (typeof argomenti[0] === "string") {
+      argomenti[0] = traduciTesto(argomenti[0]);
+    } else if (Array.isArray(argomenti[0])) {
+      var righe = [];
+      for (var i = 0; i < argomenti[0].length; i++) {
+        righe.push(traduciTesto(String(argomenti[0][i])));
+      }
+      argomenti[0] = righe;
+    }
+    return testoVero.apply(doc, argomenti);
+  };
+}
+
 function scaricaPdf() {
   if (window.jspdf) {
     creaPdf();
@@ -2523,7 +2563,7 @@ function scaricaPdf() {
   script.src = JSPDF_INDIRIZZO;
   script.integrity = JSPDF_IMPRONTA;
   script.crossOrigin = "anonymous";
-  script.onload = creaPdf;
+  script.onload = function () { creaPdf(); };
   script.onerror = pdfNonRiuscito;
   document.head.appendChild(script);
 }
@@ -2562,7 +2602,7 @@ function etichettePdf(esame) {
   var prossimo = prossimoImpegno(esame.id);
   if (prossimo) {
     var aspetto = aspettoProssimo(prossimo);
-    lista.push([pulisciTesto(prossimo.nome) + ": " + leggiData(prossimo.data).toLocaleDateString("it-IT"), aspetto.pdfColore, aspetto.pdfChiaro]);
+    lista.push([pulisciTesto(prossimo.nome) + ": " + leggiData(prossimo.data).toLocaleDateString(inglese() ? "en-GB" : "it-IT"), aspetto.pdfColore, aspetto.pdfChiaro]);
   }
   return lista;
 }
@@ -2705,6 +2745,7 @@ function semestrePdf(doc, anno, sem, x, y, larghezza, disegna) {
 
 function creaPdf() {
   var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
+  preparaPdfInglese(doc);
   var margine = 12;
   var larghezzaPagina = 210;
   var altezzaPagina = 297;
@@ -2720,7 +2761,7 @@ function creaPdf() {
   doc.setFontSize(9);
   doc.setTextColor(107, 114, 128);
   doc.text(pulisciTesto(testoSottotitolo()), margine, 25.5);
-  doc.text("Aggiornato al " + oggi.toLocaleDateString("it-IT"), larghezzaPagina - margine, 20, { align: "right" });
+  doc.text("Aggiornato al " + oggi.toLocaleDateString(inglese() ? "en-GB" : "it-IT"), larghezzaPagina - margine, 20, { align: "right" });
 
   // numeri
   var lista = tuttiGliEsami();
@@ -2742,7 +2783,7 @@ function creaPdf() {
   var caselle = [
     ["CFU nel piano", totale + " / 120"],
     ["CFU fatti", String(v.cfuFatti)],
-    ["Media", media],
+    [inglese() ? "Average" : "Media", media],
     ["Media pesata", mediaPesata],
     ["Base in 110", base]
   ];
@@ -2777,6 +2818,10 @@ function creaPdf() {
       testo = regole[r][0] + ": " + regole[r][1] + " su " + regole[r][2];
       sfondo = [253, 245, 230];
       scritta = [183, 121, 31];
+    }
+    // la larghezza va misurata sul testo che verrà scritto davvero
+    if (inglese()) {
+      testo = traduciTesto(testo);
     }
     doc.setFont("helvetica", "bold");
     var w = doc.getTextWidth(testo) + 4;
@@ -2835,7 +2880,11 @@ function creaPdf() {
     y = fine + 5;
   }
 
-  doc.save("Piano di studi " + oggi.toISOString().substring(0, 10) + ".pdf");
+  var nomeFile = "Piano di studi ";
+  if (inglese()) {
+    nomeFile = "Study plan ";
+  }
+  doc.save(nomeFile + oggi.toISOString().substring(0, 10) + ".pdf");
   avviso("PDF scaricato");
 }
 
@@ -3109,6 +3158,188 @@ function chiudiMenu() {
   document.getElementById("bottone-menu").setAttribute("aria-expanded", "false");
 }
 
+// ------------------------------------------------------------------
+// Lingua: con l'inglese ogni testo che compare sulla pagina passa da traduciTesto (DIZIONARIO_EN e
+// REGOLE_EN in lingua-en.js). I nomi ufficiali e le cose scritte dall'utente non sono nel dizionario
+// e restano come sono. Cambiando lingua la pagina si ricarica.
+// ------------------------------------------------------------------
+function cambiaLingua() {
+  if (inglese()) {
+    localStorage.setItem("universita_lingua", "it");
+  } else {
+    localStorage.setItem("universita_lingua", "en");
+  }
+  sessionStorage.setItem("universita_vista", vistaAttuale);
+  location.reload();
+}
+
+function riempiNumeri(modello, numeri) {
+  var posto = 0;
+  return modello.replace(/\{n\}/g, function () {
+    var numero = numeri[posto];
+    posto = posto + 1;
+    return numero;
+  });
+}
+
+// la traduzione di un testo (senza spazi in più); se non si sa tradurre resta com'è
+function traduciTesto(testoOriginale) {
+  if (!inglese() || typeof DIZIONARIO_EN === "undefined") {
+    return testoOriginale;
+  }
+  var chiave = testoOriginale.replace(/\s+/g, " ").trim();
+  if (chiave === "") {
+    return testoOriginale;
+  }
+  if (DIZIONARIO_EN[chiave] !== undefined) {
+    return DIZIONARIO_EN[chiave];
+  }
+  if (typeof TESTI_GUIDA_EN !== "undefined" && TESTI_GUIDA_EN[chiave] !== undefined) {
+    return TESTI_GUIDA_EN[chiave];
+  }
+  var numeri = chiave.match(/\d+([.,]\d+)?/g);
+  if (numeri) {
+    var modello = chiave.replace(/\d+([.,]\d+)?/g, "{n}");
+    if (DIZIONARIO_EN[modello] !== undefined) {
+      return riempiNumeri(DIZIONARIO_EN[modello], numeri);
+    }
+  }
+  for (var r = 0; r < REGOLE_EN.length; r++) {
+    if (REGOLE_EN[r][0].test(chiave)) {
+      return chiave.replace(REGOLE_EN[r][0], REGOLE_EN[r][1]);
+    }
+  }
+  // « · » all'inizio o alla fine: si traduce quello che c'è in mezzo
+  if (chiave.length > 2 && chiave.slice(-2) === " ·") {
+    var senzaFine = traduciTesto(chiave.slice(0, -2));
+    if (senzaFine !== chiave.slice(0, -2)) {
+      return senzaFine + " ·";
+    }
+  }
+  if (chiave.length > 2 && chiave.slice(0, 2) === "· ") {
+    var senzaInizio = traduciTesto(chiave.slice(2));
+    if (senzaInizio !== chiave.slice(2)) {
+      return "· " + senzaInizio;
+    }
+  }
+  // pezzi separati da « · »: si traduce ogni pezzo (i nomi restano)
+  if (chiave.indexOf(" · ") > 0) {
+    var pezzi = chiave.split(" · ");
+    var cambiato = false;
+    for (var p = 0; p < pezzi.length; p++) {
+      var tradotto = traduciTesto(pezzi[p]);
+      if (tradotto !== pezzi[p]) {
+        pezzi[p] = tradotto;
+        cambiato = true;
+      }
+    }
+    if (cambiato) {
+      return pezzi.join(" · ");
+    }
+  }
+  // un simbolo davanti (🔴, 📝, ✓…) e poi il testo
+  var conSimbolo = chiave.match(/^([^A-Za-zÀ-ÿ0-9«(]+)\s(.+)$/);
+  if (conSimbolo) {
+    var resto = traduciTesto(conSimbolo[2]);
+    if (resto !== conSimbolo[2]) {
+      return conSimbolo[1] + " " + resto;
+    }
+  }
+  return testoOriginale;
+}
+
+// i motivi dei voti di difficoltà: in guida-en.js se ci sono
+function traduciMotivo(motivo) {
+  if (typeof TESTI_GUIDA_EN !== "undefined" && TESTI_GUIDA_EN[motivo]) {
+    return TESTI_GUIDA_EN[motivo];
+  }
+  return motivo;
+}
+
+function nonTradurre(elemento) {
+  return elemento && elemento.closest && elemento.closest('[translate="no"], script, style, textarea, svg');
+}
+
+function traduciNodo(nodo) {
+  if (nodo.nodeType === 3) {
+    if (nonTradurre(nodo.parentElement)) {
+      return;
+    }
+    var valore = nodo.nodeValue;
+    if (!/[A-Za-zÀ-ÿ]{2}/.test(valore)) {
+      return;
+    }
+    var tradotto = traduciTesto(valore);
+    if (tradotto !== valore) {
+      // tengo gli spazi che c'erano prima e dopo
+      var prima = valore.match(/^\s*/)[0];
+      var dopo = valore.match(/\s*$/)[0];
+      nodo.nodeValue = prima + tradotto + dopo;
+    }
+    return;
+  }
+  if (nodo.nodeType !== 1 || nonTradurre(nodo)) {
+    if (nodo.nodeType === 1 && (nodo.tagName === "SELECT" || nodo.tagName === "INPUT" || nodo.tagName === "TEXTAREA")) {
+      traduciAttributi(nodo);
+      var opzioni = nodo.querySelectorAll ? nodo.querySelectorAll("option") : [];
+      for (var o = 0; o < opzioni.length; o++) {
+        var t = traduciTesto(opzioni[o].textContent);
+        if (t !== opzioni[o].textContent) {
+          opzioni[o].textContent = t;
+        }
+      }
+    }
+    return;
+  }
+  traduciAttributi(nodo);
+  var figli = nodo.childNodes;
+  for (var i = 0; i < figli.length; i++) {
+    traduciNodo(figli[i]);
+  }
+}
+
+function traduciAttributi(elemento) {
+  var nomi = ["placeholder", "title", "aria-label"];
+  for (var a = 0; a < nomi.length; a++) {
+    var valore = elemento.getAttribute && elemento.getAttribute(nomi[a]);
+    if (valore) {
+      var tradotto = traduciTesto(valore);
+      if (tradotto !== valore) {
+        elemento.setAttribute(nomi[a], tradotto);
+      }
+    }
+  }
+}
+
+function avviaTraduzione() {
+  if (!inglese()) {
+    return;
+  }
+  traduciNodo(document.body);
+  var osservatore = new MutationObserver(function (cambi) {
+    for (var c = 0; c < cambi.length; c++) {
+      var cambio = cambi[c];
+      if (cambio.type === "childList") {
+        for (var n = 0; n < cambio.addedNodes.length; n++) {
+          traduciNodo(cambio.addedNodes[n]);
+        }
+      } else if (cambio.type === "characterData") {
+        traduciNodo(cambio.target);
+      } else if (cambio.type === "attributes") {
+        traduciAttributi(cambio.target);
+      }
+    }
+  });
+  osservatore.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label"] });
+  // anche i messaggi delle finestrelle del browser
+  var alertVero = window.alert;
+  window.alert = function (messaggio) { alertVero(traduciTesto(String(messaggio))); };
+  var promptVero = window.prompt;
+  window.prompt = function (messaggio, valore) { return promptVero(traduciTesto(String(messaggio)), valore); };
+  var confirmVero = window.confirm;
+  window.confirm = function (messaggio) { return confirmVero(traduciTesto(String(messaggio))); };
+}
+
 // manda il link dell'app agli amici: la condivisione del telefono, oppure il link copiato
 async function condividiApp() {
   var indirizzo = "https://giovannimauroaltera.github.io/piano-di-studi/";
@@ -3137,7 +3368,8 @@ function dalMenu(cosa) {
   if (cosa === "giro") { iniziaGiro(); }
   if (cosa === "corso") { mostraSceltaCorso(true); }
   if (cosa === "condividi") { condividiApp(); }
-  if (cosa === "privacy") { window.open("privacy.html", "_blank", "noopener"); }
+  if (cosa === "privacy") { window.open(inglese() ? "privacy-en.html" : "privacy.html", "_blank", "noopener"); }
+  if (cosa === "lingua") { cambiaLingua(); }
   if (cosa === "pdf") { scaricaPdf(); }
   if (cosa === "salva") { salvaCopia(); }
   if (cosa === "ripristina") { document.getElementById("file-copia").click(); }
@@ -3356,6 +3588,11 @@ var CHIARO_TAPPA = "#fff1e6";
 var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 var MESI_CORTI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 var GIORNI_SETTIMANA = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"];
+if (inglese()) {
+  MESI = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  MESI_CORTI = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  GIORNI_SETTIMANA = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+}
 
 var impegnoAperto = null;
 var impegnoDaEsame = false;
@@ -3437,6 +3674,13 @@ function giorniDaOggi(testo) {
 
 function testoQuando(testo) {
   var giorni = giorniDaOggi(testo);
+  if (inglese()) {
+    if (giorni === 0) { return "today"; }
+    if (giorni === 1) { return "tomorrow"; }
+    if (giorni === -1) { return "yesterday"; }
+    if (giorni > 1) { return "in " + giorni + " days"; }
+    return (-giorni) + " days ago";
+  }
   if (giorni === 0) { return "oggi"; }
   if (giorni === 1) { return "domani"; }
   if (giorni === -1) { return "ieri"; }
@@ -3452,12 +3696,18 @@ function testoDataCorta(testo) {
 function testoDataGiorno(testo) {
   var data = leggiData(testo);
   var nomi = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  if (inglese()) {
+    nomi = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  }
   return nomi[data.getDay()] + " " + data.getDate() + " " + MESI_CORTI[data.getMonth()];
 }
 
 function testoDataLunga(testo) {
   var data = leggiData(testo);
   var nomi = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  if (inglese()) {
+    nomi = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  }
   return nomi[data.getDay()] + " " + data.getDate() + " " + MESI[data.getMonth()] + " " + data.getFullYear();
 }
 
@@ -3699,6 +3949,9 @@ function vociDelGiorno(giorno) {
 
 // ---------- righe del diario ----------
 function quandoImpegno(impegno) {
+  if (inglese()) {
+    return quandoImpegnoInglese(impegno);
+  }
   if (!impegno.dataFine) {
     var testo = testoDataGiorno(impegno.data);
     if (impegno.ora) {
@@ -3718,6 +3971,30 @@ function quandoImpegno(impegno) {
     stato = "finisce oggi";
   } else {
     stato = "finito " + testoQuando(impegno.dataFine);
+  }
+  return periodo + " · <b>" + stato + "</b>";
+}
+
+function quandoImpegnoInglese(impegno) {
+  if (!impegno.dataFine) {
+    var testo = testoDataGiorno(impegno.data);
+    if (impegno.ora) {
+      testo = testo + ", at " + impegno.ora;
+    }
+    return testo + " · <b>" + testoQuando(impegno.data) + "</b>";
+  }
+  var periodo = "from " + testoDataGiorno(impegno.data) + " to " + testoDataGiorno(impegno.dataFine);
+  var inizio = giorniDaOggi(impegno.data);
+  var fine = giorniDaOggi(impegno.dataFine);
+  var stato = "";
+  if (inizio > 0) {
+    stato = "starts " + testoQuando(impegno.data);
+  } else if (fine > 0) {
+    stato = "in progress, ends " + testoQuando(impegno.dataFine);
+  } else if (fine === 0) {
+    stato = "ends today";
+  } else {
+    stato = "ended " + testoQuando(impegno.dataFine);
   }
   return periodo + " · <b>" + stato + "</b>";
 }
@@ -4838,6 +5115,10 @@ var ORA_FINE = 20;
 var ALTEZZA_ORA = 56;
 var GIORNI_ORARIO = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
 var GIORNI_ORARIO_CORTI = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+if (inglese()) {
+  GIORNI_ORARIO = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  GIORNI_ORARIO_CORTI = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+}
 var SEMESTRI_ORARIO = [
   { chiave: "1-1", nome: "1° anno · 1° semestre" },
   { chiave: "1-2", nome: "1° anno · 2° semestre" },
@@ -5769,6 +6050,9 @@ var PASSI_GIRO = [
 ];
 
 function fraseCivetta(testoFrase) {
+  if (inglese() && typeof GIRO_EN !== "undefined" && GIRO_EN[testoFrase]) {
+    testoFrase = GIRO_EN[testoFrase];
+  }
   return proteggi(testoFrase).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 }
 
@@ -6040,11 +6324,11 @@ function disegnaConversazione() {
   for (var i = 0; i < conversazione.length; i++) {
     var battuta = conversazione[i];
     if (battuta.ruolo === "utente") {
-      html = html + '<div class="fa-tu">' + proteggi(battuta.testo) + '</div>';
+      html = html + '<div class="fa-tu" translate="no">' + proteggi(battuta.testo) + '</div>';
     } else if (battuta.ruolo === "errore") {
       html = html + '<div class="fa-errore">' + proteggi(battuta.testo) + '</div>';
     } else {
-      html = html + '<div class="fa-lui">' + testoAssistente(battuta.testo) + '</div>';
+      html = html + '<div class="fa-lui" translate="no">' + testoAssistente(battuta.testo) + '</div>';
     }
   }
   if (assistenteOccupato) {
@@ -6055,6 +6339,9 @@ function disegnaConversazione() {
   var suggerimenti = "";
   if (conversazione.length === 0) {
     var esempi = ["Quali esami a scelta non hanno l'orale?", "Quali esami del 2° semestre sono più facili?", "Cosa si studia in pratica negli esami del 1° anno?", "Quali esami sono in italiano?"];
+    if (inglese()) {
+      esempi = ["Which elective exams have no oral?", "Which semester 2 exams are easier?", "What do you actually study in the year 1 exams?", "Which exams are taught in English?"];
+    }
     suggerimenti = '<div class="info" style="margin:8px 0 4px">Per esempio:</div><div class="bottoni-tipi" style="margin-top:0">';
     for (var e = 0; e < esempi.length; e++) {
       suggerimenti = suggerimenti + '<button class="bottone piccolo" onclick="usaSuggerimento(' + e + ')">' + esempi[e] + '</button>';
@@ -6101,6 +6388,9 @@ function apriAssistente(idEsame) {
     var esame = trovaEsame(idEsame);
     var nome = esame ? esame.nome : nomeEsameDaId(idEsame);
     document.getElementById("fa-domanda").value = "Spiegami l'esame «" + nome + "»: di cosa parla, cosa si fa in pratica e com'è l'esame.";
+    if (inglese()) {
+      document.getElementById("fa-domanda").value = "Explain the exam «" + nome + "»: what it's about, what you actually do and what the exam is like.";
+    }
   }
   disegnaConversazione();
   aggiornaDomandeRimaste();
@@ -6138,7 +6428,7 @@ async function mandaDomanda() {
     var risposta = await fetch(ACCOUNT_INDIRIZZO + "/functions/v1/assistente", {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": ACCOUNT_CHIAVE, "Authorization": "Bearer " + token },
-      body: JSON.stringify({ domanda: domanda, storia: storia.slice(-8), contesto: contestoGuida() })
+      body: JSON.stringify({ domanda: domanda, storia: storia.slice(-8), contesto: contestoGuida(), lingua: LINGUA })
     });
     var json = await risposta.json();
     if (json.risposta) {
@@ -6167,6 +6457,9 @@ var NOMI_PROVE = { orale: "orale", scritto: "scritto", pratica: "prova al comput
 
 // 7 -> "7", 6.5 -> "6,5", 7.43 -> "7,43"
 function numeroBreve(numero) {
+  if (inglese()) {
+    return String(Math.round(numero * 100) / 100);
+  }
   return String(Math.round(numero * 100) / 100).replace(".", ",");
 }
 
@@ -6447,7 +6740,7 @@ function disegnaMiniOrario() {
   var lezioni = lezioniDelSemestre(chiave);
   var oggi = (new Date().getDay() + 6) % 7;
   var html = '<div class="riga-titolo"><h2>🕘 Oggi a lezione</h2><button class="link-piccolo" onclick="mostraVista(\'orario\')">Apri l\'orario</button></div>' +
-    '<div class="info" style="margin:-6px 0 8px">' + nomeSemestre(chiave) + ' · ' + GIORNI_ORARIO[oggi].toLowerCase() + '</div>';
+    '<div class="info" style="margin:-6px 0 8px">' + nomeSemestre(chiave) + ' · ' + (inglese() ? GIORNI_ORARIO[oggi] : GIORNI_ORARIO[oggi].toLowerCase()) + '</div>';
 
   var diOggi = [];
   for (var i = 0; i < lezioni.length; i++) {
@@ -7156,7 +7449,7 @@ function disegnaElencoFatti() {
     var esito = dati.esiti[fatti[k].id];
     var data = "–";
     if (esito.data) {
-      data = leggiData(esito.data).toLocaleDateString("it-IT");
+      data = leggiData(esito.data).toLocaleDateString(inglese() ? "en-GB" : "it-IT");
     }
     html = html + '<button class="riga-fatto" onclick="apriEsame(\'' + fatti[k].id + '\')"><span>' + data + '</span><span>' + proteggi(fatti[k].nome) + '</span><span>' + fatti[k].cfu + '</span><span><b>' + testoVoto(esito) + '</b></span></button>';
   }
@@ -7258,7 +7551,7 @@ function disegnaTestiCorso() {
   }
   var indirizzo = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + CORSO.codice + "/attendance/lessons-plan";
   document.getElementById("fonti").innerHTML = "Esami, CFU, anno, semestre e gruppi dal catalogo ufficiale Sapienza, corso " + CORSO.codice +
-    ", coorte 2026/2027 (<a href=\"" + indirizzo + "\" target=\"_blank\">Insegnamenti</a>).";
+    ", coorte 2026/2027 (<a href=\"" + indirizzo + "\" target=\"_blank\">" + (inglese() ? "course list" : "Insegnamenti") + "</a>).";
 }
 
 function mostraSceltaCorso(puoAnnullare) {
@@ -7738,7 +8031,7 @@ function bloccoCopiaPrecedente() {
   for (var id2 in copia.dati.esiti || {}) {
     voti = voti + 1;
   }
-  var quando = new Date(copia.quando).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  var quando = new Date(copia.quando).toLocaleString(inglese() ? "en-GB" : "it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   return '<div class="riquadro" style="margin-top:14px"><b class="titolo-riquadro">🛟 Il piano che c\'era prima su questo dispositivo</b>' +
     '<div class="info" style="margin-bottom:8px">Salvato il ' + quando + ', prima dell\'accesso: ' + quante + ' esami scelti, ' + voti + ' esami superati. Se all\'accesso hai perso qualcosa, puoi rimetterlo.</div>' +
     '<button class="bottone piccolo" onclick="ripristinaCopiaPrecedente()">Rimetti questo piano</button></div>';
@@ -8038,6 +8331,10 @@ document.addEventListener("click", toccoFuoriDalMenu);
 document.addEventListener("keydown", tastoPerMenu);
 document.addEventListener("visibilitychange", controllaAggiornamentoSeVisibile);
 document.addEventListener("visibilitychange", contaVisitaSeVisibile);
+if (inglese()) {
+  document.getElementById("bottone-lingua").textContent = "🌐 Italiano";
+}
+avviaTraduzione();
 // la visita si conta dopo qualche secondo, quando si sa già se c'è un account
 setTimeout(contaVisita, 5000);
 </script>

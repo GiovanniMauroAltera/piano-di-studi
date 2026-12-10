@@ -86,8 +86,13 @@ Deno.serve(async (richiesta) => {
   if (!chiave) {
     return risposta({ errore: "L'assistente non è ancora configurato (manca la chiave di Gemini)." }, 500, origine);
   }
+  // l'app può essere in inglese: allora anche le risposte
+  let istruzioni = ISTRUZIONI;
+  if (dati.lingua === "en") {
+    istruzioni = istruzioni + "\n\nIMPORTANTE: l'app è in inglese. Rispondi SEMPRE in inglese, traducendo le informazioni della guida (che è in italiano). Se l'informazione manca scrivi «This information is not in the guide». I nomi ufficiali degli esami restano come sono.";
+  }
   const corpo = {
-    systemInstruction: { parts: [{ text: ISTRUZIONI + "\n\nGUIDA:\n" + guida }] },
+    systemInstruction: { parts: [{ text: istruzioni + "\n\nGUIDA:\n" + guida }] },
     contents: contenuti,
     generationConfig: { temperature: 0.3, maxOutputTokens: 1200 },
   };
