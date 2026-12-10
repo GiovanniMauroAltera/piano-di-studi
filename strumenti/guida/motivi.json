@@ -1,106 +1,375 @@
 {
 "_spiegazione": "c = perché del voto sul contenuto, g = perché del voto sulla grandezza del programma",
-"10628014": {"c": "Algoritmi di data mining su testi, transazioni e grafi: serve ragionare in modo algoritmico, ma non è teoria pura.", "g": "Tanti argomenti diversi più un laboratorio."},
-"10629400": {"c": "Machine learning dalle basi fino a CNN e transformer, più network science: ampio ma a livello introduttivo.", "g": "Tre blocchi grandi (ML, reti, data science): programma molto ampio."},
-"10631198": {"c": "Statistical learning con fondamenti teorici solidi, su due semestri.", "g": "Corso annuale in due moduli: tantissimo materiale."},
-"10629278": {"c": "Segnali (Fourier, campionamento, filtri) più reti di telecomunicazione: matematica tecnica e argomenti lontani dalla statistica.", "g": "Due moduli completi in un solo esame."},
-"10628766": {"c": "Ottimizzazione per il machine learning: analisi, convergenza degli algoritmi, SVM e reti profonde.", "g": "Programma concentrato su pochi temi, ma tecnici."},
-"10627257": {"c": "Processi stocastici con dimostrazioni di teoremi e processi gaussiani: tra i più teorici del corso.", "g": "Tre parti, ognuna accorciabile in base alla classe."},
-"10629145": {"c": "Machine learning statistico: in genere teoria impegnativa. Scheda ufficiale vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima media."},
-"10632153": {"c": "Database relazionali e non relazionali, modellazione e interrogazione: concetti pratici, poca matematica.", "g": "Programma di dimensione normale."},
-"10626985": {"c": "Cloud, Docker, AWS, MapReduce e Spark: soprattutto tecnologie da imparare a usare.", "g": "Tante tecnologie diverse da conoscere."},
-"10629620": {"c": "PageRank, HITS, minhash e ricerca dei vicini: algoritmi con una parte di analisi matematica.", "g": "Due parti, di dimensione normale."},
-"1047214": {"c": "Crittografia e privacy differenziale: concetti matematici non banali, ma spiegati a livello applicativo.", "g": "Tre blocchi (crittografia, applicazioni, privacy) per 6 CFU."},
-"10621189": {"c": "Deep learning per la visione (detection, pose estimation, multi-task): argomenti avanzati e moderni.", "g": "Teoria più assignment e progetto: tanto lavoro."},
-"10621190": {"c": "Teoria dei grafi e modelli di rete: intuitivi, con una matematica moderata.", "g": "Programma lungo ma con argomenti collegati."},
-"1044406": {"c": "Algoritmi per big data (hashing, sketch, SVD, streaming): serve dimestichezza con probabilità e algebra lineare.", "g": "Diversi blocchi di algoritmi, nella media per 6 CFU."},
-"10610252": {"c": "Fourier, ottimizzazione convessa, rappresentazioni sparse e segnali su grafi: molta matematica.", "g": "Due parti dense per 6 CFU."},
-"10621435": {"c": "IoT, protocolli wireless e reti veicolari: soprattutto descrittivo e tecnologico.", "g": "Due parti con tanti moduli."},
-"10616533": {"c": "Modelli teorici di grafi, propagazione, influence maximization e graph ML: argomenti di livello ricerca.", "g": "Tanti temi, ma se ne trattano alcuni."},
-"10616532": {"c": "Teoria dei giochi algoritmica e mechanism design: ragionamento matematico astratto.", "g": "Molti argomenti (aste, mercati, giochi, scelta sociale, apprendimento)."},
-"10626986": {"c": "Modelli quantitativi per economia e management a livello applicativo, poca teoria.", "g": "Il voto viene da laboratori e project work, poca roba da studiare."},
-"10629042": {"c": "Econometria applicata standard (regressione, IV, panel, RDD, diff-in-diff).", "g": "Programma compatto e classico."},
-"10593052": {"c": "Biologia molecolare di base più reti per geni e farmaci: nuovo per chi viene dalla statistica, ma non matematico.", "g": "Dimensione normale."},
-"1056085": {"c": "Big data nelle statistiche ufficiali: temi soprattutto discorsivi e di governance.", "g": "Programma contenuto."},
-"10593053": {"c": "Network science, biologia e modelli epidemici compartimentali: matematica moderata.", "g": "Dimensione normale."},
-"10621175": {"c": "Reti neurali dalle basi ai modelli su grafi e attenzione: tecnico ma molto guidato dai laboratori.", "g": "Otto blocchi, nella media."},
-"10621659": {"c": "Microeconomia delle industrie di rete (prezzi, effetti di rete, lock-in): concetti economici e qualche esercizio.", "g": "Due unità con letture."},
-"1047218": {"c": "Telerilevamento: fisica di base e tecniche di elaborazione immagini, soprattutto descrittivo.", "g": "Dimensione normale."},
-"10589730": {"c": "Geodesia, GPS e fotogrammetria: formule tecniche ma applicate negli esercizi.", "g": "Tanti esercizi da svolgere e relazionare."},
-"1047222": {"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria di livello intermedio-avanzato.", "g": "Cinque blocchi di lezioni."},
-"10621177": {"c": "Diritto europeo dei dati (GDPR e AI): concetti giuridici, nessuna matematica.", "g": "Diverse normative da conoscere."},
-"10621176": {"c": "Modelli generativi profondi (probabilistica, inferenza approssimata) applicati all'audio: avanzato.", "g": "Programma mirato, con un progetto."},
-"10626667": {"c": "Inferenza bayesiana e teoria delle decisioni: teoria statistica rigorosa con tanti esercizi.", "g": "Tre parti ampie."},
-"10631982": {"c": "Dati longitudinali e di sopravvivenza: modelli statistici avanzati ma ben codificati.", "g": "Due argomenti grandi in un esame."},
-"10626614": {"c": "Martingale, moto browniano e integrazione stocastica con dimostrazioni: molto teorico.", "g": "Due moduli di probabilità avanzata."},
-"10625826": {"c": "Teoria del campionamento (Horvitz-Thompson, stima della varianza): matematica statistica rigorosa.", "g": "Tanti disegni di campionamento da conoscere."},
-"10632061": {"c": "Modelli a effetti misti e analisi di sopravvivenza: statistica avanzata.", "g": "Due blocchi grandi per 6 CFU."},
-"10627833": {"c": "Demografia matematica (funzioni di rischio, Lee-Carter, popolazioni stabili).", "g": "Programma compatto."},
-"10629512": {"c": "Epidemiologia nutrizionale e inferenza causale: concetti metodologici, matematica moderata.", "g": "Dimensione normale."},
-"10589782": {"c": "Metodi statistici per dati genetici, modelli a variabili latenti.", "g": "Due parti, una applicativa."},
-"1044607": {"c": "Disegno di studi clinici con approccio frequentista e bayesiano: metodologico più che matematico.", "g": "Tanti argomenti sui trial clinici."},
-"10589539": {"c": "Misure della salute di una popolazione: concetti, poca matematica.", "g": "Programma leggero."},
-"1047802": {"c": "Geostatistica, stima bayesiana e valori estremi: statistica avanzata.", "g": "Molti modelli diversi."},
-"10589563": {"c": "Modelli di decisione e ottimizzazione multi-obiettivo: matematica applicata di livello medio.", "g": "Quattro parti."},
-"10592835": {"c": "Bioinformatica e reti biologiche: nuovo ma non matematico.", "g": "Dimensione normale per 9 CFU."},
-"10612088": {"c": "Inferenza causale (matching, IV, diff-in-diff, RDD): concetti sottili e formali.", "g": "Otto settimane di temi densi."},
-"10606356": {"c": "Epidemiologia: disegni di studio, bias e confondimento, più concettuale che matematica.", "g": "Molti argomenti, ma discorsivi."},
-"10631980": {"c": "Clustering e riduzione della dimensionalità: metodi intuitivi con un po' di teoria.", "g": "Programma compatto."},
-"10631979": {"c": "Database NoSQL e calcolo distribuito: soprattutto tecnologie e programmazione.", "g": "Tanti sistemi diversi."},
-"10627899": {"c": "Monte Carlo, bootstrap, EM in R: metodi computazionali di livello medio.", "g": "Programma di dimensione normale."},
-"10629459": {"c": "Ottimizzazione lineare, non lineare e intera con teoria e algoritmi: molto matematico.", "g": "Quattro parti grandi più il laboratorio."},
-"10629555": {"c": "Statistica di base (descrittiva, test, regressione semplice).", "g": "Programma piccolo, da corso introduttivo."},
-"10612043": {"c": "Metodi di previsione: scheda ufficiale vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima media."},
-"10589781": {"c": "Modelli a mistura finita e classificazione: statistica multivariata avanzata.", "g": "Tre parti, una applicativa."},
-"10589567": {"c": "Geostatistica, stima bayesiana e valori estremi: statistica avanzata.", "g": "Stessi argomenti della versione da 9 CFU, meno approfonditi."},
-"10589824": {"c": "Componenti principali, correlazione canonica e altri metodi multivariati: algebra delle matrici.", "g": "Quattro parti."},
-"10596189": {"c": "Network analysis sociale e misure di centralità: concetti accessibili, molto pratico in SAS.", "g": "Dimensione normale."},
-"1047208": {"c": "Statistical learning: scheda ufficiale vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima media."},
-"10612127": {"c": "Serie storiche finanziarie (ARMA, radici unitarie, GARCH): econometria avanzata.", "g": "Cinque capitoli di un manuale."},
-"10628674": {"c": "Dati di popolazione, censimento e integrazione di dati: più organizzativo che matematico.", "g": "Programma variabile ma ampio."},
-"10630296": {"c": "Probabilità e statistica di base, con un po' di teoria (Kolmogorov, teoremi limite).", "g": "Due moduli completi: tanto materiale."},
-"10629542": {"c": "Misure della salute di una popolazione: concetti, poca matematica.", "g": "Programma leggero."},
-"10628698": {"c": "Demografia ed economia: soprattutto concetti e modelli teorici descrittivi.", "g": "Dimensione normale."},
-"10589830": {"c": "Stime e previsioni demografiche, anche stocastiche: tecnica moderata.", "g": "Cinque blocchi per 9 CFU."},
-"10589573": {"c": "Valutazione delle politiche: disegni di valutazione, più metodologico che matematico.", "g": "Dimensione normale."},
-"1038458": {"c": "Dati longitudinali e di sopravvivenza: statistica avanzata.", "g": "Due blocchi grandi."},
-"10628662": {"c": "Passeggiate aleatorie, moto browniano e processi di ramificazione con dimostrazioni rigorose.", "g": "Diversi processi, ognuno con i suoi teoremi."},
-"10632211": {"c": "Metodi per il supervised learning (la scheda sembra avere il programma di un altro corso): voto stimato.", "g": "Stima dalla scheda."},
-"10628131": {"c": "Probabilità e statistica di base: argomenti standard.", "g": "Programma classico di livello base."},
-"10626312": {"c": "Analisi dei dati e modelli avanzati: scheda ufficiale vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima media."},
-"10628618": {"c": "Modelli bayesiani: teoria impegnativa (posteriori, calcolo) più R.", "g": "Homework, scritto e progetto: tanto lavoro."},
-"10627632": {"c": "Teoria del campionamento (Horvitz-Thompson, stima della varianza): matematica statistica rigorosa.", "g": "Tanti disegni di campionamento da conoscere."},
-"10628088": {"c": "Inferenza causale per l'econometria: concetti formali, programma breve.", "g": "Programma compatto."},
-"10626303": {"c": "Algoritmi e strutture dati: ragionamento algoritmico e analisi di complessità.", "g": "Programma classico di algoritmi."},
-"10630207": {"c": "Pandas, pulizia dei dati e ML/DL applicato: tanto pratico, poca teoria.", "g": "Due parti con tanti strumenti."},
-"1055949": {"c": "Modelli bayesiani: teoria impegnativa (posteriori, calcolo) più R.", "g": "Homework, scritto e progetto: tanto lavoro."},
-"10589834": {"c": "Analisi dei dati e modelli avanzati: scheda ufficiale vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima media."},
-"10589835": {"c": "Monte Carlo, bootstrap, EM in R: metodi computazionali di livello medio.", "g": "Programma di dimensione normale."},
-"10600155": {"c": "VARMA, cointegrazione e GARCH multivariati: econometria delle serie storiche avanzata.", "g": "Solo tre capitoli, ma densi."},
-"10616485": {"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria intermedia-avanzata.", "g": "Gli stessi temi della versione da 9 CFU, meno dettagliati."},
-"10629124": {"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria intermedia-avanzata.", "g": "Versione da 9 CFU: tutti i blocchi in dettaglio."},
-"10627831": {"c": "Tassi di cambio e politiche in economia aperta: macroeconomia di livello medio.", "g": "Programma ampio."},
-"10630863": {"c": "Economia e finanza dello sviluppo: scheda senza contenuti, voto stimato dal titolo.", "g": "Due moduli: stima."},
-"10626857": {"c": "Econometria su casi reali (variabili binarie, censura, Monte Carlo).", "g": "Dimensione normale."},
-"1038218": {"c": "Monte Carlo, bootstrap, EM in R: metodi computazionali di livello medio.", "g": "Versione da 9 CFU con fuzzy clustering e progetto."},
-"10616804": {"c": "Economia e finanza dello sviluppo: scheda senza contenuti, voto stimato dal titolo.", "g": "Due moduli: stima."},
-"10632212": {"c": "Come si producono le statistiche ufficiali: organizzativo e descrittivo.", "g": "Programma leggero."},
-"10632358": {"c": "Modelli bayesiani: teoria impegnativa (posteriori, calcolo) più R.", "g": "Versione da 6 CFU."},
-"10627146": {"c": "Organizzazioni internazionali e statistiche ufficiali: scheda vuota, probabilmente descrittivo.", "g": "Scheda vuota: stima."},
-"10628835": {"c": "Pulizia e integrazione dei dati ufficiali: scheda vuota, voto stimato dal titolo.", "g": "Scheda vuota: stima."},
-"10628694": {"c": "Metodologia delle indagini ed errori di misura: concetti metodologici.", "g": "Dimensione normale."},
-"10589580": {"c": "Demografia internazionale: indicatori e tendenze, soprattutto descrittivo.", "g": "Dimensione normale."},
-"10616635": {"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria intermedia-avanzata.", "g": "Versione da 9 CFU: tutti i blocchi in dettaglio."},
-"LM3085": {"c": "Strumenti informatici per le lingue (documenti, alfabeti non latini, risorse online): molto pratico e semplice.", "g": "Programma leggero."},
-"LM055C": {"c": "Arabo standard settoriale: tanta morfosintassi e lessico da memorizzare.", "g": "Lingua da 12 CFU: tanto lessico e testi."},
-"LM056C": {"c": "Arabo avanzato per i media: traduzione, scrittura e lessici specialistici.", "g": "Cinque unità tematiche con molto lessico."},
-"LM057C": {"c": "Arabo standard avanzato per le scienze sociali, scritto e orale: il livello più alto del percorso.", "g": "Grammatica avanzata più testi e audiovisivi."},
-"LM3250": {"c": "Diritto islamico: concetti giuridici nuovi e termini in arabo.", "g": "Molti istituti giuridici da studiare."},
-"LM6190": {"c": "Geografia economica e politica su quattro temi: argomenti discorsivi e casi studio.", "g": "Quattro temi con letture."},
-"LM4000": {"c": "Politica economica dei paesi arabi: concetti economici e storia delle politiche.", "g": "Tre parti di dimensione normale."},
-"LM6125": {"c": "Pensiero politico islamico: tanti autori e correnti da distinguere.", "g": "Molti autori e testi."},
-"LM0215": {"c": "Basi del diritto comparato: concetti nuovi ma introduttivi.", "g": "Dimensione normale."},
-"LM8120": {"c": "Project Cycle Management: strumenti pratici, poca teoria.", "g": "Programma pratico, centrato sul progetto."},
-"LM5020": {"c": "Energia e relazioni internazionali in Medio Oriente: storia e teorie politiche.", "g": "Tre moduli di dimensione normale."},
-"LM2200": {"c": "Concetti religiosi ed etici dell'islam: discorsivo.", "g": "Programma contenuto."}
+"10628014": {
+"c": "Algoritmi di data mining su testi, transazioni e grafi: serve ragionare in modo algoritmico, ma non è teoria pura.",
+"g": "Tanti argomenti diversi più un laboratorio."
+},
+"10629400": {
+"c": "Machine learning dalle basi fino a CNN e transformer, più network science: ampio ma a livello introduttivo.",
+"g": "Tre blocchi grandi (ML, reti, data science): programma molto ampio."
+},
+"10631198": {
+"c": "Statistical learning con fondamenti teorici solidi, su due semestri.",
+"g": "Corso annuale in due moduli: tantissimo materiale."
+},
+"10629278": {
+"c": "Segnali (Fourier, campionamento, filtri) più reti di telecomunicazione: matematica tecnica e argomenti lontani dalla statistica.",
+"g": "Due moduli completi in un solo esame."
+},
+"10628766": {
+"c": "Ottimizzazione per il machine learning: analisi, convergenza degli algoritmi, SVM e reti profonde.",
+"g": "Programma concentrato su pochi temi, ma tecnici."
+},
+"10627257": {
+"c": "Processi stocastici con dimostrazioni di teoremi e processi gaussiani: tra i più teorici del corso.",
+"g": "Tre parti, ognuna accorciabile in base alla classe."
+},
+"10629145": {
+"c": "Machine learning statistico: in genere teoria impegnativa. Scheda ufficiale vuota, voto stimato dal titolo.",
+"g": "Scheda vuota: stima media."
+},
+"10632153": {
+"c": "Database relazionali e non relazionali, modellazione e interrogazione: concetti pratici, poca matematica.",
+"g": "Programma di dimensione normale."
+},
+"10626985": {
+"c": "Cloud, Docker, AWS, MapReduce e Spark: soprattutto tecnologie da imparare a usare.",
+"g": "Tante tecnologie diverse da conoscere."
+},
+"10629620": {
+"c": "PageRank, HITS, minhash e ricerca dei vicini: algoritmi con una parte di analisi matematica.",
+"g": "Due parti, di dimensione normale."
+},
+"10627797": {
+"c": "Crittografia e privacy differenziale: concetti matematici non banali, ma spiegati a livello applicativo.",
+"g": "Tre blocchi (crittografia, applicazioni, privacy) per 6 CFU."
+},
+"10627301": {
+"c": "Deep learning per la visione (detection, pose estimation, multi-task): argomenti avanzati e moderni.",
+"g": "Teoria più assignment e progetto: tanto lavoro."
+},
+"10630022": {
+"c": "Teoria dei grafi e modelli di rete: intuitivi, con una matematica moderata.",
+"g": "Programma lungo ma con argomenti collegati."
+},
+"10628568": {
+"c": "Algoritmi per big data (hashing, sketch, SVD, streaming): serve dimestichezza con probabilità e algebra lineare.",
+"g": "Diversi blocchi di algoritmi, nella media per 6 CFU."
+},
+"10626845": {
+"c": "Fourier, ottimizzazione convessa, rappresentazioni sparse e segnali su grafi: molta matematica.",
+"g": "Due parti dense per 6 CFU."
+},
+"10629285": {
+"c": "IoT, protocolli wireless e reti veicolari: soprattutto descrittivo e tecnologico.",
+"g": "Due parti con tanti moduli."
+},
+"10629491": {
+"c": "Modelli teorici di grafi, propagazione, influence maximization e graph ML: argomenti di livello ricerca.",
+"g": "Tanti temi, ma se ne trattano alcuni."
+},
+"10627261": {
+"c": "Teoria dei giochi algoritmica e mechanism design: ragionamento matematico astratto.",
+"g": "Molti argomenti (aste, mercati, giochi, scelta sociale, apprendimento)."
+},
+"10626986": {
+"c": "Modelli quantitativi per economia e management a livello applicativo, poca teoria.",
+"g": "Il voto viene da laboratori e project work, poca roba da studiare."
+},
+"10629042": {
+"c": "Econometria applicata standard (regressione, IV, panel, RDD, diff-in-diff).",
+"g": "Programma compatto e classico."
+},
+"10628710": {
+"c": "Biologia molecolare di base più reti per geni e farmaci: nuovo per chi viene dalla statistica, ma non matematico.",
+"g": "Dimensione normale."
+},
+"10626711": {
+"c": "Big data nelle statistiche ufficiali: temi soprattutto discorsivi e di governance.",
+"g": "Programma contenuto."
+},
+"10627219": {
+"c": "Network science, biologia e modelli epidemici compartimentali: matematica moderata.",
+"g": "Dimensione normale."
+},
+"10627491": {
+"c": "Reti neurali dalle basi ai modelli su grafi e attenzione: tecnico ma molto guidato dai laboratori.",
+"g": "Otto blocchi, nella media."
+},
+"10631208": {
+"c": "Microeconomia delle industrie di rete (prezzi, effetti di rete, lock-in): concetti economici e qualche esercizio.",
+"g": "Due unità con letture."
+},
+"10629399": {
+"c": "Telerilevamento: fisica di base e tecniche di elaborazione immagini, soprattutto descrittivo.",
+"g": "Dimensione normale."
+},
+"10627209": {
+"c": "Geodesia, GPS e fotogrammetria: formule tecniche ma applicate negli esercizi.",
+"g": "Tanti esercizi da svolgere e relazionare."
+},
+"10627300": {
+"c": "Diritto europeo dei dati (GDPR e AI): concetti giuridici, nessuna matematica.",
+"g": "Diverse normative da conoscere."
+},
+"10628123": {
+"c": "Modelli generativi profondi (probabilistica, inferenza approssimata) applicati all'audio: avanzato.",
+"g": "Programma mirato, con un progetto."
+},
+"10626667": {
+"c": "Inferenza bayesiana e teoria delle decisioni: teoria statistica rigorosa con tanti esercizi.",
+"g": "Tre parti ampie."
+},
+"10631982": {
+"c": "Dati longitudinali e di sopravvivenza: modelli statistici avanzati ma ben codificati.",
+"g": "Due argomenti grandi in un esame."
+},
+"10626614": {
+"c": "Martingale, moto browniano e integrazione stocastica con dimostrazioni: molto teorico.",
+"g": "Due moduli di probabilità avanzata."
+},
+"10625826": {
+"c": "Teoria del campionamento (Horvitz-Thompson, stima della varianza): matematica statistica rigorosa.",
+"g": "Tanti disegni di campionamento da conoscere."
+},
+"10632061": {
+"c": "Modelli a effetti misti e analisi di sopravvivenza: statistica avanzata.",
+"g": "Due blocchi grandi per 6 CFU."
+},
+"10627833": {
+"c": "Demografia matematica (funzioni di rischio, Lee-Carter, popolazioni stabili).",
+"g": "Programma compatto."
+},
+"10629512": {
+"c": "Epidemiologia nutrizionale e inferenza causale: concetti metodologici, matematica moderata.",
+"g": "Dimensione normale."
+},
+"10628343": {
+"c": "Metodi statistici per dati genetici, modelli a variabili latenti.",
+"g": "Due parti, una applicativa."
+},
+"10628570": {
+"c": "Disegno di studi clinici con approccio frequentista e bayesiano: metodologico più che matematico.",
+"g": "Tanti argomenti sui trial clinici."
+},
+"10629542": {
+"c": "Misure della salute di una popolazione: concetti, poca matematica.",
+"g": "Programma leggero."
+},
+"10628281": {
+"c": "Geostatistica, stima bayesiana e valori estremi: statistica avanzata.",
+"g": "Molti modelli diversi."
+},
+"10627898": {
+"c": "Modelli di decisione e ottimizzazione multi-obiettivo: matematica applicata di livello medio.",
+"g": "Quattro parti."
+},
+"10628681": {
+"c": "Bioinformatica e reti biologiche: nuovo ma non matematico.",
+"g": "Dimensione normale per 9 CFU."
+},
+"10626189": {
+"c": "Epidemiologia: disegni di studio, bias e confondimento, più concettuale che matematica.",
+"g": "Molti argomenti, ma discorsivi."
+},
+"10631980": {
+"c": "Clustering e riduzione della dimensionalità: metodi intuitivi con un po' di teoria.",
+"g": "Programma compatto."
+},
+"10631979": {
+"c": "Database NoSQL e calcolo distribuito: soprattutto tecnologie e programmazione.",
+"g": "Tanti sistemi diversi."
+},
+"10627899": {
+"c": "Monte Carlo, bootstrap, EM in R: metodi computazionali di livello medio.",
+"g": "Programma di dimensione normale."
+},
+"10629459": {
+"c": "Ottimizzazione lineare, non lineare e intera con teoria e algoritmi: molto matematico.",
+"g": "Quattro parti grandi più il laboratorio."
+},
+"10629555": {
+"c": "Statistica di base (descrittiva, test, regressione semplice).",
+"g": "Programma piccolo, da corso introduttivo."
+},
+"10627441": {
+"c": "Metodi di previsione: scheda ufficiale vuota, voto stimato dal titolo.",
+"g": "Scheda vuota: stima media."
+},
+"10628695": {
+"c": "Geostatistica, stima bayesiana e valori estremi: statistica avanzata.",
+"g": "Stessi argomenti della versione da 9 CFU, meno approfonditi."
+},
+"10629641": {
+"c": "Componenti principali, correlazione canonica e altri metodi multivariati: algebra delle matrici.",
+"g": "Quattro parti."
+},
+"10629027": {
+"c": "Network analysis sociale e misure di centralità: concetti accessibili, molto pratico in SAS.",
+"g": "Dimensione normale."
+},
+"10627348": {
+"c": "Serie storiche finanziarie (ARMA, radici unitarie, GARCH): econometria avanzata.",
+"g": "Cinque capitoli di un manuale."
+},
+"10628674": {
+"c": "Dati di popolazione, censimento e integrazione di dati: più organizzativo che matematico.",
+"g": "Programma variabile ma ampio."
+},
+"10630296": {
+"c": "Probabilità e statistica di base, con un po' di teoria (Kolmogorov, teoremi limite).",
+"g": "Due moduli completi: tanto materiale."
+},
+"10628698": {
+"c": "Demografia ed economia: soprattutto concetti e modelli teorici descrittivi.",
+"g": "Dimensione normale."
+},
+"10626311": {
+"c": "Stime e previsioni demografiche, anche stocastiche: tecnica moderata.",
+"g": "Cinque blocchi per 9 CFU."
+},
+"10625992": {
+"c": "Valutazione delle politiche: disegni di valutazione, più metodologico che matematico.",
+"g": "Dimensione normale."
+},
+"10628662": {
+"c": "Passeggiate aleatorie, moto browniano e processi di ramificazione con dimostrazioni rigorose.",
+"g": "Diversi processi, ognuno con i suoi teoremi."
+},
+"10632211": {
+"c": "Metodi per il supervised learning (la scheda sembra avere il programma di un altro corso): voto stimato.",
+"g": "Stima dalla scheda."
+},
+"10628131": {
+"c": "Probabilità e statistica di base: argomenti standard.",
+"g": "Programma classico di livello base."
+},
+"10626312": {
+"c": "Analisi dei dati e modelli avanzati: scheda ufficiale vuota, voto stimato dal titolo.",
+"g": "Scheda vuota: stima media."
+},
+"10628618": {
+"c": "Modelli bayesiani: teoria impegnativa (posteriori, calcolo) più R.",
+"g": "Homework, scritto e progetto: tanto lavoro."
+},
+"10627632": {
+"c": "Teoria del campionamento (Horvitz-Thompson, stima della varianza): matematica statistica rigorosa.",
+"g": "Tanti disegni di campionamento da conoscere."
+},
+"10628088": {
+"c": "Inferenza causale per l'econometria: concetti formali, programma breve.",
+"g": "Programma compatto."
+},
+"10626303": {
+"c": "Algoritmi e strutture dati: ragionamento algoritmico e analisi di complessità.",
+"g": "Programma classico di algoritmi."
+},
+"10630207": {
+"c": "Pandas, pulizia dei dati e ML/DL applicato: tanto pratico, poca teoria.",
+"g": "Due parti con tanti strumenti."
+},
+"10628033": {
+"c": "VARMA, cointegrazione e GARCH multivariati: econometria delle serie storiche avanzata.",
+"g": "Solo tre capitoli, ma densi."
+},
+"10627241": {
+"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria intermedia-avanzata.",
+"g": "Gli stessi temi della versione da 9 CFU, meno dettagliati."
+},
+"10629124": {
+"c": "Dati panel, funzioni di produzione e frontiere stocastiche: econometria intermedia-avanzata.",
+"g": "Versione da 9 CFU: tutti i blocchi in dettaglio."
+},
+"10627831": {
+"c": "Tassi di cambio e politiche in economia aperta: macroeconomia di livello medio.",
+"g": "Programma ampio."
+},
+"10630863": {
+"c": "Economia e finanza dello sviluppo: scheda senza contenuti, voto stimato dal titolo.",
+"g": "Due moduli: stima."
+},
+"10626857": {
+"c": "Econometria su casi reali (variabili binarie, censura, Monte Carlo).",
+"g": "Dimensione normale."
+},
+"10632212": {
+"c": "Come si producono le statistiche ufficiali: organizzativo e descrittivo.",
+"g": "Programma leggero."
+},
+"10632358": {
+"c": "Modelli bayesiani: teoria impegnativa (posteriori, calcolo) più R.",
+"g": "Versione da 6 CFU."
+},
+"10627146": {
+"c": "Organizzazioni internazionali e statistiche ufficiali: scheda vuota, probabilmente descrittivo.",
+"g": "Scheda vuota: stima."
+},
+"10628835": {
+"c": "Pulizia e integrazione dei dati ufficiali: scheda vuota, voto stimato dal titolo.",
+"g": "Scheda vuota: stima."
+},
+"10628694": {
+"c": "Metodologia delle indagini ed errori di misura: concetti metodologici.",
+"g": "Dimensione normale."
+},
+"10629640": {
+"c": "Demografia internazionale: indicatori e tendenze, soprattutto descrittivo.",
+"g": "Dimensione normale."
+},
+"LM3085": {
+"c": "Strumenti informatici per le lingue (documenti, alfabeti non latini, risorse online): molto pratico e semplice.",
+"g": "Programma leggero."
+},
+"LM055C": {
+"c": "Arabo standard settoriale: tanta morfosintassi e lessico da memorizzare.",
+"g": "Lingua da 12 CFU: tanto lessico e testi."
+},
+"LM056C": {
+"c": "Arabo avanzato per i media: traduzione, scrittura e lessici specialistici.",
+"g": "Cinque unità tematiche con molto lessico."
+},
+"LM057C": {
+"c": "Arabo standard avanzato per le scienze sociali, scritto e orale: il livello più alto del percorso.",
+"g": "Grammatica avanzata più testi e audiovisivi."
+},
+"LM3250": {
+"c": "Diritto islamico: concetti giuridici nuovi e termini in arabo.",
+"g": "Molti istituti giuridici da studiare."
+},
+"LM6190": {
+"c": "Geografia economica e politica su quattro temi: argomenti discorsivi e casi studio.",
+"g": "Quattro temi con letture."
+},
+"LM4000": {
+"c": "Politica economica dei paesi arabi: concetti economici e storia delle politiche.",
+"g": "Tre parti di dimensione normale."
+},
+"LM6125": {
+"c": "Pensiero politico islamico: tanti autori e correnti da distinguere.",
+"g": "Molti autori e testi."
+},
+"LM0215": {
+"c": "Basi del diritto comparato: concetti nuovi ma introduttivi.",
+"g": "Dimensione normale."
+},
+"LM8120": {
+"c": "Project Cycle Management: strumenti pratici, poca teoria.",
+"g": "Programma pratico, centrato sul progetto."
+},
+"LM5020": {
+"c": "Energia e relazioni internazionali in Medio Oriente: storia e teorie politiche.",
+"g": "Tre moduli di dimensione normale."
+},
+"LM2200": {
+"c": "Concetti religiosi ed etici dell'islam: discorsivo.",
+"g": "Programma contenuto."
+},
+"10631978": {
+"c": "Inferenza causale (risultati potenziali, effetti di una causa): concetti formali e sottili. Scheda completa non ancora uscita, voto stimato dagli obiettivi.",
+"g": "Stima dagli obiettivi del piano: programma ampio da 9 CFU con lavori di gruppo."
+},
+"10631981": {
+"c": "Modelli multivariati e clustering basato su modelli: statistica avanzata con programmazione in R/Matlab. Scheda completa non ancora uscita, voto stimato dagli obiettivi.",
+"g": "Stima dagli obiettivi del piano: dimensione normale per 9 CFU."
+}
 }

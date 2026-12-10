@@ -1,0 +1,21 @@
+{
+"_spiegazione": "Esami senza scheda ufficiale completa (2° anno del piano 2026/27, partono nel 2027/28): dati presi dagli obiettivi formativi del Percorso formativo.",
+"10631978": {
+  "inBreve": "Metodi statistici per l'inferenza causale: come capire e misurare l'effetto di una causa su un risultato, con dati reali e software statistici.",
+  "pratica": "Applicazioni con software statistici e lavori di gruppo su dati reali.",
+  "esame": [],
+  "lingua": "italiano",
+  "link": "https://corsidilaurea.uniroma1.it/it/course/33518/study-plan",
+  "fonte": "piano 2026/27",
+  "nota": "Esame del 2° anno: la scheda completa (programma, docenti, modalità d'esame) uscirà con il catalogo 2027/28. Per ora ci sono solo gli obiettivi del piano di studio."
+},
+"10631981": {
+  "inBreve": "Modelli statistici multivariati per analizzare matrici di dati complesse e spesso grandi, in particolare il clustering basato su modelli.",
+  "pratica": "Si programmano e applicano i modelli con software statistici (R/Matlab) su dati reali, con lettura di articoli scientifici e attività di gruppo.",
+  "esame": [],
+  "lingua": "italiano",
+  "link": "https://corsidilaurea.uniroma1.it/it/course/33518/study-plan",
+  "fonte": "piano 2026/27",
+  "nota": "Esame del 2° anno: la scheda completa (programma, docenti, modalità d'esame) uscirà con il catalogo 2027/28. Per ora ci sono solo gli obiettivi del piano di studio."
+}
+}

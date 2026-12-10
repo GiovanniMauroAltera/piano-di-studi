@@ -1319,9 +1319,9 @@
   </div>
 </dialog>
 
-<script src="corsi.js?v=2"></script>
-<script src="guida.js?v=2"></script>
-<script src="difficolta.js?v=3"></script>
+<script src="corsi.js?v=3"></script>
+<script src="guida.js?v=3"></script>
+<script src="difficolta.js?v=4"></script>
 <script>
 // La pagina non si deve mai ingrandire: su iPhone lo zoom con due dita va bloccato a mano
 document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); });
@@ -1445,7 +1445,42 @@ function completaDati(letti) {
   if (!letti.laurea) { letti.laurea = laureaVuota(); }
   // i piani fatti prima della scelta del corso sono di Data Science
   if (letti.corso === undefined) { letti.corso = "ds"; }
+  migraCodiciEsami(letti);
   return letti;
+}
+
+// Con il piano 2026/27 molti esami hanno un codice nuovo (MIGRAZIONE_ESAMI in corsi.js):
+// scelte, note, voti, consigli, colori, date del diario e lezioni passano dal codice vecchio a quello nuovo.
+function migraCodiciEsami(letti) {
+  if (typeof MIGRAZIONE_ESAMI === "undefined") {
+    return;
+  }
+  var campi = ["scelti", "note", "esiti", "consigli", "coloriEsami"];
+  for (var vecchio in MIGRAZIONE_ESAMI) {
+    var nuovo = MIGRAZIONE_ESAMI[vecchio];
+    for (var c = 0; c < campi.length; c++) {
+      var campo = letti[campi[c]];
+      if (campo && campo[vecchio] !== undefined) {
+        if (campo[nuovo] === undefined) {
+          campo[nuovo] = campo[vecchio];
+        }
+        delete campo[vecchio];
+      }
+    }
+  }
+  for (var i = 0; i < letti.impegni.length; i++) {
+    if (MIGRAZIONE_ESAMI[letti.impegni[i].esame]) {
+      letti.impegni[i].esame = MIGRAZIONE_ESAMI[letti.impegni[i].esame];
+    }
+  }
+  for (var semestre in letti.orari) {
+    var lezioni = letti.orari[semestre];
+    for (var l = 0; l < lezioni.length; l++) {
+      if (MIGRAZIONE_ESAMI[lezioni[l].esame]) {
+        lezioni[l].esame = MIGRAZIONE_ESAMI[lezioni[l].esame];
+      }
+    }
+  }
 }
 
 function caricaDati() {

@@ -21,7 +21,7 @@
   "totale": 7.61
  },
  {
-  "id": "10610252",
+  "id": "10626845",
   "nome": "Signal Processing for Machine Learning",
   "corsi": [
    "Data Science"
@@ -42,7 +42,7 @@
   "totale": 7.44
  },
  {
-  "id": "10616532",
+  "id": "10627261",
   "nome": "Economics and Computation",
   "corsi": [
    "Data Science"
@@ -67,6 +67,7 @@
   "id": "10632358",
   "nome": "Bayesian modelling",
   "corsi": [
+   "Quantitative economics",
    "Official Statistics"
   ],
   "cfu": 6,
@@ -87,7 +88,7 @@
   "totale": 7.3
  },
  {
-  "id": "10600155",
+  "id": "10628033",
   "nome": "Multiple time series modelling",
   "corsi": [
    "Data analyst",
@@ -179,7 +180,7 @@
   "totale": 7.24
  },
  {
-  "id": "10621189",
+  "id": "10627301",
   "nome": "Advanced Machine Learning and Computer Vision",
   "corsi": [
    "Data Science"
@@ -202,7 +203,7 @@
   "totale": 7.24
  },
  {
-  "id": "10621176",
+  "id": "10628123",
   "nome": "Generative Models for Audio",
   "corsi": [
    "Data Science"
@@ -223,7 +224,7 @@
   "totale": 7.1
  },
  {
-  "id": "10612127",
+  "id": "10627348",
   "nome": "Econometria finanziaria",
   "corsi": [
    "Data analytics"
@@ -245,7 +246,7 @@
   "totale": 7.0
  },
  {
-  "id": "1044406",
+  "id": "10628568",
   "nome": "Big Data Computing",
   "corsi": [
    "Data Science"
@@ -337,31 +338,8 @@
   "nome": "Bayesian modelling",
   "corsi": [
    "Data analyst",
-   "Quantitative economics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "homework",
-   "scritto",
-   "progetto",
-   "presentazione"
-  ],
-  "c": 8,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 7.5,
-  "contenuto": 8,
-  "cfu_difficolta": 5.29,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.62
- },
- {
-  "id": "1055949",
-  "nome": "Bayesian modelling",
-  "corsi": [
-   "Data analyst",
-   "Quantitative economics"
+   "Quantitative economics",
+   "Official Statistics"
   ],
   "cfu": 9,
   "prove": [
@@ -402,10 +380,35 @@
   "totale": 6.6
  },
  {
+  "id": "10625826",
+  "nome": "Teoria dei campioni",
+  "corsi": [
+   "Biostatistica",
+   "Data analytics",
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [
+   "scritto",
+   "orale",
+   "progetto"
+  ],
+  "c": 7,
+  "g": 7,
+  "scheda_vuota": false,
+  "tipologia": 9.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 4.75,
+  "punti_cfu": 5.5,
+  "totale": 6.5
+ },
+ {
   "id": "10629145",
   "nome": "Statistical Machine Learning",
   "corsi": [
    "Data Science",
+   "Data analytics",
    "Data analyst",
    "Quantitative economics"
   ],
@@ -446,30 +449,6 @@
   "totale": 6.5
  },
  {
-  "id": "10625826",
-  "nome": "Teoria dei campioni",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics",
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale",
-   "progetto"
-  ],
-  "c": 7,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 9.5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 6.5
- },
- {
   "id": "10629620",
   "nome": "Natural Language Processing and Text Mining",
   "corsi": [
@@ -490,27 +469,6 @@
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
   "totale": 6.49
- },
- {
-  "id": "1038458",
-  "nome": "Analisi dei dati di sopravvivenza e longitudinali",
-  "corsi": [
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 7,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 6.25,
-  "punti_cfu": 5.5,
-  "totale": 6.42
  },
  {
   "id": "10631982",
@@ -557,33 +515,11 @@
   "totale": 6.4
  },
  {
-  "id": "10589835",
-  "nome": "Computational statistics",
-  "corsi": [
-   "Data analyst",
-   "Official Statistics"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "pratica",
-   "progetto"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 8.5,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.29
- },
- {
   "id": "10627899",
   "nome": "Computational statistics",
   "corsi": [
    "Data analytics",
+   "Data analyst",
    "Quantitative economics",
    "Official Statistics"
   ],
@@ -648,30 +584,10 @@
   "totale": 6.2
  },
  {
-  "id": "1047222",
-  "nome": "Efficiency and Productivity Analysis",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 6.19
- },
- {
-  "id": "10616485",
+  "id": "10627241",
   "nome": "Panel data modelling",
   "corsi": [
+   "Data Science",
    "Data analyst",
    "Official Statistics"
   ],
@@ -712,7 +628,7 @@
   "totale": 6.12
  },
  {
-  "id": "10616533",
+  "id": "10629491",
   "nome": "Graph Mining and Applications",
   "corsi": [
    "Data Science"
@@ -734,7 +650,7 @@
   "totale": 6.1
  },
  {
-  "id": "10589782",
+  "id": "10628343",
   "nome": "Metodi statistici per la genetica",
   "corsi": [
    "Biostatistica"
@@ -754,28 +670,6 @@
   "cfu_grandezza": 5.5,
   "punti_cfu": 1.0,
   "totale": 6.05
- },
- {
-  "id": "10612088",
-  "nome": "Metodi per l'inferenza causale",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 7,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 5.5,
-  "totale": 5.97
  },
  {
   "id": "LM055C",
@@ -799,32 +693,12 @@
   "totale": 5.96
  },
  {
-  "id": "10616635",
-  "nome": "Panel data modelling",
-  "corsi": [
-   "Official Statistics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "orale"
-  ],
-  "c": 6,
-  "g": 8,
-  "scheda_vuota": false,
-  "tipologia": 8,
-  "contenuto": 6,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 6.25,
-  "punti_cfu": 5.5,
-  "totale": 5.9
- },
- {
   "id": "10626312",
   "nome": "Advances in data analysis and statistical modelling",
   "corsi": [
    "Data analyst",
-   "Quantitative economics"
+   "Quantitative economics",
+   "Official Statistics"
   ],
   "cfu": 9,
   "prove": [],
@@ -842,7 +716,8 @@
   "id": "10629124",
   "nome": "Panel data modelling",
   "corsi": [
-   "Quantitative economics"
+   "Quantitative economics",
+   "Official Statistics"
   ],
   "cfu": 9,
   "prove": [
@@ -860,11 +735,12 @@
   "totale": 5.9
  },
  {
-  "id": "10589834",
-  "nome": "Advances in data analysis and statistical modelling",
+  "id": "10631978",
+  "nome": "Causal machine learning",
   "corsi": [
-   "Data analyst",
-   "Official Statistics"
+   "Biostatistica",
+   "Data analytics",
+   "Demografico sociale"
   ],
   "cfu": 9,
   "prove": [],
@@ -877,24 +753,6 @@
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
   "totale": 5.9
- },
- {
-  "id": "1047208",
-  "nome": "Statistical learning",
-  "corsi": [
-   "Data analytics"
-  ],
-  "cfu": 6,
-  "prove": [],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.89
  },
  {
   "id": "10629400",
@@ -920,7 +778,7 @@
   "totale": 5.8
  },
  {
-  "id": "10621175",
+  "id": "10627491",
   "nome": "Neural Networks for Data Science",
   "corsi": [
    "Data Science"
@@ -941,30 +799,7 @@
   "totale": 5.79
  },
  {
-  "id": "1038218",
-  "nome": "Computational Statistics",
-  "corsi": [
-   "Quantitative economics",
-   "Official Statistics"
-  ],
-  "cfu": 9,
-  "prove": [
-   "scritto",
-   "pratica",
-   "progetto"
-  ],
-  "c": 6,
-  "g": 7,
-  "scheda_vuota": false,
-  "tipologia": 8.5,
-  "contenuto": 6,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 5.78
- },
- {
-  "id": "1044607",
+  "id": "10628570",
   "nome": "Disegno e analisi delle prove cliniche",
   "corsi": [
    "Biostatistica"
@@ -983,6 +818,25 @@
   "cfu_grandezza": 4.75,
   "punti_cfu": 5.5,
   "totale": 5.68
+ },
+ {
+  "id": "10631981",
+  "nome": "Model-based clustering",
+  "corsi": [
+   "Data analytics",
+   "Demografico sociale"
+  ],
+  "cfu": 9,
+  "prove": [],
+  "c": 7,
+  "g": 6,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 7,
+  "cfu_difficolta": 4.43,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 5.5,
+  "totale": 5.67
  },
  {
   "id": "10630296",
@@ -1026,7 +880,7 @@
   "totale": 5.62
  },
  {
-  "id": "1047214",
+  "id": "10627797",
   "nome": "Data Privacy and Security",
   "corsi": [
    "Data Science"
@@ -1067,7 +921,7 @@
   "totale": 5.58
  },
  {
-  "id": "10589567",
+  "id": "10628695",
   "nome": "Spatial statistics and statistical tools for environmental data",
   "corsi": [
    "Data analytics"
@@ -1088,7 +942,7 @@
   "totale": 5.56
  },
  {
-  "id": "10612043",
+  "id": "10627441",
   "nome": "Metodi di previsione",
   "corsi": [
    "Data analytics"
@@ -1106,7 +960,7 @@
   "totale": 5.55
  },
  {
-  "id": "10589824",
+  "id": "10629641",
   "nome": "Analisi statistica delle strutture relazionali",
   "corsi": [
    "Data analytics"
@@ -1149,6 +1003,28 @@
   "totale": 5.45
  },
  {
+  "id": "10627898",
+  "nome": "Data driven decision making",
+  "corsi": [
+   "Biostatistica",
+   "Data analytics",
+   "Data analyst"
+  ],
+  "cfu": 6,
+  "prove": [
+   "scritto"
+  ],
+  "c": 6,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 4,
+  "contenuto": 6,
+  "cfu_difficolta": 6.14,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 5.39
+ },
+ {
   "id": "10626303",
   "nome": "Algorithms and data structures",
   "corsi": [
@@ -1171,51 +1047,7 @@
   "totale": 5.39
  },
  {
-  "id": "10589563",
-  "nome": "Data driven decision making",
-  "corsi": [
-   "Biostatistica",
-   "Data analytics",
-   "Data analyst"
-  ],
-  "cfu": 6,
-  "prove": [
-   "scritto"
-  ],
-  "c": 6,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 4,
-  "contenuto": 6,
-  "cfu_difficolta": 6.14,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 5.39
- },
- {
-  "id": "10589781",
-  "nome": "Modelli statistici corso avanzato",
-  "corsi": [
-   "Data analytics",
-   "Demografico sociale"
-  ],
-  "cfu": 9,
-  "prove": [
-   "pratica",
-   "presentazione"
-  ],
-  "c": 7,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 7,
-  "cfu_difficolta": 4.43,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 5.5,
-  "totale": 5.37
- },
- {
-  "id": "1047802",
+  "id": "10628281",
   "nome": "Spatial statistics and statistical tools for environmental data",
   "corsi": [
    "Biostatistica",
@@ -1238,7 +1070,7 @@
   "totale": 5.3
  },
  {
-  "id": "10621435",
+  "id": "10629285",
   "nome": "Smart Environments and Cyber Physical Spaces",
   "corsi": [
    "Data Science"
@@ -1260,7 +1092,7 @@
   "totale": 5.28
  },
  {
-  "id": "10621190",
+  "id": "10630022",
   "nome": "Network Science and Complex Systems",
   "corsi": [
    "Data Science"
@@ -1323,7 +1155,7 @@
   "totale": 5.15
  },
  {
-  "id": "10621659",
+  "id": "10631208",
   "nome": "Economics of Network Industries",
   "corsi": [
    "Data Science"
@@ -1366,7 +1198,27 @@
   "totale": 5.05
  },
  {
-  "id": "10589730",
+  "id": "LM6125",
+  "nome": "Storia del pensiero politico dei paesi islamici",
+  "corsi": [
+   "Paesi arabi"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 5,
+  "g": 6,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 5,
+  "cfu_difficolta": 4.86,
+  "cfu_grandezza": 7.75,
+  "punti_cfu": 1.0,
+  "totale": 4.98
+ },
+ {
+  "id": "10627209",
   "nome": "Geomatics and Geoinformation",
   "corsi": [
    "Data Science"
@@ -1407,35 +1259,15 @@
   "totale": 4.98
  },
  {
-  "id": "LM6125",
-  "nome": "Storia del pensiero politico dei paesi islamici",
+  "id": "10628710",
+  "nome": "Bioinformatics and Network Medicine",
   "corsi": [
-   "Paesi arabi"
+   "Data Science"
   ],
   "cfu": 6,
   "prove": [
+   "progetto",
    "orale"
-  ],
-  "c": 5,
-  "g": 6,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 5,
-  "cfu_difficolta": 4.86,
-  "cfu_grandezza": 7.75,
-  "punti_cfu": 1.0,
-  "totale": 4.98
- },
- {
-  "id": "10629512",
-  "nome": "Methods for nutritional epidemiology and genetics",
-  "corsi": [
-   "Biostatistica"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale",
-   "progetto"
   ],
   "c": 5,
   "g": 5,
@@ -1448,7 +1280,7 @@
   "totale": 4.95
  },
  {
-  "id": "10593053",
+  "id": "10627219",
   "nome": "Digital Epidemiology and Precision Medicine",
   "corsi": [
    "Data Science"
@@ -1490,15 +1322,15 @@
   "totale": 4.95
  },
  {
-  "id": "10593052",
-  "nome": "Bioinformatics and Network Medicine",
+  "id": "10629512",
+  "nome": "Methods for nutritional epidemiology and genetics",
   "corsi": [
-   "Data Science"
+   "Biostatistica"
   ],
   "cfu": 6,
   "prove": [
-   "progetto",
-   "orale"
+   "orale",
+   "progetto"
   ],
   "c": 5,
   "g": 5,
@@ -1556,24 +1388,6 @@
   "totale": 4.88
  },
  {
-  "id": "10616804",
-  "nome": "Development economics and finance",
-  "corsi": [
-   "Quantitative economics"
-  ],
-  "cfu": 9,
-  "prove": [],
-  "c": 5,
-  "g": 7,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 5,
-  "cfu_difficolta": 2.71,
-  "cfu_grandezza": 4.75,
-  "punti_cfu": 5.5,
-  "totale": 4.85
- },
- {
   "id": "10630863",
   "nome": "Development economics and finance",
   "corsi": [
@@ -1614,7 +1428,7 @@
   "totale": 4.75
  },
  {
-  "id": "10589830",
+  "id": "10626311",
   "nome": "Stime e previsioni di popolazione",
   "corsi": [
    "Demografico sociale"
@@ -1634,7 +1448,7 @@
   "totale": 4.55
  },
  {
-  "id": "1047218",
+  "id": "10629399",
   "nome": "Earth Observation Data Analysis",
   "corsi": [
    "Data Science"
@@ -1678,7 +1492,7 @@
   "totale": 4.51
  },
  {
-  "id": "10606356",
+  "id": "10626189",
   "nome": "Statistica medica",
   "corsi": [
    "Biostatistica"
@@ -1696,27 +1510,6 @@
   "cfu_grandezza": 7.75,
   "punti_cfu": 1.0,
   "totale": 4.38
- },
- {
-  "id": "10632153",
-  "nome": "Data Management for Data Science",
-  "corsi": [
-   "Data Science"
-  ],
-  "cfu": 6,
-  "prove": [
-   "progetto",
-   "orale"
-  ],
-  "c": 4,
-  "g": 5,
-  "scheda_vuota": false,
-  "tipologia": 6.5,
-  "contenuto": 4,
-  "cfu_difficolta": 3.57,
-  "cfu_grandezza": 5.5,
-  "punti_cfu": 1.0,
-  "totale": 4.34
  },
  {
   "id": "10628694",
@@ -1740,7 +1533,28 @@
   "totale": 4.34
  },
  {
-  "id": "10592835",
+  "id": "10632153",
+  "nome": "Data Management for Data Science",
+  "corsi": [
+   "Data Science"
+  ],
+  "cfu": 6,
+  "prove": [
+   "progetto",
+   "orale"
+  ],
+  "c": 4,
+  "g": 5,
+  "scheda_vuota": false,
+  "tipologia": 6.5,
+  "contenuto": 4,
+  "cfu_difficolta": 3.57,
+  "cfu_grandezza": 5.5,
+  "punti_cfu": 1.0,
+  "totale": 4.34
+ },
+ {
+  "id": "10628681",
   "nome": "Bioinformatica e medicina computazionale",
   "corsi": [
    "Biostatistica"
@@ -1781,7 +1595,7 @@
   "totale": 4.24
  },
  {
-  "id": "10589573",
+  "id": "10625992",
   "nome": "Strumenti e metodi della valutazione",
   "corsi": [
    "Demografico sociale"
@@ -1883,7 +1697,7 @@
   "totale": 3.9
  },
  {
-  "id": "10596189",
+  "id": "10629027",
   "nome": "Social network analysis",
   "corsi": [
    "Data analytics",
@@ -1944,7 +1758,7 @@
   "totale": 3.81
  },
  {
-  "id": "10589580",
+  "id": "10629640",
   "nome": "International demography",
   "corsi": [
    "Official Statistics"
@@ -1985,7 +1799,25 @@
   "totale": 3.43
  },
  {
-  "id": "1056085",
+  "id": "10627146",
+  "nome": "The role of international organizations in producing official statistics",
+  "corsi": [
+   "Official Statistics"
+  ],
+  "cfu": 6,
+  "prove": [],
+  "c": 3,
+  "g": 4,
+  "scheda_vuota": true,
+  "tipologia": 6.5,
+  "contenuto": 3,
+  "cfu_difficolta": 2.29,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 1.0,
+  "totale": 3.4
+ },
+ {
+  "id": "10626711",
   "nome": "Big Data for Official Statistics",
   "corsi": [
    "Data Science",
@@ -2007,25 +1839,7 @@
   "totale": 3.4
  },
  {
-  "id": "10627146",
-  "nome": "The role of international organizations in producing official statistics",
-  "corsi": [
-   "Official Statistics"
-  ],
-  "cfu": 6,
-  "prove": [],
-  "c": 3,
-  "g": 4,
-  "scheda_vuota": true,
-  "tipologia": 6.5,
-  "contenuto": 3,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 1.0,
-  "totale": 3.4
- },
- {
-  "id": "10621177",
+  "id": "10627300",
   "nome": "European Data Law in a Global Digital Economy",
   "corsi": [
    "Data Science"
@@ -2066,50 +1880,31 @@
   "totale": 3.2
  },
  {
+  "id": "10629542",
+  "nome": "Statistica sanitaria",
+  "corsi": [
+   "Biostatistica",
+   "Demografico sociale"
+  ],
+  "cfu": 6,
+  "prove": [
+   "orale"
+  ],
+  "c": 3,
+  "g": 4,
+  "scheda_vuota": false,
+  "tipologia": 5,
+  "contenuto": 3,
+  "cfu_difficolta": 2.29,
+  "cfu_grandezza": 3.25,
+  "punti_cfu": 1.0,
+  "totale": 3.1
+ },
+ {
   "id": "10632212",
   "nome": "Data production process in official statistics",
   "corsi": [
    "Official Statistics"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 3,
-  "g": 4,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 3,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 1.0,
-  "totale": 3.1
- },
- {
-  "id": "10589539",
-  "nome": "Statistica sanitaria",
-  "corsi": [
-   "Biostatistica"
-  ],
-  "cfu": 6,
-  "prove": [
-   "orale"
-  ],
-  "c": 3,
-  "g": 4,
-  "scheda_vuota": false,
-  "tipologia": 5,
-  "contenuto": 3,
-  "cfu_difficolta": 2.29,
-  "cfu_grandezza": 3.25,
-  "punti_cfu": 1.0,
-  "totale": 3.1
- },
- {
-  "id": "10629542",
-  "nome": "Statistica sanitaria",
-  "corsi": [
-   "Demografico sociale"
   ],
   "cfu": 6,
   "prove": [

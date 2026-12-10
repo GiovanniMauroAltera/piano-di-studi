@@ -234,7 +234,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "1047214": {
+ "10627797": {
   "docenti": [
    "Daniele Venturi"
   ],
@@ -253,7 +253,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10621189": {
+ "10627301": {
   "docenti": [
    "Fabio Galasso"
   ],
@@ -283,7 +283,7 @@ var GUIDA = {
    "presentazione"
   ]
  },
- "10621190": {
+ "10630022": {
   "docenti": [
    "Walter Quattrociocchi"
   ],
@@ -317,7 +317,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "1044406": {
+ "10628568": {
   "docenti": [
    "Aristidis Anagnostopoulos",
    "Luca Becchetti"
@@ -353,7 +353,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10610252": {
+ "10626845": {
   "docenti": [
    "Sergio Barbarossa",
    "Paolo Di Lorenzo"
@@ -382,7 +382,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10621435": {
+ "10629285": {
   "docenti": [
    "Stefania Colonnese",
    "Pietro Spadaccino"
@@ -418,7 +418,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10616533": {
+ "10629491": {
   "docenti": [
    "Aristidis Anagnostopoulos"
   ],
@@ -451,7 +451,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10616532": {
+ "10627261": {
   "docenti": [
    "Stefano Leonardi",
    "Johannes Bruestle"
@@ -552,7 +552,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10593052": {
+ "10628710": {
   "docenti": [
    "Manuela Petti",
    "Paolo Tieri"
@@ -579,7 +579,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "1056085": {
+ "10626711": {
   "docenti": [
    "Filomena Maggino"
   ],
@@ -612,7 +612,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10593053": {
+ "10627219": {
   "docenti": [
    "Manuela Petti"
   ],
@@ -646,7 +646,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10621175": {
+ "10627491": {
   "docenti": [
    "Simone Scardapane"
   ],
@@ -677,7 +677,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10621659": {
+ "10631208": {
   "docenti": [
    "Pierfrancesco Reverberi"
   ],
@@ -709,7 +709,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "1047218": {
+ "10629399": {
   "docenti": [
    "Ferdinando Nunziata"
   ],
@@ -743,7 +743,7 @@ var GUIDA = {
    "presentazione"
   ]
  },
- "10589730": {
+ "10627209": {
   "docenti": [
    "Mattia Giovanni Crespi"
   ],
@@ -775,29 +775,7 @@ var GUIDA = {
    "scritto"
   ]
  },
- "1047222": {
-  "docenti": [
-   "Bernardo Maggi"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "prerequisiti": "Important (not compulsory) exams are Economic Statistics I, Mathematics I-III and Probability. It may be of help fundamentals in Economics, Econometrics, Stochastic Processes, Optimization.",
-  "testi": [
-   "Wooldridge, J.M, (2002), ”Econometric Analysis of Cross Section and Panel Data”, The MIT Press Cambridge, Massachusetts London, England (For panel Data).",
-   "Maggi B. (2019), Lecture note (Some notions of Part I and Part II).",
-   "Maggi B., Guida M., (2011), Modelling non-performing loans probability in the commercial banking system: efficiency and effectiveness related to credit risk in Italy,…"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33519/attendance/lesson/b269cfe6-c43e-4260-9c8b-ffbb477b8941/2/2/77a95ae7-0689-46c6-aa77-446972eb8cb2/410e64a1-81b7-46a1-aaa8-a9a6db41def7",
-  "fonte": "2026/27",
-  "inBreve": "Analisi di efficienza e produttività: dati panel, modelli di produzione, frontiere stocastiche e approcci parametrici ed empirici.",
-  "pratica": "Teoria e applicazioni empiriche su dataset reali.",
-  "esameTesto": "Scritto e orale.",
-  "esame": [
-   "scritto",
-   "orale"
-  ]
- },
- "10621177": {
+ "10627300": {
   "docenti": [
    "Salvatore Orlando"
   ],
@@ -828,7 +806,7 @@ var GUIDA = {
    "scritto"
   ]
  },
- "10621176": {
+ "10628123": {
   "docenti": [
    "Danilo Comminiello"
   ],
@@ -1057,7 +1035,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10589782": {
+ "10628343": {
   "docenti": [
    "Francesca Martella"
   ],
@@ -1087,7 +1065,7 @@ var GUIDA = {
    "presentazione"
   ]
  },
- "1044607": {
+ "10628570": {
   "docenti": [
    "Valeria Sambucini"
   ],
@@ -1108,9 +1086,11 @@ var GUIDA = {
    "orale"
   ]
  },
- "10589539": {
+ "10629542": {
   "docenti": [
-   "Leonardo Salvatore Alaimo"
+   "Leonardo Salvatore Alaimo",
+   "Marco Alfo'",
+   "Enrico Scalas"
   ],
   "lingua": "italiano",
   "frequenza": "facoltativa",
@@ -1119,7 +1099,12 @@ var GUIDA = {
    "b) Capacità di applicare conoscenza e comprensione",
    "c) Autonomia di giudizio",
    "d) Abilità comunicativa",
-   "e) Capacità di apprendimento"
+   "e) Capacità di apprendimento",
+   "Modelli di variabili aleatorie",
+   "Distribuzione delle statistiche campionarie",
+   "Stima parametrica puntuale",
+   "Stima parametrica per intervalli",
+   "Verifica di ipotesi parametriche, introduzione"
   ],
   "prerequisiti": "Nessun prerequisito.",
   "testi": [
@@ -1134,7 +1119,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "1047802": {
+ "10628281": {
   "docenti": [
    "Giovanna Jona Lasinio"
   ],
@@ -1168,7 +1153,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10589563": {
+ "10627898": {
   "docenti": [
    "Paolo Dell'Olmo"
   ],
@@ -1201,7 +1186,7 @@ var GUIDA = {
    "scritto"
   ]
  },
- "10592835": {
+ "10628681": {
   "docenti": [
    "Lorenzo Farina"
   ],
@@ -1220,37 +1205,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10612088": {
-  "docenti": [
-   "Roberto Rocci"
-  ],
-  "lingua": "italiano",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "Settimana\tArgomento",
-   "Definizioni di base, ipotesi ed esperimenti randomizzati",
-   "Identificazione e stima non parametrica",
-   "Selezione su osservabili: Matching, Regressione e Propensity Score",
-   "Selezione su non osservabili: Non-Parametric IV ed Equazioni Strutturali",
-   "Stima Difference-in-Differences: selezione su osservabili e non osservabili",
-   "Regression Discontinuity"
-  ],
-  "prerequisiti": "Non ci sono esami propedeutici. E' necessario però conoscere i fondamenti dell'analisi matematica, del calcolo delle probabilità e della statistica descrittiva ed inferenziale (modello lineare generale incluso).",
-  "testi": [
-   "FRÖLICH M., SPERLICH S.(2019). Impact Evaluation.Treatment Effects and Causal Analysis. New York: Cambridge University Press.",
-   "Cunningham, S. (2021). Causal Inference: The Mixtape. Yale University Press. https://doi.org/10.2307/j.ctv1c29t27"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/f1a74ed5-b16e-4a31-900d-36f6fe1bcb7b/2/1/d8699698-4e35-47e0-a95c-a508cd7807e7/78ed2213-8298-44c8-8a25-6c536b6832e9",
-  "fonte": "2026/27",
-  "inBreve": "Inferenza causale: esperimenti randomizzati, matching e propensity score, variabili strumentali, difference-in-differences e regression discontinuity.",
-  "pratica": "Lezioni teoriche, esercizi e casi reali.",
-  "esameTesto": "Scritto con esercizi e teoria (80%) + orale (20%); le prove intermedie facoltative esonerano dallo scritto.",
-  "esame": [
-   "scritto",
-   "orale"
-  ]
- },
- "10606356": {
+ "10626189": {
   "docenti": [
    "Alessandra Spagnoli"
   ],
@@ -1369,7 +1324,7 @@ var GUIDA = {
    "M. L. Rizzo (2008): Statistical Computing with R. Chapman & Hall, Boca Raton.",
    "G. H. Givens, J. A. Hoeting (2005): Computational Statistics. Wiley & Sons, Hoboken."
   ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/b5f09f7f-b511-4a7b-bafb-84672e04db87/1/1/055e06a6-5bb9-4161-88e0-06700aa9b54b/9d250560-6d11-44d6-b3bd-32d3024a9cb7",
+  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/2/1/8a93c54a-d062-4694-b18d-4b23f23527af/53ff053b-b5dc-4737-ba5b-fb68198ad2f5",
   "fonte": "2026/27",
   "inBreve": "Statistica computazionale in R: generazione di variabili casuali, metodi Monte Carlo, bootstrap e jackknife, test di permutazione, ottimizzazione e algoritmo EM.",
   "pratica": "Lezioni ed esercitazioni in laboratorio informatico con R; nella versione da 9 CFU anche fuzzy clustering e progetti di gruppo.",
@@ -1445,7 +1400,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10612043": {
+ "10627441": {
   "docenti": [
    "Roberto Iannaccone",
    "N/d"
@@ -1456,39 +1411,7 @@ var GUIDA = {
   "inBreve": "Metodi di previsione. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
   "nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
  },
- "10589781": {
-  "docenti": [
-   "Francesca Martella"
-  ],
-  "lingua": "italiano",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "Richiami di algebra matriciale",
-   "Metodologie di classificazione",
-   "o\tRichiami alle metodologie basate sulla distanza",
-   "o\tMetodologie basate su modello ed in particolare sui modelli a mistura finita",
-   "Estensioni dei modelli a mistura finita",
-   "Metodologie di classificazione delle unità e riduzione dimensionale delle variabili",
-   "Metodologie di classificazione delle unità e classificazione delle variabili",
-   "Applicazioni su dati reali mediante software statistici (R/Matlab) e discussione di articoli scientifici."
-  ],
-  "prerequisiti": "Per affrontare i contenuti dell’insegnamento è indispensabile possedere le conoscenze elementari di algebra delle matrici, teoria dell’inferenza statistica, modello di regressione lineare e analisi matematica.",
-  "testi": [
-   "Dispense ed articoli scientifici forniti dal docente durante l’erogazione del corso",
-   "An introduction to clustering with R, Springer. Giordani P., Ferraro M.B., Martella F. (2020)",
-   "Finite Mixture Models, Wiley Series in Probability and Statistics. McLachlan G. and Peel D. (2000)"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/b5f09f7f-b511-4a7b-bafb-84672e04db87/2/1/d62e63e0-270c-46c0-abf9-1cc457c842af/8a77bb48-94d4-4aba-91cb-dba17d15d2de",
-  "fonte": "2026/27",
-  "inBreve": "Modelli statistici avanzati per la classificazione: modelli a mistura finita e loro estensioni, classificazione delle unità e delle variabili, riduzione della dimensionalità.",
-  "pratica": "Applicazioni su dati reali con R o Matlab e discussione di articoli scientifici.",
-  "esameTesto": "Prova di laboratorio su dati reali con il software del corso + lavoro di gruppo (presentazione critica di un articolo).",
-  "esame": [
-   "pratica",
-   "presentazione"
-  ]
- },
- "10589567": {
+ "10628695": {
   "docenti": [
    "Giovanna Jona Lasinio"
   ],
@@ -1522,7 +1445,7 @@ var GUIDA = {
    "progetto"
   ]
  },
- "10589824": {
+ "10629641": {
   "docenti": [
    "Donatella Vicari"
   ],
@@ -1555,7 +1478,7 @@ var GUIDA = {
    "homework"
   ]
  },
- "10596189": {
+ "10629027": {
   "docenti": [
    "Fiorenza Deriu"
   ],
@@ -1588,18 +1511,7 @@ var GUIDA = {
    "pratica"
   ]
  },
- "1047208": {
-  "docenti": [
-   "Pierpaolo Brutti"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/b5f09f7f-b511-4a7b-bafb-84672e04db87/2/2/b2cfef7d-0d0c-4750-8d1f-7b6d6cb6b2b6",
-  "fonte": "2026/27",
-  "inBreve": "Statistical learning. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
-  "nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
- },
- "10612127": {
+ "10627348": {
   "docenti": [
    "Massimo Franchi"
   ],
@@ -1679,39 +1591,6 @@ var GUIDA = {
    "orale"
   ]
  },
- "10629542": {
-  "docenti": [
-   "Leonardo Salvatore Alaimo",
-   "Marco Alfo'",
-   "Enrico Scalas"
-  ],
-  "lingua": "italiano",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "a) Conoscenza e capacità di comprensione",
-   "b) Capacità di applicare conoscenza e comprensione",
-   "c) Autonomia di giudizio",
-   "d) Abilità comunicativa",
-   "e) Capacità di apprendimento",
-   "Modelli di variabili aleatorie",
-   "Distribuzione delle statistiche campionarie",
-   "Stima parametrica puntuale",
-   "Stima parametrica per intervalli",
-   "Verifica di ipotesi parametriche, introduzione"
-  ],
-  "prerequisiti": "Nessun prerequisito.",
-  "testi": [
-   "Forniti durante le lezioni su piattaforma comune."
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/f1a74ed5-b16e-4a31-900d-36f6fe1bcb7b/2/1/d8699698-4e35-47e0-a95c-a508cd7807e7/7ff3cd57-edb9-4b00-ad28-84603886d721",
-  "fonte": "2026/27",
-  "inBreve": "Statistica sanitaria: concetti e strumenti per misurare lo stato di salute di una popolazione, nei suoi aspetti oggettivi e soggettivi.",
-  "pratica": "Lezioni con materiali su una piattaforma comune; si approfondisce un tema a scelta.",
-  "esameTesto": "Colloquio orale sui temi del corso e discussione di un tema approfondito, concordato con la docente.",
-  "esame": [
-   "orale"
-  ]
- },
  "10628698": {
   "docenti": [
    "Oliviero Casacchia"
@@ -1739,7 +1618,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10589830": {
+ "10626311": {
   "docenti": [
    "Oliviero Casacchia",
    "Corrado Polli"
@@ -1761,7 +1640,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10589573": {
+ "10625992": {
   "docenti": [
    "Leonardo Salvatore Alaimo"
   ],
@@ -1793,40 +1672,6 @@ var GUIDA = {
   "esame": [
    "orale",
    "presentazione"
-  ]
- },
- "1038458": {
-  "docenti": [
-   "Marco Alfo'",
-   "Monia Ranalli"
-  ],
-  "lingua": "italiano",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "Esempi di dati longitudinali",
-   "Considerazioni sui disegni longitudinali",
-   "Strutture di covarianza per dati longitudinali",
-   "Modelli di regressione per dati longitudinali",
-   "Modelli ad effetti misti",
-   "Tecniche di stima di ML per distribuzioni parametriche",
-   "Tecniche di stima di ML per distribuzioni non parametriche",
-   "Esempi di dati di sopravvivenza",
-   "Quantita' e modelli di base",
-   "Censura e troncamento"
-  ],
-  "prerequisiti": "Conoscenza di base dei modelli di regressione, algebra delle matrici, inferenza statistica",
-  "testi": [
-   "John P. Klein and Melvin L. Moeschberger (2003). Survival Analysis: Techniques for Censored and Truncated Data, Springer, 2nd edition.",
-   "Peter J. Diggle, Patrick J. Heagerty, Kung-Yee Liang, Scott L. Zeger (2002). Analysis of Longitudinal Data, Oxford University Press, 2nd edition."
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33518/attendance/lesson/516cb2f8-eb65-49a7-b89f-44019d77533e/2/2/1ce1e3f4-b1d3-4441-b289-97eff0207ded/7139fbc2-a784-45d8-b49a-429c2d7cd5b4",
-  "fonte": "2026/27",
-  "inBreve": "Dati longitudinali (modelli a effetti misti) e analisi di sopravvivenza (censura, Kaplan-Meier, modello di Cox).",
-  "pratica": "Lezioni teoriche e pratiche.",
-  "esameTesto": "Scritto con quattro domande a risposta aperta + orale che parte dallo scritto.",
-  "esame": [
-   "scritto",
-   "orale"
   ]
  },
  "10628662": {
@@ -2054,77 +1899,7 @@ var GUIDA = {
    "pratica"
   ]
  },
- "1055949": {
-  "docenti": [
-   "Cristina Mollica",
-   "Luca Tardella"
-  ],
-  "lingua": "italiano",
-  "frequenza": "facoltativa",
-  "prerequisiti": "Conoscenza del calcolo delle probabilità. Nozioni dell'approccio classico/frequentista all'inferenza statistica. Familiarità con l'ambiente statistico R.",
-  "testi": [
-   "Note del corso (slide disponibili sulla piattaforma Moodle al seguente link della pagina del corso https://corsidilaurea.uniroma1.it/it/users/lucatardellauniroma1it)",
-   "Peter Hoff, A First Course in Bayesian Statistical Methods. Springer-Verlag Inc, 2009.",
-   "Jean-Michel Marin and Christian P. Robert, Bayesian Core: A Practical Approach to Computational Bayesian Statistics, Springer, 2007"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/1/1/5302e604-463e-43a9-8332-6c09c80a7cf9/3fa3e20e-b48e-43c5-b954-9e02b22d6657",
-  "fonte": "2026/27",
-  "inBreve": "Modelli bayesiani: impostazione, stima e uso dei modelli statistici bayesiani.",
-  "pratica": "Lezioni con slide e lavagna e lezioni in laboratorio informatico con R.",
-  "esameTesto": "Homework durante il semestre + scritto + presentazione e discussione di un progetto finale.",
-  "esame": [
-   "homework",
-   "scritto",
-   "progetto",
-   "presentazione"
-  ]
- },
- "10589834": {
-  "docenti": [
-   "Maurizio Vichi"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/1/1/5302e604-463e-43a9-8332-6c09c80a7cf9/72b2e8af-ec2f-46f1-a829-3f7e1a4b261f",
-  "fonte": "2026/27",
-  "inBreve": "Analisi dei dati e modelli statistici avanzati. La scheda 2026/27 non ha ancora programma e modalità d'esame.",
-  "nota": "Scheda ufficiale ancora vuota: ricontrolla più avanti."
- },
- "10589835": {
-  "docenti": [
-   "Maria Brigida Ferraro"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "Introduction to computational statistics and R programming  (2 hours)",
-   "Methods for Generating Random Variables (6 hours)",
-   "Visualization of Multivariate Data (2 hours)",
-   "Monte Carlo Integration and Variance Reduction (8 hours)",
-   "Monte Carlo methods in Inference (6 hours)",
-   "Bootstrap and Jackknife (12 hours)",
-   "Permutation Tests (6 hours)",
-   "Optimization and solving nonlinear equations (6 hours)",
-   "EM optimization methods (2 hours)",
-   "Fuzzy clustering algorithms (10 hours) [only for 9 ECTS course]"
-  ],
-  "prerequisiti": "B.Sc courses on linear algebra, probability calculus, statistical inference, multivariate analysis, basic programming skills.",
-  "testi": [
-   "M. L. Rizzo (2008): Statistical Computing with R. Chapman & Hall, Boca Raton.",
-   "G. H. Givens, J. A. Hoeting (2005): Computational Statistics. Wiley & Sons, Hoboken."
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/2/1/8a93c54a-d062-4694-b18d-4b23f23527af/53ff053b-b5dc-4737-ba5b-fb68198ad2f5",
-  "fonte": "2026/27",
-  "inBreve": "Statistica computazionale in R: generazione di variabili casuali, metodi Monte Carlo, bootstrap e jackknife, test di permutazione, ottimizzazione e algoritmo EM.",
-  "pratica": "Lezioni ed esercitazioni in laboratorio informatico con R; nella versione da 9 CFU anche fuzzy clustering e progetti di gruppo.",
-  "esameTesto": "6 CFU: scritto al computer di 2 ore (domande teoriche 2/3, domande pratiche in R 1/3), da superare in tutte e due le parti. 9 CFU: lo stesso scritto + un progetto di gruppo.",
-  "esame": [
-   "scritto",
-   "pratica",
-   "progetto"
-  ]
- },
- "10600155": {
+ "10628033": {
   "docenti": [
    "Massimo Franchi"
   ],
@@ -2153,7 +1928,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10616485": {
+ "10627241": {
   "docenti": [
    "Bernardo Maggi"
   ],
@@ -2259,57 +2034,6 @@ var GUIDA = {
    "orale"
   ]
  },
- "1038218": {
-  "docenti": [
-   "Maria Brigida Ferraro"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "argomenti": [
-   "Introduction to computational statistics and R programming  (2 hours)",
-   "Methods for Generating Random Variables (6 hours)",
-   "Visualization of Multivariate Data (2 hours)",
-   "Monte Carlo Integration and Variance Reduction (8 hours)",
-   "Monte Carlo methods in Inference (6 hours)",
-   "Bootstrap and Jackknife (12 hours)",
-   "Permutation Tests (6 hours)",
-   "Optimization and solving nonlinear equations (6 hours)",
-   "EM optimization methods (2 hours)",
-   "Fuzzy clustering algorithms (10 hours) [only for 9 ECTS course]"
-  ],
-  "prerequisiti": "B.Sc courses on linear algebra, probability calculus, statistical inference, multivariate analysis, basic programming skills.",
-  "testi": [
-   "M. L. Rizzo (2008): Statistical Computing with R. Chapman & Hall, Boca Raton.",
-   "G. H. Givens, J. A. Hoeting (2005): Computational Statistics. Wiley & Sons, Hoboken."
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/2/1/8a93c54a-d062-4694-b18d-4b23f23527af/53ff053b-b5dc-4737-ba5b-fb68198ad2f5",
-  "fonte": "2026/27",
-  "inBreve": "Statistica computazionale in R: generazione di variabili casuali, metodi Monte Carlo, bootstrap e jackknife, test di permutazione, ottimizzazione e algoritmo EM.",
-  "pratica": "Lezioni ed esercitazioni in laboratorio informatico con R; nella versione da 9 CFU anche fuzzy clustering e progetti di gruppo.",
-  "esameTesto": "6 CFU: scritto al computer di 2 ore (domande teoriche 2/3, domande pratiche in R 1/3), da superare in tutte e due le parti. 9 CFU: lo stesso scritto + un progetto di gruppo.",
-  "esame": [
-   "scritto",
-   "pratica",
-   "progetto"
-  ]
- },
- "10616804": {
-  "docenti": [
-   "Michele Bavaro",
-   "Carlo D'Ippoliti"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "prerequisiti": "Modulo: DEVELOPMENT ECONOMICS N/D Modulo: DEVELOPMENT FINANCE N/D",
-  "testi": [
-   "Modulo: DEVELOPMENT ECONOMICS",
-   "Modulo: DEVELOPMENT FINANCE"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/f298d56c-3173-49a5-be86-b2d457ae03c2/1/2/f45153d0-600b-48a1-8baa-f063625b1eb0/2d6390bb-bea3-479a-a5e9-e4051bfb38f3/6a86c6b3-9c16-4025-9f64-34706ca7c47c",
-  "fonte": "2026/27",
-  "inBreve": "Due moduli, Development Economics e Development Finance. La scheda ufficiale non ha ancora i contenuti (N/D).",
-  "nota": "Scheda ufficiale ancora senza contenuti: ricontrolla più avanti."
- },
  "10632212": {
   "docenti": [
    "Roberta Varriale"
@@ -2410,7 +2134,7 @@ var GUIDA = {
    "orale"
   ]
  },
- "10589580": {
+ "10629640": {
   "docenti": [
    "Elisabetta Barbi"
   ],
@@ -2430,28 +2154,6 @@ var GUIDA = {
   "esame": [
    "orale",
    "progetto"
-  ]
- },
- "10616635": {
-  "docenti": [
-   "Bernardo Maggi"
-  ],
-  "lingua": "inglese",
-  "frequenza": "facoltativa",
-  "prerequisiti": "Important (not compulsory) exams are Economic Statistics I, Mathematics I-III and Probability. It may be of help fundamentals in Economics, Econometrics, Stochastic Processes, Optimization.",
-  "testi": [
-   "Panel Data Modeling, program and references.",
-   "You may find program and teaching materials at https://elearning.uniroma1.it",
-   "Textbook: Wooldridge Econometric Analysis of Cross Section and Panel Data (2002)"
-  ],
-  "link": "https://corsidilaurea.uniroma1.it/it/timeview/2026/33517/attendance/lesson/8bf85063-6b9c-4523-8514-0b873974cd5a/2/2/1a8da168-9b08-48ef-9ecd-04a1e9da232a/8399b8e3-7c85-42fd-912a-af2c2a63cd58",
-  "fonte": "2026/27",
-  "inBreve": "Dati panel applicati a produttività ed efficienza: metodi di stima per dati panel, funzioni di costo e profitto, frontiere stocastiche.",
-  "pratica": "Teoria e analisi empiriche su dataset reali (la versione da 6 CFU fa gli stessi temi con meno dettagli).",
-  "esameTesto": "Scritto e orale.",
-  "esame": [
-   "scritto",
-   "orale"
   ]
  },
  "LM3085": {
@@ -2746,5 +2448,23 @@ var GUIDA = {
    "orale",
    "presentazione"
   ]
+ },
+ "10631978": {
+  "inBreve": "Metodi statistici per l'inferenza causale: come capire e misurare l'effetto di una causa su un risultato, con dati reali e software statistici.",
+  "pratica": "Applicazioni con software statistici e lavori di gruppo su dati reali.",
+  "esame": [],
+  "lingua": "italiano",
+  "link": "https://corsidilaurea.uniroma1.it/it/course/33518/study-plan",
+  "fonte": "piano 2026/27",
+  "nota": "Esame del 2° anno: la scheda completa (programma, docenti, modalità d'esame) uscirà con il catalogo 2027/28. Per ora ci sono solo gli obiettivi del piano di studio."
+ },
+ "10631981": {
+  "inBreve": "Modelli statistici multivariati per analizzare matrici di dati complesse e spesso grandi, in particolare il clustering basato su modelli.",
+  "pratica": "Si programmano e applicano i modelli con software statistici (R/Matlab) su dati reali, con lettura di articoli scientifici e attività di gruppo.",
+  "esame": [],
+  "lingua": "italiano",
+  "link": "https://corsidilaurea.uniroma1.it/it/course/33518/study-plan",
+  "fonte": "piano 2026/27",
+  "nota": "Esame del 2° anno: la scheda completa (programma, docenti, modalità d'esame) uscirà con il catalogo 2027/28. Per ora ci sono solo gli obiettivi del piano di studio."
  }
 };
