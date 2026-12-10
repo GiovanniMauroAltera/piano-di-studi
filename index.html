@@ -7576,8 +7576,14 @@ function erroreInItaliano(errore) {
   return "Qualcosa non ha funzionato: " + testo;
 }
 
+// nome@dominio.it: una sola @, almeno un punto dopo la @ (i punti prima della @ vanno bene: nome.cognome@gmail.com)
 function emailValida(email) {
-  return email.indexOf("@") > 0 && email.indexOf(".") > email.indexOf("@");
+  var chiocciola = email.indexOf("@");
+  if (chiocciola <= 0 || chiocciola !== email.lastIndexOf("@") || email.indexOf(" ") >= 0) {
+    return false;
+  }
+  var ultimoPunto = email.lastIndexOf(".");
+  return ultimoPunto > chiocciola + 1 && ultimoPunto < email.length - 1;
 }
 
 async function accedi() {
