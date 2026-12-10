@@ -469,6 +469,7 @@
   .guida-corpo h4 { margin: 12px 0 4px; font-size: 13.5px; }
   .guida-corpo ul { margin: 0; padding-left: 18px; }
   .guida-corpo p { margin: 0; }
+  .guida-nel-piano { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #1f7a4a; background: var(--verde-chiaro); border-radius: 8px; padding: 4px 10px; }
   .guida-bottoni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .bottone-grande { display: block; width: 100%; margin-top: 22px; background: var(--blu); color: #fff; border: none; border-radius: 14px; padding: 16px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
   .bottone-grande span { display: block; font-size: 13px; font-weight: 400; opacity: .9; margin-top: 2px; }
@@ -2063,6 +2064,9 @@ function disegnaTutto() {
   }
   if (document.body.classList.contains("vista-home")) {
     disegnaHome();
+  }
+  if (document.body.classList.contains("vista-guida")) {
+    disegnaElencoGuida();
   }
   if (document.body.classList.contains("vista-statistiche")) {
     disegnaStatistiche();
@@ -5555,7 +5559,7 @@ function cartaGuida(elemento) {
     etichette = '<button class="guida-etichetta etichetta-difficolta ' + punti.classe + '" title="Perché questa difficoltà" onclick="event.preventDefault(); event.stopPropagation(); apriDifficolta(\'' + esame.id + '\')">' +
       ASPETTO_DIFFICOLTA[punti.classe].icona + ' ' + ASPETTO_DIFFICOLTA[punti.classe].nome + ' · ' + scriviNumero(punti.totale) + ' ⓘ</button>' + etichette;
   }
-  return '<details class="guida-carta" style="border-left-color:' + colore + '"><summary>' +
+  return '<details class="guida-carta" data-esame="' + esame.id + '" style="border-left-color:' + colore + '"><summary>' +
     '<div class="guida-titolo"><b>' + proteggi(esame.nome) + '</b><span>' + esame.cfu + ' CFU</span></div>' +
     '<div class="guida-dati">' + esame.anno + '° anno · ' + testoSemestre(esame) + ' · ' + proteggi(nomeTipoGuida(esame, elemento.delCorso)) + '</div>' +
     breve + '<div class="guida-etichette">' + etichette + '</div></summary>' + corpo + '</details>';
@@ -5601,12 +5605,32 @@ function corpoGuida(esame, voce, delCorso) {
   return html;
 }
 
+function aggiungiDallaGuida(id) {
+  aggiungiAlPiano(id);
+  var esame = trovaEsame(id);
+  if (dati.scelti[id] === "libera") {
+    avviso("Aggiunto al piano: il gruppo " + esame.tipo + " è già pieno, quindi va nella scelta libera");
+  } else {
+    avviso("✓ Aggiunto al piano (gruppo " + esame.tipo + ")");
+  }
+}
+
+function togliDallaGuida(id) {
+  togliDalPiano(id);
+  avviso("Tolto dal piano");
+}
+
 function bottoniGuida(esame, delCorso, voce, fonte) {
   var html = '<div class="guida-bottoni">';
   if (delCorso) {
     html = html + '<button class="bottone piccolo" onclick="apriEsame(\'' + esame.id + '\')">Apri l\'esame (note, voto, ★)</button>';
-    if (esame.tipo !== "obbligatorio" && !eNelPiano(esame)) {
-      html = html + '<button class="bottone piccolo pieno" onclick="apriEsame(\'' + esame.id + '\')">+ Mettilo nel piano</button>';
+    if (esame.tipo !== "obbligatorio") {
+      if (eNelPiano(esame)) {
+        html = html + '<span class="guida-nel-piano">✓ Nel piano</span>' +
+          '<button class="bottone piccolo" onclick="togliDallaGuida(\'' + esame.id + '\')">Togli dal piano</button>';
+      } else {
+        html = html + '<button class="bottone piccolo pieno" onclick="aggiungiDallaGuida(\'' + esame.id + '\')">+ Mettilo nel piano</button>';
+      }
     }
   } else {
     html = html + '<button class="bottone piccolo" onclick="apriNuovaMateria()">+ Usalo per la scelta libera</button>';
@@ -5993,6 +6017,13 @@ function disegnaElencoGuida() {
       }
     }
   }
+  // le schede aperte restano aperte quando l'elenco si ridisegna
+  var aperte = {};
+  var carteAperte = document.querySelectorAll("#guida-elenco .guida-carta[open]");
+  for (var k = 0; k < carteAperte.length; k++) {
+    aperte[carteAperte[k].getAttribute("data-esame")] = true;
+  }
+  var posizione = window.scrollY;
   var html = "";
   for (var j = 0; j < scelti.length; j++) {
     html = html + cartaGuida(scelti[j]);
@@ -6001,6 +6032,13 @@ function disegnaElencoGuida() {
     html = '<div class="pannello info">Nessun esame con questi filtri.</div>';
   }
   document.getElementById("guida-elenco").innerHTML = html;
+  var carte = document.querySelectorAll("#guida-elenco .guida-carta");
+  for (var c = 0; c < carte.length; c++) {
+    if (aperte[carte[c].getAttribute("data-esame")]) {
+      carte[c].open = true;
+    }
+  }
+  window.scrollTo(0, posizione);
   var testoConta = scelti.length + " esami";
   if (scelti.length === 1) {
     testoConta = "1 esame";
