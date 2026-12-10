@@ -358,6 +358,7 @@
   .benvenuto-logo { display: block; width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 18px; }
   .benvenuto-dentro h1 { text-align: center; font-size: 27px; margin: 0; }
   .benvenuto-sotto { text-align: center; margin: 6px 0 18px; font-size: 14.5px; }
+  .benvenuto-lingua { display: block; margin: -8px auto 16px; background: #fff; border: 1px solid #e3e6ee; border-radius: 999px; padding: 5px 14px; font-size: 13.5px; color: #822433; cursor: pointer; }
   .benvenuto-carta h2 { font-size: 17px; margin-bottom: 12px; }
   .bottone-senza-account { display: block; width: 100%; padding: 12px; font-size: 15px; font-weight: 600; background: var(--carta); }
   .benvenuto-nota { text-align: center; margin-top: 8px; font-size: 13px; }
@@ -1155,6 +1156,7 @@
     <img src="icona-192.png" alt="" class="benvenuto-logo">
     <h1>La mia università</h1>
     <div class="info benvenuto-sotto">Piano di studi, voti, diario e orario delle lezioni della Sapienza, su tutti i tuoi dispositivi.</div>
+    <button class="benvenuto-lingua" onclick="cambiaLingua()" id="benvenuto-lingua" translate="no">🌐 English</button>
     <div class="pannello benvenuto-carta">
       <h2>Accedi o crea un account</h2>
       <div id="benvenuto-account"></div>
@@ -8333,6 +8335,7 @@ document.addEventListener("visibilitychange", controllaAggiornamentoSeVisibile);
 document.addEventListener("visibilitychange", contaVisitaSeVisibile);
 if (inglese()) {
   document.getElementById("bottone-lingua").textContent = "🌐 Italiano";
+  document.getElementById("benvenuto-lingua").textContent = "🌐 Italiano";
 }
 avviaTraduzione();
 // la visita si conta dopo qualche secondo, quando si sa già se c'è un account
