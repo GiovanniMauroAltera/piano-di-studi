@@ -432,6 +432,23 @@
   .guida-etichette { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
   .guida-etichetta { font-size: 11.5px; border-radius: 20px; padding: 2px 9px; background: #f0f2f7; color: #374151; }
   .guida-etichetta.nel-piano { background: var(--verde-chiaro); color: #1f7a4a; font-weight: 700; }
+  .giro { display: none; position: fixed; inset: 0; z-index: 50; }
+  .giro.aperto { display: block; }
+  .giro-blocco { position: absolute; inset: 0; }
+  .giro.proposta .giro-blocco { background: rgba(20, 16, 24, .74); }
+  .giro-luce { position: fixed; border-radius: 14px; box-shadow: 0 0 0 3px #f5c542, 0 0 18px 4px rgba(245, 197, 66, .55); pointer-events: none; }
+  .giro-ombra { position: fixed; background: rgba(20, 16, 24, .74); pointer-events: none; display: none; }
+  .giro.aperto:not(.proposta) .giro-ombra { display: block; }
+  .giro-fumetto { position: fixed; width: min(380px, calc(100vw - 20px)); background: var(--carta); border-radius: 18px; padding: 14px 14px 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, .3); display: flex; gap: 12px; align-items: flex-start; transition: top .3s ease, bottom .3s ease, left .3s ease; }
+  .giro.proposta .giro-fumetto { left: 50% !important; top: 50% !important; bottom: auto !important; transform: translate(-50%, -50%); }
+  .giro-civetta { width: 64px; height: auto; flex: none; margin-top: 2px; }
+  .giro-testo { flex: 1; min-width: 0; }
+  .giro-passo { font-size: 11.5px; font-weight: 700; color: var(--blu); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .giro-passo:empty { display: none; }
+  .giro-frase { font-size: 14.5px; line-height: 1.45; }
+  .giro-tasti { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 10px; }
+  .giro-salta { margin-right: auto; font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { .giro-fumetto { transition: none; } }
   .bottone-assistente { margin: 12px 0 0; }
   #finestra-assistente { width: min(640px, 96vw); height: min(760px, 92vh); display: none; flex-direction: column; overflow: hidden; }
   #finestra-assistente[open] { display: flex; }
@@ -908,6 +925,7 @@
       <div class="menu" id="menu">
         <button id="bottone-sync" onclick="dalMenu('account')">👤 Accedi o registrati</button>
         <button onclick="dalMenu('guida')">📖 Guida agli esami</button>
+        <button onclick="dalMenu('giro')">🧭 Rifai il giro dell'app</button>
         <button onclick="dalMenu('materia')">➕ Aggiungi una materia</button>
         <button onclick="dalMenu('pdf')">📄 Scarica PDF</button>
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
@@ -1052,6 +1070,24 @@
     <button class="bottone pieno" onclick="document.getElementById('finestra-assistente').close()">Chiudi</button>
   </div>
 </dialog>
+
+<!-- giro guidato della civetta: pagina scura, luce sul tasto spiegato, fumetto -->
+<div id="giro" class="giro" aria-live="polite">
+  <div class="giro-blocco" onclick="giroTocco()"></div>
+  <div class="giro-ombra" id="giro-ombra-su"></div>
+  <div class="giro-ombra" id="giro-ombra-giu"></div>
+  <div class="giro-ombra" id="giro-ombra-sx"></div>
+  <div class="giro-ombra" id="giro-ombra-dx"></div>
+  <div class="giro-luce" id="giro-luce"></div>
+  <div class="giro-fumetto" id="giro-fumetto" role="dialog" aria-label="Giro dell'app">
+    <img class="giro-civetta" src="civetta-guida.svg" alt="La civetta">
+    <div class="giro-testo">
+      <div class="giro-passo" id="giro-passo"></div>
+      <div class="giro-frase" id="giro-frase"></div>
+      <div class="giro-tasti" id="giro-tasti"></div>
+    </div>
+  </div>
+</div>
 
 <!-- perché un esame ha quella difficoltà -->
 <dialog id="finestra-difficolta">
@@ -3075,6 +3111,7 @@ function dalMenu(cosa) {
   if (cosa === "account") { apriAccount(); }
   if (cosa === "materia") { apriNuovaMateria(); }
   if (cosa === "guida") { mostraVista("guida"); }
+  if (cosa === "giro") { iniziaGiro(); }
   if (cosa === "pdf") { scaricaPdf(); }
   if (cosa === "salva") { salvaCopia(); }
   if (cosa === "ripristina") { document.getElementById("file-copia").click(); }
@@ -5661,6 +5698,214 @@ function contaFiltriAttivi() {
   return quanti;
 }
 
+// ------------------------------------------------------------------
+// Giro dell'app spiegato dalla civetta (10 passi). Alla prima scelta del corso viene proposto,
+// poi si può rifare da ☰ Menu → 🧭 Rifai il giro dell'app.
+// ------------------------------------------------------------------
+var CHIAVE_GIRO = "universita_giro";
+var giroPasso = -1;
+var giroProposta = false;
+
+// la scheda di una sezione: in basso sul telefono, in alto sul PC
+function tastoSezione(nome) {
+  var scheda = document.getElementById("scheda-" + nome);
+  if (scheda && scheda.offsetParent) {
+    return scheda;
+  }
+  return document.getElementById("vista-" + nome);
+}
+
+function primaCartaEsame() {
+  return document.querySelector('#piano [onclick^="apriEsame"]');
+}
+
+var PASSI_GIRO = [
+  { vista: "piano", tasto: function () { return tastoSezione("piano"); },
+    frase: "Ciao, sono la civetta! Ti mostro l'app in 10 passi. Qui c'è il tuo **piano di studi**: gli esami divisi per anno e semestre e le regole dei gruppi da rispettare." },
+  { vista: "piano", tasto: function () { return document.querySelector("#parte-piano .bottone-grande"); },
+    frase: "Da qui scegli gli **esami a scelta**: quelli dei gruppi e i CFU liberi. In «Regole del piano» vedi quanti CFU ti mancano." },
+  { vista: "piano", tasto: function () { return document.querySelector(".bottone-guida"); },
+    frase: "Non sai cosa scegliere? Nella **Guida agli esami** trovi di cosa parla ogni esame, com'è l'esame e quanto è difficile, con i filtri per semestre, lingua e modalità." },
+  { vista: "guida", tasto: function () { return document.querySelector(".bottone-assistente"); },
+    frase: "Se hai dubbi chiedi all'**assistente**: risponde usando solo le informazioni della guida. Serve l'account (gratis), fino a 25 domande al giorno." },
+  { vista: "piano", tasto: primaCartaEsame,
+    frase: "Tocca un esame per aprirlo: puoi scrivere **note**, segnare il **voto** quando lo passi e mettere la **★** se te l'ha consigliato un amico." },
+  { vista: "calendario", tasto: function () { return document.querySelector('#calendario .cal-testa .bottone.pieno'); },
+    frase: "Nel **Calendario** segni esami, esoneri, progetti e anche le cose della vita (treno, cena, visita…). Con la **⭐** un impegno lontano compare in Home." },
+  { vista: "orario", tasto: function () { return tastoSezione("orario"); },
+    frase: "Nell'**Orario** metti le lezioni della settimana: tocca una casella vuota per aggiungerne una. Ogni semestre ha il suo orario." },
+  { vista: "home", tasto: function () { return tastoSezione("home"); },
+    frase: "La **Home** è il tuo riassunto: CFU fatti, media, prossimo esame, impegni in arrivo e lezioni di oggi." },
+  { vista: "statistiche", tasto: function () { return tastoSezione("statistiche"); },
+    frase: "Nelle **Statistiche** ci sono la media e i grafici dei voti, il **voto di laurea** con i bonus del tuo corso e le simulazioni: «che media mi serve?» e «accetto o rifiuto un voto?»." },
+  { vista: "home", tasto: function () { return document.getElementById("bottone-menu"); },
+    frase: "Ultima cosa: dal **☰ Menu** crei l'account per avere il piano su telefono e PC, scarichi il PDF e salvi una copia. Il giro lo ritrovi lì. Buono studio! 🎓" }
+];
+
+function fraseCivetta(testoFrase) {
+  return proteggi(testoFrase).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}
+
+// la domanda iniziale: la civetta al centro, senza luce
+function proponiGiro() {
+  if (giroPasso >= 0 || document.querySelector("dialog[open]")) {
+    return;
+  }
+  giroProposta = true;
+  document.getElementById("giro").classList.add("aperto", "proposta");
+  document.getElementById("giro-passo").textContent = "";
+  document.getElementById("giro-frase").innerHTML = fraseCivetta("Ciao, sono la civetta! È la prima volta che usi l'app: vuoi che ti faccia fare un **giro veloce**? Ci vogliono 2 minuti.");
+  document.getElementById("giro-tasti").innerHTML = '<button class="bottone" onclick="rifiutaGiro()">No, grazie</button>' +
+    '<button class="bottone pieno" onclick="iniziaGiro()">Sì, fammi vedere</button>';
+  var luce = document.getElementById("giro-luce");
+  luce.style.display = "none";
+  var fumetto = document.getElementById("giro-fumetto");
+  fumetto.style.top = "";
+  fumetto.style.bottom = "";
+  fumetto.style.left = "";
+}
+
+function rifiutaGiro() {
+  localStorage.setItem(CHIAVE_GIRO, "fatto");
+  chiudiGiro();
+  avviso("Se cambi idea, il giro è nel ☰ Menu");
+}
+
+function iniziaGiro() {
+  chiudiMenu();
+  var aperti = document.querySelectorAll("dialog[open]");
+  for (var i = 0; i < aperti.length; i++) {
+    aperti[i].close();
+  }
+  localStorage.setItem(CHIAVE_GIRO, "fatto");
+  giroProposta = false;
+  document.getElementById("giro").classList.remove("proposta");
+  document.getElementById("giro").classList.add("aperto");
+  mostraPassoGiro(0);
+}
+
+function chiudiGiro() {
+  giroPasso = -1;
+  giroProposta = false;
+  document.getElementById("giro").classList.remove("aperto", "proposta");
+}
+
+function fineGiro() {
+  chiudiGiro();
+  mostraVista("home");
+}
+
+function giroTocco() {
+  // un tocco sulla parte scura non fa niente: si va avanti con i tasti
+}
+
+function mostraPassoGiro(numero) {
+  if (numero < 0) {
+    numero = 0;
+  }
+  if (numero >= PASSI_GIRO.length) {
+    fineGiro();
+    return;
+  }
+  giroPasso = numero;
+  var passo = PASSI_GIRO[numero];
+  if (vistaAttuale !== passo.vista) {
+    mostraVista(passo.vista);
+  }
+  document.getElementById("giro-passo").textContent = (numero + 1) + " di " + PASSI_GIRO.length;
+  document.getElementById("giro-frase").innerHTML = fraseCivetta(passo.frase);
+  var tasti = '<button class="link-piccolo giro-salta" onclick="chiudiGiro()">Salta il giro</button>';
+  if (numero > 0) {
+    tasti = tasti + '<button class="bottone" onclick="mostraPassoGiro(' + (numero - 1) + ')">‹ Indietro</button>';
+  }
+  if (numero < PASSI_GIRO.length - 1) {
+    tasti = tasti + '<button class="bottone pieno" onclick="mostraPassoGiro(' + (numero + 1) + ')">Avanti ›</button>';
+  } else {
+    tasti = tasti + '<button class="bottone pieno" onclick="fineGiro()">Fine 🎉</button>';
+  }
+  document.getElementById("giro-tasti").innerHTML = tasti;
+  var bersaglio = passo.tasto();
+  if (bersaglio && getComputedStyle(bersaglio).position !== "fixed" && !bersaglio.closest(".schede-telefono")) {
+    bersaglio.scrollIntoView({ block: "center" });
+  }
+  // la luce si sposta quando la pagina è ferma
+  setTimeout(posizionaGiro, 120);
+}
+
+function impostaOmbra(id, sinistra, alto, largo, alto2) {
+  var ombra = document.getElementById(id);
+  ombra.style.left = sinistra + "px";
+  ombra.style.top = alto + "px";
+  ombra.style.width = Math.max(0, largo) + "px";
+  ombra.style.height = Math.max(0, alto2) + "px";
+}
+
+function posizionaGiro() {
+  if (giroPasso < 0) {
+    return;
+  }
+  var bersaglio = PASSI_GIRO[giroPasso].tasto();
+  var luce = document.getElementById("giro-luce");
+  var fumetto = document.getElementById("giro-fumetto");
+  var altezza = window.innerHeight;
+  var larghezza = window.innerWidth;
+  if (!bersaglio || !bersaglio.offsetParent) {
+    // niente da illuminare: fumetto al centro
+    luce.style.display = "none";
+    fumetto.style.top = "";
+    fumetto.style.bottom = "";
+    fumetto.style.left = "";
+    document.getElementById("giro").classList.add("proposta");
+    return;
+  }
+  document.getElementById("giro").classList.remove("proposta");
+  var r = bersaglio.getBoundingClientRect();
+  var margine = 6;
+  luce.style.display = "block";
+  var sx = Math.max(0, r.left - margine);
+  var su = Math.max(0, r.top - margine);
+  var dx = Math.min(larghezza, r.right + margine);
+  var giu = Math.min(altezza, r.bottom + margine);
+  luce.style.left = sx + "px";
+  luce.style.top = su + "px";
+  luce.style.width = (dx - sx) + "px";
+  luce.style.height = (giu - su) + "px";
+  // quattro pannelli scuri attorno al tasto: sopra, sotto, a sinistra e a destra
+  impostaOmbra("giro-ombra-su", 0, 0, larghezza, su);
+  impostaOmbra("giro-ombra-giu", 0, giu, larghezza, altezza - giu);
+  impostaOmbra("giro-ombra-sx", 0, su, sx, giu - su);
+  impostaOmbra("giro-ombra-dx", dx, su, larghezza - dx, giu - su);
+  // il fumetto va sotto il tasto se c'è posto, altrimenti sopra
+  var largo = fumetto.offsetWidth;
+  var sinistra = r.left + r.width / 2 - largo / 2;
+  if (sinistra < 10) {
+    sinistra = 10;
+  }
+  if (sinistra + largo > larghezza - 10) {
+    sinistra = larghezza - 10 - largo;
+  }
+  fumetto.style.left = sinistra + "px";
+  var centro = r.top + r.height / 2;
+  if (centro > altezza / 2) {
+    fumetto.style.top = "";
+    fumetto.style.bottom = Math.max(10, altezza - r.top + 14) + "px";
+  } else {
+    fumetto.style.bottom = "";
+    fumetto.style.top = Math.min(altezza - fumetto.offsetHeight - 10, r.bottom + 14) + "px";
+  }
+}
+
+window.addEventListener("resize", posizionaGiro);
+window.addEventListener("scroll", posizionaGiro, { passive: true });
+document.addEventListener("keydown", function (evento) {
+  if (giroPasso < 0) {
+    return;
+  }
+  if (evento.key === "Escape") { chiudiGiro(); }
+  if (evento.key === "ArrowRight") { mostraPassoGiro(giroPasso + 1); }
+  if (evento.key === "ArrowLeft") { mostraPassoGiro(giroPasso - 1); }
+});
+
 // ---------- assistente: chat con Gemini che usa solo la guida ----------
 var conversazione = [];
 var assistenteOccupato = false;
@@ -7044,11 +7289,16 @@ function chiudiSceltaCorso() {
 
 function scegliCorso(id) {
   chiudiSceltaCorso();
+  var primaVolta = !dati.corso;
   if (dati.corso !== id) {
     dati.corso = id;
     salvaDati();
   }
   disegnaTutto();
+  // a chi entra per la prima volta la civetta propone il giro dell'app
+  if (primaVolta && localStorage.getItem(CHIAVE_GIRO) !== "fatto") {
+    setTimeout(proponiGiro, 500);
+  }
 }
 
 // ------------------------------------------------------------------

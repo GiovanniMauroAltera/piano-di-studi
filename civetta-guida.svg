@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 40 336 452" width="336" height="452">
+  <defs>
+    <radialGradient id="sfondo" cx="50%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#a3304a"/>
+      <stop offset="60%" stop-color="#822433"/>
+      <stop offset="100%" stop-color="#5e1724"/>
+    </radialGradient>
+    <radialGradient id="alone" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="piume" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1e4e7"/>
+    </linearGradient>
+    <linearGradient id="ala" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3e6e9"/>
+      <stop offset="100%" stop-color="#e2cdd2"/>
+    </linearGradient>
+    <radialGradient id="iride" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffd76a"/>
+      <stop offset="100%" stop-color="#e59a17"/>
+    </radialGradient>
+    <linearGradient id="verde" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c9a35"/>
+      <stop offset="100%" stop-color="#8fd16a"/>
+    </linearGradient>
+    <g id="foglia">
+      <path d="M0 0 C 9 -12, 31 -14, 44 0 C 31 14, 9 12, 0 0 Z" fill="url(#verde)" stroke="#2f6b22" stroke-width="2"/>
+      <path d="M3 0 L 38 0" stroke="#d9f0c7" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </defs>
+
+
+  <!-- ombra a terra -->
+  <ellipse cx="256" cy="468" rx="118" ry="14" fill="#3e0f18" opacity="0.35"/>
+
+  <!-- corona: la parte dietro, dietro la testa -->
+  <g transform="rotate(-6 256 126)">
+    <path d="M 154 126 A 102 30 0 0 1 358 126" fill="none" stroke="#2a5f1e" stroke-width="5"/>
+    <g opacity="0.9">
+    <use href="#foglia" transform="translate(154.6 122.6) rotate(-101.0) scale(0.74)"/>
+    <use href="#foglia" transform="translate(154.6 122.6) rotate(-37.0) scale(0.67)"/>
+    <use href="#foglia" transform="translate(159.7 116.1) rotate(-72.0) scale(0.74)"/>
+    <use href="#foglia" transform="translate(159.7 116.1) rotate(-8.0) scale(0.67)"/>
+    <use href="#foglia" transform="translate(169.6 110.0) rotate(-57.1) scale(0.74)"/>
+    <use href="#foglia" transform="translate(169.6 110.0) rotate(6.9) scale(0.67)"/>
+    <use href="#foglia" transform="translate(183.9 104.8) rotate(-48.4) scale(0.74)"/>
+    <use href="#foglia" transform="translate(183.9 104.8) rotate(15.6) scale(0.67)"/>
+    <use href="#foglia" transform="translate(201.7 100.6) rotate(-42.5) scale(0.74)"/>
+    <use href="#foglia" transform="translate(201.7 100.6) rotate(21.5) scale(0.67)"/>
+    <use href="#foglia" transform="translate(222.3 97.7) rotate(-37.9) scale(0.74)"/>
+    <use href="#foglia" transform="translate(222.3 97.7) rotate(26.1) scale(0.67)"/>
+    <use href="#foglia" transform="translate(244.6 96.2) rotate(-33.9) scale(0.74)"/>
+    <use href="#foglia" transform="translate(244.6 96.2) rotate(30.1) scale(0.67)"/>
+    <use href="#foglia" transform="translate(267.4 96.2) rotate(-30.1) scale(0.74)"/>
+    <use href="#foglia" transform="translate(267.4 96.2) rotate(33.9) scale(0.67)"/>
+    <use href="#foglia" transform="translate(289.7 97.7) rotate(-26.1) scale(0.74)"/>
+    <use href="#foglia" transform="translate(289.7 97.7) rotate(37.9) scale(0.67)"/>
+    <use href="#foglia" transform="translate(310.3 100.6) rotate(-21.5) scale(0.74)"/>
+    <use href="#foglia" transform="translate(310.3 100.6) rotate(42.5) scale(0.67)"/>
+    <use href="#foglia" transform="translate(328.1 104.8) rotate(-15.6) scale(0.74)"/>
+    <use href="#foglia" transform="translate(328.1 104.8) rotate(48.4) scale(0.67)"/>
+    <use href="#foglia" transform="translate(342.4 110.0) rotate(-6.9) scale(0.74)"/>
+    <use href="#foglia" transform="translate(342.4 110.0) rotate(57.1) scale(0.67)"/>
+    <use href="#foglia" transform="translate(352.3 116.1) rotate(8.0) scale(0.74)"/>
+    <use href="#foglia" transform="translate(352.3 116.1) rotate(72.0) scale(0.67)"/>
+    <use href="#foglia" transform="translate(357.4 122.6) rotate(37.0) scale(0.74)"/>
+    <use href="#foglia" transform="translate(357.4 122.6) rotate(101.0) scale(0.67)"/>
+    </g>
+  </g>
+
+  <!-- civetta -->
+  <g>
+    <!-- ciuffi -->
+    <path d="M168 168 L 152 98 L 212 140 Z" fill="url(#piume)"/>
+    <path d="M344 168 L 360 98 L 300 140 Z" fill="url(#piume)"/>
+    <!-- corpo e testa -->
+    <ellipse cx="256" cy="342" rx="116" ry="124" fill="url(#piume)"/>
+    <ellipse cx="256" cy="212" rx="118" ry="96" fill="url(#piume)"/>
+    <!-- ali -->
+    <path d="M146 288 C 120 350, 132 420, 186 452 C 170 400, 172 340, 196 300 Z" fill="url(#ala)"/>
+    <path d="M366 288 C 392 350, 380 420, 326 452 C 342 400, 340 340, 316 300 Z" fill="url(#ala)"/>
+    <g fill="none" stroke="#d6bec4" stroke-width="3" stroke-linecap="round">
+      <path d="M150 360 q 12 6 22 -2"/><path d="M152 392 q 12 6 22 -2"/><path d="M160 422 q 10 5 18 -2"/>
+      <path d="M362 360 q -12 6 -22 -2"/><path d="M360 392 q -12 6 -22 -2"/><path d="M352 422 q -10 5 -18 -2"/>
+    </g>
+    <!-- petto -->
+    <g fill="none" stroke="#e3cfd4" stroke-width="4" stroke-linecap="round">
+      <path d="M232 330 l 8 8 l 8 -8"/><path d="M264 330 l 8 8 l 8 -8"/>
+      <path d="M216 362 l 8 8 l 8 -8"/><path d="M248 362 l 8 8 l 8 -8"/><path d="M280 362 l 8 8 l 8 -8"/>
+      <path d="M232 394 l 8 8 l 8 -8"/><path d="M264 394 l 8 8 l 8 -8"/>
+      <path d="M248 426 l 8 8 l 8 -8"/>
+    </g>
+    <!-- disco del muso a cuore -->
+    <circle cx="211" cy="222" r="60" fill="#fffafb" stroke="#ecdade" stroke-width="3"/>
+    <circle cx="301" cy="222" r="60" fill="#fffafb" stroke="#ecdade" stroke-width="3"/>
+    <ellipse cx="256" cy="236" rx="30" ry="40" fill="#fffafb"/>
+    <!-- occhi dorati -->
+    <circle cx="211" cy="222" r="38" fill="#3a1a20"/>
+    <circle cx="301" cy="222" r="38" fill="#3a1a20"/>
+    <circle cx="211" cy="222" r="33" fill="url(#iride)"/>
+    <circle cx="301" cy="222" r="33" fill="url(#iride)"/>
+    <circle cx="213" cy="224" r="17" fill="#1f0f12"/>
+    <circle cx="299" cy="224" r="17" fill="#1f0f12"/>
+    <circle cx="221" cy="214" r="7" fill="#ffffff"/>
+    <circle cx="307" cy="214" r="7" fill="#ffffff"/>
+    <circle cx="206" cy="232" r="3" fill="#ffffff" opacity="0.8"/>
+    <circle cx="292" cy="232" r="3" fill="#ffffff" opacity="0.8"/>
+    <!-- becco -->
+    <path d="M244 252 Q 256 246 268 252 L 256 278 Z" fill="#d99a22" stroke="#a86f10" stroke-width="2"/>
+    <!-- zampe -->
+    <g fill="#e8a12a">
+      <ellipse cx="226" cy="462" rx="9" ry="7"/><ellipse cx="240" cy="465" rx="9" ry="7"/><ellipse cx="212" cy="465" rx="9" ry="7"/>
+      <ellipse cx="286" cy="462" rx="9" ry="7"/><ellipse cx="300" cy="465" rx="9" ry="7"/><ellipse cx="272" cy="465" rx="9" ry="7"/>
+    </g>
+  </g>
+
+  <!-- corona: la parte davanti, sulla fronte -->
+  <g transform="rotate(-6 256 126)">
+    <path d="M 154 126 A 102 30 0 0 0 358 126" fill="none" stroke="#2f6b22" stroke-width="5"/>
+    <use href="#foglia" transform="translate(357.4 129.4) rotate(79.0) scale(0.95)"/>
+    <use href="#foglia" transform="translate(357.4 129.4) rotate(143.0) scale(0.85)"/>
+    <use href="#foglia" transform="translate(352.3 135.9) rotate(108.0) scale(0.95)"/>
+    <use href="#foglia" transform="translate(352.3 135.9) rotate(172.0) scale(0.85)"/>
+    <use href="#foglia" transform="translate(342.4 142.0) rotate(122.9) scale(0.95)"/>
+    <use href="#foglia" transform="translate(342.4 142.0) rotate(186.9) scale(0.85)"/>
+    <use href="#foglia" transform="translate(328.1 147.2) rotate(131.6) scale(0.95)"/>
+    <use href="#foglia" transform="translate(328.1 147.2) rotate(195.6) scale(0.85)"/>
+    <use href="#foglia" transform="translate(310.3 151.4) rotate(137.5) scale(0.95)"/>
+    <use href="#foglia" transform="translate(310.3 151.4) rotate(201.5) scale(0.85)"/>
+    <use href="#foglia" transform="translate(289.7 154.3) rotate(142.1) scale(0.95)"/>
+    <use href="#foglia" transform="translate(289.7 154.3) rotate(206.1) scale(0.85)"/>
+    <use href="#foglia" transform="translate(267.4 155.8) rotate(146.1) scale(0.95)"/>
+    <use href="#foglia" transform="translate(267.4 155.8) rotate(210.1) scale(0.85)"/>
+    <use href="#foglia" transform="translate(244.6 155.8) rotate(-210.1) scale(0.95)"/>
+    <use href="#foglia" transform="translate(244.6 155.8) rotate(-146.1) scale(0.85)"/>
+    <use href="#foglia" transform="translate(222.3 154.3) rotate(-206.1) scale(0.95)"/>
+    <use href="#foglia" transform="translate(222.3 154.3) rotate(-142.1) scale(0.85)"/>
+    <use href="#foglia" transform="translate(201.7 151.4) rotate(-201.5) scale(0.95)"/>
+    <use href="#foglia" transform="translate(201.7 151.4) rotate(-137.5) scale(0.85)"/>
+    <use href="#foglia" transform="translate(183.9 147.2) rotate(-195.6) scale(0.95)"/>
+    <use href="#foglia" transform="translate(183.9 147.2) rotate(-131.6) scale(0.85)"/>
+    <use href="#foglia" transform="translate(169.6 142.0) rotate(-186.9) scale(0.95)"/>
+    <use href="#foglia" transform="translate(169.6 142.0) rotate(-122.9) scale(0.85)"/>
+    <use href="#foglia" transform="translate(159.7 135.9) rotate(-172.0) scale(0.95)"/>
+    <use href="#foglia" transform="translate(159.7 135.9) rotate(-108.0) scale(0.85)"/>
+    <use href="#foglia" transform="translate(154.6 129.4) rotate(-143.0) scale(0.95)"/>
+    <use href="#foglia" transform="translate(154.6 129.4) rotate(-79.0) scale(0.85)"/>
+    <circle cx="256" cy="158" r="8" fill="#d23f3f" stroke="#8e1f2b" stroke-width="2"/>
+    <circle cx="241" cy="155" r="5.5" fill="#d23f3f" stroke="#8e1f2b" stroke-width="1.5"/>
+    <circle cx="271" cy="155" r="5.5" fill="#d23f3f" stroke="#8e1f2b" stroke-width="1.5"/>
+    <circle cx="253" cy="155" r="2.2" fill="#ffffff" opacity="0.85"/>
+  </g>
+</svg>
