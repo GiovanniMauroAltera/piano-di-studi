@@ -11,6 +11,7 @@ Le linee della tabella si cercano nelle immagini: ogni parola finisce nella cell
 import glob
 import html
 import json
+import os
 import re
 import sys
 
@@ -308,8 +309,23 @@ def sistema_info(testo):
     return testo
 
 
+# la città non è nel PDF: sta in citta.json, per codice Erasmus o per un solo accordo («E BILBAO01-1»)
+def metti_citta(d, tabella):
+    voce = tabella.get(d["codice"] + "-" + d["id"].split("-")[-1])
+    if voce is None:
+        voce = tabella.get(d["codice"])
+    if voce is None:
+        raise SystemExit("manca la città di " + d["id"] + ": aggiungerla in citta.json")
+    d["citta"] = voce[0]
+    if len(voce) > 1:
+        d["sede"] = voce[1]
+    if len(voce) > 2:
+        d["piuSedi"] = True
+
+
 def main():
     righe = leggi_righe()
+    tabella = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "citta.json"), encoding="utf-8"))
     destinazioni = []
     quante = {}
     for r in righe:
@@ -337,6 +353,7 @@ def main():
             "info": info,
             "pagina": r["pagina"],
         }
+        metti_citta(d, tabella)
         if len(d["lingue"]) == 0:
             d["linguaTesto"] = ""                                 # Istanbul 06: nel PDF c'è scritto «1, 2, 3» per errore
         if "NO TESI" in info:

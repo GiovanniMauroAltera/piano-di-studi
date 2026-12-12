@@ -17,3 +17,6 @@ Cosa controlla e corregge lo script:
 
 Gli id delle destinazioni (codice + numero d'ordine, es. `E-MADRID05-2`) finiscono nelle scelte salvate dagli utenti (`dati.erasmus`):
 con il PDF di un altro anno possono indicare un accordo diverso, quindi servirà svuotare le scelte vecchie.
+
+La città non è nel PDF: sta in `citta.json`, aggiunta a mano (università, codice, campus citato nel PDF, siti ufficiali per i casi dubbi).
+Se l'accordo non dice la sede e l'università ne ha più di una, la voce ha `true` e la scheda invita a chiedere.
