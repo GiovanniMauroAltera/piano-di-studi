@@ -438,6 +438,16 @@
   .erasmus-clima div { flex: 1; max-width: 130px; text-align: center; background: #f0f2f7; border-radius: 10px; padding: 6px 4px; }
   .erasmus-clima span { display: block; font-size: 12px; color: var(--grigio); }
   .erasmus-clima small { color: var(--grigio); }
+  .erasmus-viste { display: flex; gap: 6px; background: #eef0f6; border-radius: 12px; padding: 4px; margin-top: 12px; }
+  .erasmus-viste button { flex: 1; border: none; background: none; border-radius: 9px; padding: 10px 8px; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--grigio); cursor: pointer; }
+  .erasmus-viste button.attiva { background: #fff; color: var(--testo); box-shadow: 0 1px 4px rgba(30, 40, 70, .14); }
+  .erasmus-viste i { font-style: normal; color: #e3a008; }
+  .erasmus-aiuto { margin: 8px 2px 0; }
+  .erasmus-aiuto:empty { display: none; }
+  .guida-titolo .erasmus-destra { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+  .erasmus-destra .stella { font-size: 24px; line-height: 1; padding: 4px 2px 4px 8px; margin: -6px -4px -6px 0; }
+  .erasmus-decidi { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  .erasmus-vai { display: block; width: 100%; margin-top: 10px; text-align: left; border: 1px solid #f0dbb4; background: var(--giallo-chiaro); color: #7a4a00; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .erasmus-scelte { margin-top: 12px; }
   .erasmus-scelte:empty { display: none; }
   .erasmus-scelte h2 { margin-bottom: 4px; }
@@ -1107,7 +1117,9 @@
   </div>
   <div class="info" id="erasmus-sotto"></div>
   <div class="pannello erasmus-scelte" id="erasmus-scelte-pagina"></div>
-  <div class="pannello guida-filtri">
+  <div class="erasmus-viste" id="erasmus-viste"></div>
+  <div class="info erasmus-aiuto" id="erasmus-aiuto"></div>
+  <div class="pannello guida-filtri" id="erasmus-filtri">
     <label class="erasmus-cds">🎯 CdS consigliati <select id="ef-cds" onchange="disegnaElencoErasmus()"></select></label>
     <div class="info erasmus-cds-sotto">Mostra le destinazioni in cui il corso compare tra quelli consigliati, anche insieme ad altri.</div>
     <div class="erasmus-cerca">
@@ -1465,7 +1477,7 @@
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=2"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
-<script src="lingua-en.js?v=7"></script>
+<script src="lingua-en.js?v=8"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -1575,9 +1587,10 @@ var CHIAVE = "piano_di_studi_dati";
 //   esiti:  { id: { voto: 28, lode: false } }   esami superati (voto null = idoneità)
 //   consigli: { id: { da: "Marco" } }           esami consigliati dagli amici
 //   erasmus: [ id, id, ... ]                    destinazioni Erasmus in ordine di preferenza (massimo 5)
+//   erasmusStelle: [ id, id, ... ]              destinazioni Erasmus con la stellina, quante si vuole
 // ------------------------------------------------------------------
 function datiVuoti() {
-  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [], orari: {}, coloriEsami: {}, semestreOrario: "", laurea: laureaVuota(), erasmus: [] };
+  return { versione: 4, corso: null, aggiornato: 0, scelti: {}, note: {}, miei: [], esiti: {}, consigli: {}, impegni: [], orari: {}, coloriEsami: {}, semestreOrario: "", laurea: laureaVuota(), erasmus: [], erasmusStelle: [] };
 }
 
 // le scelte per il voto di laurea: tesi e bonus (in corso, estero, ...)
@@ -1599,6 +1612,7 @@ function completaDati(letti) {
   if (!letti.coloriEsami) { letti.coloriEsami = {}; }
   if (!letti.laurea) { letti.laurea = laureaVuota(); }
   if (!letti.erasmus) { letti.erasmus = []; }
+  if (!letti.erasmusStelle) { letti.erasmusStelle = []; }
   // i piani fatti prima della scelta del corso sono di Data Science
   if (letti.corso === undefined) { letti.corso = "ds"; }
   migraCodiciEsami(letti);
@@ -6530,10 +6544,15 @@ function disegnaElencoErasmus() {
     testoAttivi = "(" + attivi + " attivi)";
   }
   document.getElementById("erasmus-filtri-attivi").textContent = testoAttivi;
+  disegnaVisteErasmus();
   var lista = [];
-  for (var i = 0; i < ERASMUS.destinazioni.length; i++) {
-    if (passaFiltriErasmus(ERASMUS.destinazioni[i])) {
-      lista.push(ERASMUS.destinazioni[i]);
+  if (vistaErasmus === "preferite") {
+    lista = preferiteErasmus();
+  } else {
+    for (var i = 0; i < ERASMUS.destinazioni.length; i++) {
+      if (passaFiltriErasmus(ERASMUS.destinazioni[i])) {
+        lista.push(ERASMUS.destinazioni[i]);
+      }
     }
   }
   lista.sort(confrontaDestinazioni);
@@ -6550,6 +6569,9 @@ function disegnaElencoErasmus() {
   }
   if (lista.length === 0) {
     html = '<div class="pannello info">Nessuna destinazione con questi filtri.</div>';
+    if (vistaErasmus === "preferite") {
+      html = '<div class="pannello info">Non hai ancora preferite: vai su «Tutte» e tocca la ☆ delle destinazioni che ti piacciono.</div>';
+    }
   }
   document.getElementById("erasmus-elenco").innerHTML = html;
   window.scrollTo(0, posizione);
@@ -6557,7 +6579,92 @@ function disegnaElencoErasmus() {
   if (lista.length === 1) {
     testoConta = "1 destinazione";
   }
-  document.getElementById("erasmus-conta").textContent = testoConta + " su " + ERASMUS.destinazioni.length;
+  testoConta = testoConta + " su " + ERASMUS.destinazioni.length;
+  if (vistaErasmus === "preferite") {
+    testoConta = lista.length + " preferite";
+    if (lista.length === 1) {
+      testoConta = "1 preferita";
+    }
+  }
+  document.getElementById("erasmus-conta").textContent = testoConta;
+}
+
+// ---------- le preferite: una stellina per segnare quelle che piacciono, poi si decide tra quelle ----------
+var vistaErasmus = "tutte";
+
+function stellaErasmus(id) {
+  var ferma = 'event.preventDefault(); event.stopPropagation(); ';
+  if (dati.erasmusStelle.indexOf(id) >= 0) {
+    return '<button class="stella accesa" title="Togli dalle preferite" onclick="' + ferma + 'cambiaStellaErasmus(\'' + id + '\')">★</button>';
+  }
+  return '<button class="stella" title="Metti tra le preferite" onclick="' + ferma + 'cambiaStellaErasmus(\'' + id + '\')">☆</button>';
+}
+
+function cambiaStellaErasmus(id) {
+  var nuove = [];
+  var cera = false;
+  for (var i = 0; i < dati.erasmusStelle.length; i++) {
+    if (dati.erasmusStelle[i] === id) {
+      cera = true;
+    } else {
+      nuove.push(dati.erasmusStelle[i]);
+    }
+  }
+  if (!cera) {
+    nuove.push(id);
+  }
+  dati.erasmusStelle = nuove;
+  dopoScelteErasmus(id);
+  if (cera) {
+    avviso("Tolta dalle preferite");
+  } else {
+    avviso("★ Tra le preferite: " + preferiteErasmus().length);
+  }
+}
+
+// le preferite che esistono ancora nell'elenco
+function preferiteErasmus() {
+  var lista = [];
+  if (!erasmusDisponibile()) {
+    return lista;
+  }
+  for (var i = 0; i < dati.erasmusStelle.length; i++) {
+    var d = trovaDestinazione(dati.erasmusStelle[i]);
+    if (d) {
+      lista.push(d);
+    }
+  }
+  return lista;
+}
+
+function scegliVistaErasmus(vista) {
+  vistaErasmus = vista;
+  disegnaElencoErasmus();
+}
+
+// dal piano di studi dritti alle preferite
+function apriPreferiteErasmus() {
+  vistaErasmus = "preferite";
+  mostraVista("erasmus");
+}
+
+function disegnaVisteErasmus() {
+  var classeTutte = "";
+  var classePreferite = "";
+  var aiuto = "Tocca la ☆ per segnare le destinazioni che ti piacciono: poi decidi tra quelle.";
+  var filtri = "block";
+  if (vistaErasmus === "preferite") {
+    classePreferite = "attiva";
+    filtri = "none";
+    aiuto = "Confronta le preferite e aggiungi alle tue scelte da 1 a 5 destinazioni.";
+  } else {
+    classeTutte = "attiva";
+  }
+  document.getElementById("erasmus-viste").innerHTML =
+    '<button class="' + classeTutte + '" onclick="scegliVistaErasmus(\'tutte\')">🌍 Tutte</button>' +
+    '<button class="' + classePreferite + '" onclick="scegliVistaErasmus(\'preferite\')"><i>★</i> <span>Preferite</span> (' + preferiteErasmus().length + ')</button>';
+  document.getElementById("erasmus-aiuto").textContent = aiuto;
+  document.getElementById("erasmus-filtri").style.display = filtri;
 }
 
 function etichettaErasmus(testo, classe) {
@@ -6588,6 +6695,16 @@ function cartaErasmus(d, aperta) {
   if (d.civis) {
     etichette = etichette + etichettaErasmus("CIVIS", "");
   }
+  // tra le preferite si decide senza aprire la scheda
+  var decidi = "";
+  if (vistaErasmus === "preferite") {
+    var ferma = 'event.preventDefault(); event.stopPropagation(); ';
+    if (posto >= 0) {
+      decidi = '<div class="erasmus-decidi"><button class="bottone piccolo" onclick="' + ferma + 'togliErasmus(\'' + d.id + '\')">Togli dalle scelte</button></div>';
+    } else {
+      decidi = '<div class="erasmus-decidi"><button class="bottone piccolo pieno" onclick="' + ferma + 'aggiungiErasmus(\'' + d.id + '\')">+ Aggiungi alle mie scelte</button></div>';
+    }
+  }
   // il corpo si scrive solo quando la scheda si apre
   var corpo = "";
   var apri = "";
@@ -6600,9 +6717,9 @@ function cartaErasmus(d, aperta) {
     straniero = '<div class="guida-breve" translate="no">' + proteggi(d.dipStraniero) + '</div>';
   }
   return '<details class="guida-carta"' + apri + ' data-destinazione="' + d.id + '" ontoggle="apriCartaErasmus(this)" style="border-left-color:' + coloreBordo + '"><summary>' +
-    '<div class="guida-titolo"><b translate="no">' + proteggi(d.nome) + '</b><span>' + testoPosti(d.posti) + '</span></div>' +
+    '<div class="guida-titolo"><b translate="no">' + proteggi(d.nome) + '</b><span class="erasmus-destra"><span>' + testoPosti(d.posti) + '</span>' + stellaErasmus(d.id) + '</span></div>' +
     '<div class="guida-dati"><b class="erasmus-citta" translate="no">📍 ' + proteggi(testoCitta(d)) + '</b> · <span>' + d.nazione + '</span> · <span translate="no">' + d.codice + '</span> · <span translate="no">' + d.dip + '</span></div>' +
-    straniero + '<div class="guida-etichette">' + etichette + '</div></summary><div class="erasmus-corpo">' + corpo + '</div></details>';
+    straniero + '<div class="guida-etichette">' + etichette + '</div>' + decidi + '</summary><div class="erasmus-corpo">' + corpo + '</div></details>';
 }
 
 function apriCartaErasmus(carta) {
@@ -6801,12 +6918,15 @@ function dopoScelteErasmus(id) {
     disegnaScelteErasmus();
     return;
   }
-  // il riquadro in alto cambia altezza: la scheda aperta deve restare ferma sotto il dito
-  var cerca = '#erasmus-elenco [data-destinazione="' + id + '"][open]';
+  // il riquadro in alto cambia altezza: la scheda che si sta guardando deve restare ferma sotto il dito
+  var cerca = '#erasmus-elenco [data-destinazione="' + id + '"]';
   var prima = document.querySelector(cerca);
   var altezzaPrima = 0;
   if (prima) {
     altezzaPrima = prima.getBoundingClientRect().top;
+    if (altezzaPrima > window.innerHeight || prima.getBoundingClientRect().bottom < 0) {
+      prima = null;
+    }
   }
   disegnaScelteErasmus();
   disegnaElencoErasmus();
@@ -6829,8 +6949,19 @@ function disegnaScelteErasmus() {
       html = html + rigaSceltaErasmus(lista[i], i, lista.length);
     }
   }
-  nelPiano.innerHTML = html;
   nellaPagina.innerHTML = html;
+  var preferite = preferiteErasmus().length;
+  if (preferite > 0) {
+    if (html === "") {
+      html = '<h2>🌍 Le mie scelte Erasmus</h2><div class="info">Non hai ancora scelto: puoi mettere da 1 a 5 destinazioni.</div>';
+    }
+    var testoPreferite = preferite + " preferite";
+    if (preferite === 1) {
+      testoPreferite = "1 preferita";
+    }
+    html = html + '<button class="erasmus-vai" onclick="apriPreferiteErasmus()">★ <span>' + testoPreferite + '</span> · <span>decidi tra quelle che ti piacciono ›</span></button>';
+  }
+  nelPiano.innerHTML = html;
   bottone.style.display = "none";
   if (erasmusDisponibile()) {
     bottone.style.display = "block";
@@ -6865,6 +6996,11 @@ function apriDestinazione(id) {
   }
   var cerca = '#erasmus-elenco [data-destinazione="' + id + '"]';
   var carta = document.querySelector(cerca);
+  if (!carta) {
+    vistaErasmus = "tutte";
+    disegnaElencoErasmus();
+    carta = document.querySelector(cerca);
+  }
   if (!carta) {
     azzeraFiltriErasmus();
     carta = document.querySelector(cerca);
