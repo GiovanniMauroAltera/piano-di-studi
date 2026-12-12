@@ -288,7 +288,7 @@ def nome_leggibile(testo):
             uscita = uscita + p.capitalize()
     uscita = uscita.replace("Centralesupelec [former F Gif-YVE02]", "CentraleSupélec [former F GIF-YVE02]").replace("(Paris i)", "(Paris I)")
     uscita = uscita.replace("de las Palmas", "de Las Palmas").replace("Ingenieurs En ", "Ingenieurs en ").replace("(Ex A.V", "(ex A.V").replace("[Former", "[former").replace(" MBH", " mbH").replace("G.M.B.H", "GmbH")
-    return uscita
+    return re.sub(r" S\.(L|A)\.$", "", uscita)
 
 
 def persona(testo):
@@ -326,6 +326,7 @@ def metti_citta(d, tabella):
 def main():
     righe = leggi_righe()
     tabella = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "citta.json"), encoding="utf-8"))
+    extra = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.json"), encoding="utf-8"))
     destinazioni = []
     quante = {}
     for r in righe:
@@ -354,6 +355,8 @@ def main():
             "pagina": r["pagina"],
         }
         metti_citta(d, tabella)
+        if d["id"] in extra:
+            d["x"] = 1
         if len(d["lingue"]) == 0:
             d["linguaTesto"] = ""                                 # Istanbul 06: nel PDF c'è scritto «1, 2, 3» per errore
         if "NO TESI" in info:

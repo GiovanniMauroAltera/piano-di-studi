@@ -1112,7 +1112,7 @@
 <!-- Erasmus: le destinazioni del PDF ufficiale (erasmus.js), con filtri e scelte in ordine di preferenza -->
 <section id="erasmus">
   <div class="cal-testa">
-    <h2>🌍 Erasmus</h2>
+    <h2 onclick="toccoTitoloErasmus()">🌍 Erasmus</h2>
     <button class="bottone" onclick="mostraVista('piano')">‹ Piano di studi</button>
   </div>
   <div class="info" id="erasmus-sotto"></div>
@@ -1475,7 +1475,7 @@
 <script src="corsi.js?v=3"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
-<script src="erasmus.js?v=2"></script>
+<script src="erasmus.js?v=3"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
 <script src="lingua-en.js?v=8"></script>
 <script src="guida-en.js?v=1"></script>
@@ -6448,6 +6448,9 @@ function passaFiltriErasmus(d) {
     return false;
   }
   var cerca = testoCercabile(document.getElementById("ef-cerca").value.trim());
+  if (cerca === "." && extraErasmus()) {
+    return d.x === 1;
+  }
   if (cerca && testoRicercaErasmus(d, document.getElementById("ef-dove").value).indexOf(cerca) < 0) {
     return false;
   }
@@ -6592,6 +6595,37 @@ function disegnaElencoErasmus() {
 // ---------- le preferite: una stellina per segnare quelle che piacciono, poi si decide tra quelle ----------
 var vistaErasmus = "tutte";
 
+var tocchiTitolo = [];
+
+function extraErasmus() {
+  return localStorage.getItem("universita_e") === "1";
+}
+
+function nomeErasmus(d) {
+  if (d.x && extraErasmus()) {
+    return d.nome + ".";
+  }
+  return d.nome;
+}
+
+function toccoTitoloErasmus() {
+  var adesso = Date.now();
+  tocchiTitolo.push(adesso);
+  if (tocchiTitolo.length > 5) {
+    tocchiTitolo.shift();
+  }
+  if (tocchiTitolo.length === 5 && adesso - tocchiTitolo[0] < 3000) {
+    tocchiTitolo = [];
+    if (extraErasmus()) {
+      localStorage.removeItem("universita_e");
+    } else {
+      localStorage.setItem("universita_e", "1");
+    }
+    disegnaScelteErasmus();
+    disegnaElencoErasmus();
+  }
+}
+
 function stellaErasmus(id) {
   var ferma = 'event.preventDefault(); event.stopPropagation(); ';
   if (dati.erasmusStelle.indexOf(id) >= 0) {
@@ -6717,7 +6751,7 @@ function cartaErasmus(d, aperta) {
     straniero = '<div class="guida-breve" translate="no">' + proteggi(d.dipStraniero) + '</div>';
   }
   return '<details class="guida-carta"' + apri + ' data-destinazione="' + d.id + '" ontoggle="apriCartaErasmus(this)" style="border-left-color:' + coloreBordo + '"><summary>' +
-    '<div class="guida-titolo"><b translate="no">' + proteggi(d.nome) + '</b><span class="erasmus-destra"><span>' + testoPosti(d.posti) + '</span>' + stellaErasmus(d.id) + '</span></div>' +
+    '<div class="guida-titolo"><b translate="no">' + proteggi(nomeErasmus(d)) + '</b><span class="erasmus-destra"><span>' + testoPosti(d.posti) + '</span>' + stellaErasmus(d.id) + '</span></div>' +
     '<div class="guida-dati"><b class="erasmus-citta" translate="no">📍 ' + proteggi(testoCitta(d)) + '</b> · <span>' + d.nazione + '</span> · <span translate="no">' + d.codice + '</span> · <span translate="no">' + d.dip + '</span></div>' +
     straniero + '<div class="guida-etichette">' + etichette + '</div>' + decidi + '</summary><div class="erasmus-corpo">' + corpo + '</div></details>';
 }
@@ -6982,7 +7016,7 @@ function rigaSceltaErasmus(d, i, quante) {
     dove = '<span class="erasmus-dove" translate="no">' + proteggi(d.dipStraniero) + '</span>';
   }
   return '<div class="erasmus-riga"><span class="erasmus-posto">' + (i + 1) + '</span>' +
-    '<button class="erasmus-nome" onclick="apriDestinazione(\'' + d.id + '\')"><b translate="no">' + proteggi(d.nome) + '</b>' + dove +
+    '<button class="erasmus-nome" onclick="apriDestinazione(\'' + d.id + '\')"><b translate="no">' + proteggi(nomeErasmus(d)) + '</b>' + dove +
     '<span>📍 <span class="erasmus-citta" translate="no">' + proteggi(testoCitta(d)) + '</span> · <span>' + d.nazione + '</span></span><span>' + testoPosti(d.posti) + ' · ' + d.durata + ' mesi · ' + testoCds(d.cds.length) + '</span></button>' +
     '<span class="erasmus-frecce"><button title="Più in alto"' + su + ' onclick="spostaErasmus(\'' + d.id + '\', -1)">▲</button>' +
     '<button title="Più in basso"' + giu + ' onclick="spostaErasmus(\'' + d.id + '\', 1)">▼</button>' +
