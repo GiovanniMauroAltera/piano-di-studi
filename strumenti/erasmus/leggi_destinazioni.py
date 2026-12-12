@@ -356,7 +356,7 @@ def main():
         }
         metti_citta(d, tabella)
         if d["id"] in extra:
-            d["x"] = 1
+            d["x"] = extra[d["id"]]
         if len(d["lingue"]) == 0:
             d["linguaTesto"] = ""                                 # Istanbul 06: nel PDF c'è scritto «1, 2, 3» per errore
         if "NO TESI" in info:

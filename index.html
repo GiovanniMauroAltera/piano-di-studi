@@ -1475,7 +1475,7 @@
 <script src="corsi.js?v=3"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
-<script src="erasmus.js?v=3"></script>
+<script src="erasmus.js?v=4"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
 <script src="lingua-en.js?v=8"></script>
 <script src="guida-en.js?v=1"></script>
@@ -6448,8 +6448,8 @@ function passaFiltriErasmus(d) {
     return false;
   }
   var cerca = testoCercabile(document.getElementById("ef-cerca").value.trim());
-  if (cerca === "." && extraErasmus()) {
-    return d.x === 1;
+  if ((cerca === "." || cerca === "..") && extraErasmus()) {
+    return d.x >= cerca.length;
   }
   if (cerca && testoRicercaErasmus(d, document.getElementById("ef-dove").value).indexOf(cerca) < 0) {
     return false;
@@ -6603,7 +6603,7 @@ function extraErasmus() {
 
 function nomeErasmus(d) {
   if (d.x && extraErasmus()) {
-    return d.nome + ".";
+    return d.nome + "..".substring(0, d.x);
   }
   return d.nome;
 }
