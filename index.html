@@ -429,6 +429,15 @@
   .erasmus-info { overflow-wrap: anywhere; }
   .erasmus-info a { color: var(--blu); }
   .erasmus-mio { font-weight: 700; color: #1f5f8b; }
+  .erasmus-prezzi { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; margin: 6px 0; }
+  .erasmus-prezzi div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--linea); padding: 3px 0; }
+  .erasmus-prezzi .meno { color: #1f7a4a; }
+  .erasmus-prezzi .piu { color: #b3261e; }
+  .erasmus-esterno { margin-top: 8px; }
+  .erasmus-clima { display: flex; gap: 8px; margin: 4px 0; }
+  .erasmus-clima div { flex: 1; max-width: 130px; text-align: center; background: #f0f2f7; border-radius: 10px; padding: 6px 4px; }
+  .erasmus-clima span { display: block; font-size: 12px; color: var(--grigio); }
+  .erasmus-clima small { color: var(--grigio); }
   .erasmus-scelte { margin-top: 12px; }
   .erasmus-scelte:empty { display: none; }
   .erasmus-scelte h2 { margin-bottom: 4px; }
@@ -1121,6 +1130,7 @@
       <label>Livello <select id="ef-livello" onchange="disegnaElencoErasmus()"><option value="">tutti</option><option value="1">triennale</option><option value="2">magistrale</option><option value="3">dottorato</option><option value="solo-1">solo triennale</option><option value="solo-2">solo magistrale</option></select></label>
       <label>Lingua <select id="ef-lingua" onchange="disegnaElencoErasmus()"></select></label>
       <label>Livello di lingua <select id="ef-certificato" onchange="disegnaElencoErasmus()"><option value="">qualsiasi</option><option value="B1">al massimo B1</option><option value="B2">al massimo B2</option></select></label>
+      <label>Costo della vita <select id="ef-costo" onchange="disegnaElencoErasmus()"><option value="">qualsiasi</option><option value="meno">più basso che in Italia</option><option value="piu">più alto che in Italia</option></select></label>
       <label>Posti <select id="ef-posti" onchange="disegnaElencoErasmus()"><option value="">qualsiasi</option><option value="2">almeno 2</option><option value="3">almeno 3</option><option value="4">almeno 4</option><option value="5">almeno 5</option></select></label>
       <label>Durata <select id="ef-durata" onchange="disegnaElencoErasmus()"></select></label>
       <label>Quanti CdS consigliati <select id="ef-quanti" onchange="disegnaElencoErasmus()"><option value="">qualsiasi</option><option value="1">solo 1</option><option value="2">al massimo 2</option><option value="3">al massimo 3</option><option value="5">al massimo 5</option></select></label>
@@ -1138,7 +1148,7 @@
   </div>
   <div class="erasmus-conta">
     <span class="info" id="erasmus-conta"></span>
-    <label class="info">Ordina per <select id="ef-ordine" onchange="disegnaElencoErasmus()"><option value="nazione">nazione</option><option value="cds">meno CdS consigliati</option><option value="posti">più posti</option><option value="durata">più mesi</option></select></label>
+    <label class="info">Ordina per <select id="ef-ordine" onchange="disegnaElencoErasmus()"><option value="nazione">nazione</option><option value="cds">meno CdS consigliati</option><option value="costo">costo della vita più basso</option><option value="posti">più posti</option><option value="durata">più mesi</option></select></label>
   </div>
   <div id="erasmus-elenco"></div>
 </section>
@@ -1454,7 +1464,8 @@
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=2"></script>
-<script src="lingua-en.js?v=6"></script>
+<script src="erasmus-luoghi.js?v=1"></script>
+<script src="lingua-en.js?v=7"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -6320,7 +6331,7 @@ function preparaFiltriErasmus() {
   riempiFiltro("ef-lingua", "tutte", ["solo-inglese"].concat(lingue), ["chiede solo l'inglese"].concat(lingue));
 }
 
-var MENU_ERASMUS = ["ef-nazione", "ef-citta", "ef-nome", "ef-livello", "ef-lingua", "ef-certificato", "ef-posti", "ef-durata", "ef-quanti", "ef-dip", "ef-isced", "ef-docente"];
+var MENU_ERASMUS = ["ef-nazione", "ef-citta", "ef-nome", "ef-livello", "ef-lingua", "ef-certificato", "ef-costo", "ef-posti", "ef-durata", "ef-quanti", "ef-dip", "ef-isced", "ef-docente"];
 var CASELLE_ERASMUS = ["ef-tesi", "ef-semestre", "ef-civis"];
 
 function azzeraFiltriErasmus() {
@@ -6385,6 +6396,13 @@ function passaFiltriErasmus(d) {
   }
   var posti = document.getElementById("ef-posti").value;
   if (posti && d.posti < Number(posti)) {
+    return false;
+  }
+  var costo = document.getElementById("ef-costo").value;
+  if (costo === "meno" && prezziErasmus(d) >= 0) {
+    return false;
+  }
+  if (costo === "piu" && prezziErasmus(d) <= 0) {
     return false;
   }
   var quanti = document.getElementById("ef-quanti").value;
@@ -6487,6 +6505,9 @@ function confrontaDestinazioni(a, b) {
   if (ordine === "cds" && a.cds.length !== b.cds.length) {
     return a.cds.length - b.cds.length;
   }
+  if (ordine === "costo" && prezziErasmus(a) !== prezziErasmus(b)) {
+    return prezziErasmus(a) - prezziErasmus(b);
+  }
   if (ordine === "posti" && a.posti !== b.posti) {
     return b.posti - a.posti;
   }
@@ -6553,6 +6574,7 @@ function cartaErasmus(d, aperta) {
   }
   etichette = etichette + etichettaErasmus("🎯 " + testoCds(d.cds.length), "erasmus-etichetta-cds") +
     etichettaErasmus("📅 " + d.durata + " mesi", "");
+  etichette = etichette + etichettaErasmus("💶 prezzi " + conSegno(prezziErasmus(d)), "");
   if (d.lingue.length > 0) {
     etichette = etichette + etichettaErasmus("🗣 " + testoLingue(d), "");
   }
@@ -6588,6 +6610,78 @@ function apriCartaErasmus(carta) {
   if (carta.open && corpo.innerHTML === "") {
     corpo.innerHTML = corpoErasmus(trovaDestinazione(carta.getAttribute("data-destinazione")));
   }
+}
+
+// ---------- la vita in città: prezzi (Eurostat), borsa (Sapienza), clima (Open-Meteo), link a Erappmus ----------
+var PAGINA_BORSA = "https://www.uniroma1.it/it/pagina/contributi-mobilita-erasmus-studio-paesi-ue-svizzera-e-regno-unito";
+var VOCI_PREZZI = [["casa", "🏠 Casa e bollette"], ["spesa", "🛒 Spesa"], ["fuori", "🍕 Mangiare fuori"], ["mezzi", "🚌 Mezzi pubblici e treni"]];
+
+// differenza in percentuale rispetto ai prezzi italiani
+function prezziErasmus(d) {
+  return ERASMUS_PAESI[d.nazione].prezzi.tutto;
+}
+
+function conSegno(numero) {
+  if (numero > 0) {
+    return "+" + numero + "%";
+  }
+  if (numero < 0) {
+    return "−" + (-numero) + "%";
+  }
+  return "come in Italia";
+}
+
+function frasePrezzi(numero) {
+  if (numero > 0) {
+    return "In media i prezzi sono il " + numero + "% più alti che in Italia.";
+  }
+  if (numero < 0) {
+    return "In media i prezzi sono il " + (-numero) + "% più bassi che in Italia.";
+  }
+  return "In media i prezzi sono come in Italia.";
+}
+
+function corpoVitaErasmus(d) {
+  var paese = ERASMUS_PAESI[d.nazione];
+  var citta = ERASMUS_CITTA[d.citta];
+  var html = '<h4>💶 Costo della vita nel Paese</h4><p>' + frasePrezzi(paese.prezzi.tutto) + '</p><div class="erasmus-prezzi">';
+  for (var i = 0; i < VOCI_PREZZI.length; i++) {
+    var valore = paese.prezzi[VOCI_PREZZI[i][0]];
+    var classe = "uguale";
+    if (valore < 0) {
+      classe = "meno";
+    } else if (valore > 0) {
+      classe = "piu";
+    }
+    html = html + '<div><span>' + VOCI_PREZZI[i][1] + '</span><b class="' + classe + '">' + conSegno(valore) + '</b></div>';
+  }
+  html = html + '</div><p class="info">È la media del Paese: nelle capitali e nelle città grandi di solito si spende di più, soprattutto per l\'affitto.</p>';
+  var link = citta.link;
+  if (d.sede && ERASMUS_SEDI_LINK[d.sede]) {
+    link = ERASMUS_SEDI_LINK[d.sede];
+  }
+  if (link) {
+    html = html + '<a class="bottone piccolo erasmus-esterno" href="https://erappmus.com' + link + '" target="_blank" rel="noopener">' +
+      '🌍 Spese, alloggi e vita in città su Erappmus ↗</a><p class="info">Sito esterno, in spagnolo.</p>';
+  }
+  html = html + '<h4>🎒 Borsa Erasmus</h4><ul><li><b>' + paese.borsa + ' €</b> al mese dall\'Unione Europea</li>' +
+    '<li>da 200 a 500 € al mese in più da Sapienza e ministero, secondo l\'ISEE (per chi ha i requisiti)</li>' +
+    '<li><b>' + citta.viaggio.join(inglese() ? " or " : " o ") + ' €</b> una volta sola per il viaggio: circa ' + citta.km + ' km in linea d\'aria da Roma</li></ul>' +
+    '<p class="info">Importi del 2026/2027: quelli del 2027/2028 possono cambiare. <a href="' + PAGINA_BORSA + '" target="_blank" rel="noopener">Pagina della Sapienza ↗</a></p>';
+  html = html + '<h4>🌤 Clima</h4><div class="erasmus-clima">';
+  var mesi = ["ottobre", "gennaio", "maggio"];
+  for (var m = 0; m < mesi.length; m++) {
+    html = html + '<div><span>' + mesi[m] + '</span><b>' + gradi(citta.clima[m][0]) + '</b> <small>' + gradi(citta.clima[m][1]) + '</small></div>';
+  }
+  html = html + '</div><p class="info">Massima e minima media del giorno.</p>';
+  return html;
+}
+
+function gradi(numero) {
+  if (numero < 0) {
+    return "−" + (-numero) + "°";
+  }
+  return numero + "°";
 }
 
 // indirizzi web ed email diventano link
@@ -6629,6 +6723,7 @@ function corpoErasmus(d) {
   if (d.piuSedi) {
     html = html + '<h4>📍 Città</h4><p>Questa università ha più sedi e l\'accordo non dice quale: chiedi prima di scegliere.</p>';
   }
+  html = html + corpoVitaErasmus(d);
   html = html + '<h4>🗣 Requisiti linguistici</h4>';
   if (d.linguaTesto) {
     html = html + '<p translate="no" class="erasmus-info">' + conLink(d.linguaTesto) + '</p>';
@@ -6643,7 +6738,8 @@ function corpoErasmus(d) {
   if (d.info) {
     html = html + '<h4>ℹ️ Informazioni</h4><p translate="no" class="erasmus-info">' + conLink(d.info) + '</p>';
   }
-  html = html + '<p class="info" style="margin-top:10px">Pagina ' + d.pagina + ' del PDF ufficiale</p>';
+  html = html + '<p class="info" style="margin-top:10px">Pagina ' + d.pagina + ' del PDF ufficiale</p>' +
+    '<p class="info">Altre fonti: Eurostat 2025 (prezzi), Sapienza (borsa), Open-Meteo con dati Copernicus ERA5 (clima).</p>';
   html = html + '<div class="guida-bottoni">';
   var posto = dati.erasmus.indexOf(d.id);
   if (posto >= 0) {

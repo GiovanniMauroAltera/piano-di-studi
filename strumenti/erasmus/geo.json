@@ -1,0 +1,776 @@
+{
+"Aalborg": {
+"lat": 57.048,
+"lon": 9.919,
+"quota": 10.0,
+"km": 1694
+},
+"Ankara": {
+"lat": 39.92,
+"lon": 32.854,
+"quota": 850.0,
+"km": 1719
+},
+"Anversa": {
+"lat": 51.22,
+"lon": 4.4,
+"quota": 13.0,
+"km": 1206
+},
+"Aquisgrana": {
+"lat": 50.777,
+"lon": 6.083,
+"quota": 266.0,
+"km": 1102
+},
+"Atene": {
+"lat": 37.984,
+"lon": 23.728,
+"quota": 70.0,
+"km": 1049
+},
+"Avila": {
+"lat": 40.657,
+"lon": -4.7,
+"quota": 1127.0,
+"km": 1443
+},
+"Barcellona": {
+"lat": 41.389,
+"lon": 2.159,
+"quota": 15.0,
+"km": 862
+},
+"Berlino": {
+"lat": 52.524,
+"lon": 13.411,
+"quota": 74.0,
+"km": 1183
+},
+"Berna": {
+"lat": 46.948,
+"lon": 7.447,
+"quota": 549.0,
+"km": 690
+},
+"Bilbao": {
+"lat": 43.263,
+"lon": -2.925,
+"quota": 20.0,
+"km": 1271
+},
+"Bonn": {
+"lat": 50.734,
+"lon": 7.095,
+"quota": 64.0,
+"km": 1066
+},
+"Bordeaux": {
+"lat": 44.841,
+"lon": -0.58,
+"quota": 20.0,
+"km": 1106
+},
+"Bratislava": {
+"lat": 48.148,
+"lon": 17.107,
+"quota": 157.0,
+"km": 782
+},
+"Braunschweig": {
+"lat": 52.266,
+"lon": 10.527,
+"quota": 72.0,
+"km": 1162
+},
+"Brema": {
+"lat": 53.076,
+"lon": 8.807,
+"quota": 17.0,
+"km": 1273
+},
+"Breslavia": {
+"lat": 51.103,
+"lon": 17.03,
+"quota": 115.0,
+"km": 1079
+},
+"Bruxelles": {
+"lat": 50.85,
+"lon": 4.349,
+"quota": 28.0,
+"km": 1174
+},
+"Bucarest": {
+"lat": 44.432,
+"lon": 26.106,
+"quota": 83.0,
+"km": 1136
+},
+"Budapest": {
+"lat": 47.498,
+"lon": 19.04,
+"quota": 104.0,
+"km": 808
+},
+"Cadice": {
+"lat": 36.527,
+"lon": -6.289,
+"quota": 22.0,
+"km": 1722
+},
+"Chemnitz": {
+"lat": 50.836,
+"lon": 12.929,
+"quota": 306.0,
+"km": 994
+},
+"Cluj-Napoca": {
+"lat": 46.767,
+"lon": 23.6,
+"quota": 352.0,
+"km": 1033
+},
+"Coimbra": {
+"lat": 40.207,
+"lon": -8.42,
+"quota": 59.0,
+"km": 1761
+},
+"Colonia": {
+"lat": 50.933,
+"lon": 6.95,
+"quota": 58.0,
+"km": 1090
+},
+"Corfù": {
+"lat": 39.624,
+"lon": 19.92,
+"quota": 13.0,
+"km": 673
+},
+"Cracovia": {
+"lat": 50.061,
+"lon": 19.937,
+"quota": 219.0,
+"km": 1072
+},
+"Craiova": {
+"lat": 44.317,
+"lon": 23.8,
+"quota": 105.0,
+"km": 954
+},
+"Częstochowa": {
+"lat": 50.796,
+"lon": 19.124,
+"quota": 253.0,
+"km": 1110
+},
+"Delft": {
+"lat": 52.007,
+"lon": 4.356,
+"quota": 1.0,
+"km": 1281
+},
+"Dortmund": {
+"lat": 51.515,
+"lon": 7.466,
+"quota": 96.0,
+"km": 1135
+},
+"Duisburg": {
+"lat": 51.432,
+"lon": 6.765,
+"quota": 38.0,
+"km": 1146
+},
+"Edimburgo": {
+"lat": 55.952,
+"lon": -3.196,
+"quota": 66.0,
+"km": 1929
+},
+"Eindhoven": {
+"lat": 51.441,
+"lon": 5.478,
+"quota": 22.0,
+"km": 1187
+},
+"Enschede": {
+"lat": 52.218,
+"lon": 6.896,
+"quota": 45.0,
+"km": 1223
+},
+"Erfurt": {
+"lat": 50.977,
+"lon": 11.035,
+"quota": 194.0,
+"km": 1015
+},
+"Francoforte sul Meno": {
+"lat": 50.116,
+"lon": 8.684,
+"quota": 113.0,
+"km": 960
+},
+"Friburgo in Brisgovia": {
+"lat": 47.996,
+"lon": 7.852,
+"quota": 278.0,
+"km": 770
+},
+"Gijón": {
+"lat": 43.536,
+"lon": -5.662,
+"quota": 22.0,
+"km": 1493
+},
+"Ginevra": {
+"lat": 46.202,
+"lon": 6.146,
+"quota": 400.0,
+"km": 698
+},
+"Glasgow": {
+"lat": 55.865,
+"lon": -4.258,
+"quota": 40.0,
+"km": 1968
+},
+"Granada": {
+"lat": 37.188,
+"lon": -3.607,
+"quota": 689.0,
+"km": 1476
+},
+"Graz": {
+"lat": 47.067,
+"lon": 15.442,
+"quota": 362.0,
+"km": 619
+},
+"Grenoble": {
+"lat": 45.179,
+"lon": 5.715,
+"quota": 218.0,
+"km": 658
+},
+"Groninga": {
+"lat": 53.219,
+"lon": 6.567,
+"quota": 16.0,
+"km": 1334
+},
+"Guarda": {
+"lat": 40.538,
+"lon": -7.266,
+"quota": 1008.0,
+"km": 1658
+},
+"Hannover": {
+"lat": 52.371,
+"lon": 9.733,
+"quota": 57.0,
+"km": 1183
+},
+"Helsinki": {
+"lat": 60.17,
+"lon": 24.935,
+"quota": 26.0,
+"km": 2200
+},
+"Heraklion": {
+"lat": 35.337,
+"lon": 25.174,
+"quota": 36.0,
+"km": 1318
+},
+"Innsbruck": {
+"lat": 47.263,
+"lon": 11.395,
+"quota": 570.0,
+"km": 603
+},
+"Ioannina": {
+"lat": 39.663,
+"lon": 20.852,
+"quota": 468.0,
+"km": 744
+},
+"Istanbul": {
+"lat": 41.014,
+"lon": 28.95,
+"quota": 39.0,
+"km": 1371
+},
+"Karlsruhe": {
+"lat": 49.009,
+"lon": 8.404,
+"quota": 118.0,
+"km": 852
+},
+"Katowice": {
+"lat": 50.26,
+"lon": 19.022,
+"quota": 276.0,
+"km": 1055
+},
+"Klagenfurt": {
+"lat": 46.625,
+"lon": 14.305,
+"quota": 450.0,
+"km": 544
+},
+"La Coruña": {
+"lat": 43.371,
+"lon": -8.396,
+"quota": 22.0,
+"km": 1714
+},
+"Landshut": {
+"lat": 48.53,
+"lon": 12.162,
+"quota": 488.0,
+"km": 737
+},
+"Las Palmas de Gran Canaria": {
+"lat": 28.102,
+"lon": -15.416,
+"quota": 122.0,
+"km": 2951
+},
+"Liegi": {
+"lat": 50.634,
+"lon": 5.567,
+"quota": 66.0,
+"km": 1107
+},
+"Lille": {
+"lat": 50.634,
+"lon": 3.055,
+"quota": 20.0,
+"km": 1211
+},
+"Limassol": {
+"lat": 34.684,
+"lon": 33.038,
+"quota": 27.0,
+"km": 1956
+},
+"Lincoln": {
+"lat": 53.227,
+"lon": -0.538,
+"quota": 9.0,
+"km": 1590
+},
+"Linköping": {
+"lat": 58.411,
+"lon": 15.622,
+"quota": 58.0,
+"km": 1848
+},
+"Linz": {
+"lat": 48.306,
+"lon": 14.286,
+"quota": 266.0,
+"km": 725
+},
+"Lione": {
+"lat": 45.749,
+"lon": 4.848,
+"quota": 173.0,
+"km": 749
+},
+"Lisbona": {
+"lat": 38.725,
+"lon": -9.15,
+"quota": 68.0,
+"km": 1865
+},
+"Londra": {
+"lat": 51.509,
+"lon": -0.126,
+"quota": 25.0,
+"km": 1435
+},
+"Losanna": {
+"lat": 46.516,
+"lon": 6.633,
+"quota": 453.0,
+"km": 695
+},
+"Louvain-la-Neuve": {
+"lat": 50.668,
+"lon": 4.614,
+"quota": 117.0,
+"km": 1147
+},
+"Lovanio": {
+"lat": 50.88,
+"lon": 4.701,
+"quota": 28.0,
+"km": 1163
+},
+"Lubecca": {
+"lat": 53.869,
+"lon": 10.687,
+"quota": 16.0,
+"km": 1337
+},
+"Lubiana": {
+"lat": 46.051,
+"lon": 14.505,
+"quota": 295.0,
+"km": 488
+},
+"Lugano": {
+"lat": 46.01,
+"lon": 8.96,
+"quota": 284.0,
+"km": 538
+},
+"Lugo": {
+"lat": 43.01,
+"lon": -7.556,
+"quota": 465.0,
+"km": 1647
+},
+"Maastricht": {
+"lat": 50.848,
+"lon": 5.689,
+"quota": 56.0,
+"km": 1123
+},
+"Madrid": {
+"lat": 40.416,
+"lon": -3.703,
+"quota": 665.0,
+"km": 1366
+},
+"Malaga": {
+"lat": 36.72,
+"lon": -4.42,
+"quota": 22.0,
+"km": 1563
+},
+"Marsiglia": {
+"lat": 43.297,
+"lon": 5.381,
+"quota": 28.0,
+"km": 604
+},
+"Mataró": {
+"lat": 41.542,
+"lon": 2.445,
+"quota": 43.0,
+"km": 836
+},
+"Monaco di Baviera": {
+"lat": 48.137,
+"lon": 11.575,
+"quota": 524.0,
+"km": 697
+},
+"Mons": {
+"lat": 50.454,
+"lon": 3.952,
+"quota": 56.0,
+"km": 1155
+},
+"Murcia": {
+"lat": 37.987,
+"lon": -1.13,
+"quota": 53.0,
+"km": 1240
+},
+"Namur": {
+"lat": 50.467,
+"lon": 4.867,
+"quota": 88.0,
+"km": 1118
+},
+"Nantes": {
+"lat": 47.217,
+"lon": -1.553,
+"quota": 19.0,
+"km": 1259
+},
+"Nizza": {
+"lat": 43.703,
+"lon": 7.266,
+"quota": 25.0,
+"km": 473
+},
+"Opole": {
+"lat": 50.671,
+"lon": 17.926,
+"quota": 173.0,
+"km": 1059
+},
+"Oslo": {
+"lat": 59.913,
+"lon": 10.746,
+"quota": 26.0,
+"km": 2006
+},
+"Ostrava": {
+"lat": 49.835,
+"lon": 18.282,
+"quota": 211.0,
+"km": 988
+},
+"Oviedo": {
+"lat": 43.36,
+"lon": -5.845,
+"quota": 237.0,
+"km": 1508
+},
+"Paderborn": {
+"lat": 51.719,
+"lon": 8.754,
+"quota": 118.0,
+"km": 1128
+},
+"Palma di Maiorca": {
+"lat": 39.569,
+"lon": 2.65,
+"quota": 34.0,
+"km": 870
+},
+"Parigi": {
+"lat": 48.853,
+"lon": 2.349,
+"quota": 42.0,
+"km": 1106
+},
+"Porto": {
+"lat": 41.148,
+"lon": -8.611,
+"quota": 91.0,
+"km": 1756
+},
+"Poznań": {
+"lat": 52.407,
+"lon": 16.93,
+"quota": 69.0,
+"km": 1214
+},
+"Praga": {
+"lat": 50.088,
+"lon": 14.421,
+"quota": 202.0,
+"km": 922
+},
+"Rennes": {
+"lat": 48.111,
+"lon": -1.674,
+"quota": 39.0,
+"km": 1309
+},
+"Reykjavík": {
+"lat": 64.135,
+"lon": -21.895,
+"quota": 37.0,
+"km": 3300
+},
+"Riga": {
+"lat": 56.946,
+"lon": 24.106,
+"quota": 6.0,
+"km": 1865
+},
+"Rzeszów": {
+"lat": 50.041,
+"lon": 21.999,
+"quota": 209.0,
+"km": 1163
+},
+"Salisburgo": {
+"lat": 47.799,
+"lon": 13.044,
+"quota": 424.0,
+"km": 657
+},
+"San Sebastián": {
+"lat": 43.313,
+"lon": -1.975,
+"quota": 17.0,
+"km": 1195
+},
+"Sankt Pölten": {
+"lat": 48.208,
+"lon": 15.637,
+"quota": 265.0,
+"km": 743
+},
+"Santiago di Compostela": {
+"lat": 42.881,
+"lon": -8.546,
+"quota": 257.0,
+"km": 1728
+},
+"Saragozza": {
+"lat": 41.656,
+"lon": -0.877,
+"quota": 214.0,
+"km": 1110
+},
+"Siegen": {
+"lat": 50.875,
+"lon": 8.024,
+"quota": 272.0,
+"km": 1055
+},
+"Siviglia": {
+"lat": 37.383,
+"lon": -5.973,
+"quota": 16.0,
+"km": 1657
+},
+"Sofia": {
+"lat": 42.698,
+"lon": 23.324,
+"quota": 562.0,
+"km": 893
+},
+"Spalato": {
+"lat": 43.509,
+"lon": 16.439,
+"quota": 12.0,
+"km": 367
+},
+"Stavanger": {
+"lat": 58.97,
+"lon": 5.733,
+"quota": 15.0,
+"km": 1955
+},
+"Stoccolma": {
+"lat": 59.329,
+"lon": 18.069,
+"quota": 17.0,
+"km": 1975
+},
+"Strasburgo": {
+"lat": 48.584,
+"lon": 7.746,
+"quota": 147.0,
+"km": 831
+},
+"Tallinn": {
+"lat": 59.437,
+"lon": 24.754,
+"quota": 12.0,
+"km": 2124
+},
+"Tartu": {
+"lat": 58.381,
+"lon": 26.725,
+"quota": 39.0,
+"km": 2084
+},
+"Tolosa": {
+"lat": 43.604,
+"lon": 1.444,
+"quota": 150.0,
+"km": 923
+},
+"Treviri": {
+"lat": 49.756,
+"lon": 6.639,
+"quota": 141.0,
+"km": 984
+},
+"Trondheim": {
+"lat": 63.43,
+"lon": 10.395,
+"quota": 18.0,
+"km": 2398
+},
+"Tubinga": {
+"lat": 48.523,
+"lon": 9.052,
+"quota": 333.0,
+"km": 784
+},
+"Târgu Mureș": {
+"lat": 46.542,
+"lon": 24.557,
+"quota": 319.0,
+"km": 1088
+},
+"Valence": {
+"lat": 44.926,
+"lon": 4.91,
+"quota": 126.0,
+"km": 700
+},
+"Valencia": {
+"lat": 39.474,
+"lon": -0.38,
+"quota": 15.0,
+"km": 1119
+},
+"Valladolid": {
+"lat": 41.655,
+"lon": -4.724,
+"quota": 702.0,
+"km": 1427
+},
+"Varsavia": {
+"lat": 52.23,
+"lon": 21.012,
+"quota": 113.0,
+"km": 1314
+},
+"Vienna": {
+"lat": 48.208,
+"lon": 16.372,
+"quota": 171.0,
+"km": 764
+},
+"Vitoria": {
+"lat": 42.85,
+"lon": -2.673,
+"quota": 547.0,
+"km": 1250
+},
+"Waterford": {
+"lat": 52.258,
+"lon": -7.112,
+"quota": 10.0,
+"km": 1870
+},
+"Zagabria": {
+"lat": 45.814,
+"lon": 15.978,
+"quota": 135.0,
+"km": 516
+},
+"Zurigo": {
+"lat": 47.367,
+"lon": 8.55,
+"quota": 429.0,
+"km": 684
+},
+"Örebro": {
+"lat": 59.274,
+"lon": 15.207,
+"quota": 35.0,
+"km": 1941
+},
+"İzmit": {
+"lat": 40.765,
+"lon": 29.929,
+"quota": 19.0,
+"km": 1457
+},
+"Łódź": {
+"lat": 51.771,
+"lon": 19.474,
+"quota": 214.0,
+"km": 1217
+}
+}

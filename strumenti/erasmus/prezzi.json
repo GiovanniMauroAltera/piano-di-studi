@@ -1,0 +1,194 @@
+{
+"Austria": {
+"tutto": 16,
+"spesa": 8,
+"casa": 24,
+"mezzi": 48,
+"fuori": 5
+},
+"Belgio": {
+"tutto": 20,
+"spesa": 3,
+"casa": 47,
+"mezzi": 44,
+"fuori": 6
+},
+"Bulgaria": {
+"tutto": -36,
+"spesa": -8,
+"casa": -56,
+"mezzi": -34,
+"fuori": -50
+},
+"Cipro": {
+"tutto": -8,
+"spesa": -1,
+"casa": -5,
+"mezzi": 16,
+"fuori": -23
+},
+"Croazia": {
+"tutto": -19,
+"spesa": 4,
+"casa": -47,
+"mezzi": 1,
+"fuori": -19
+},
+"Danimarca": {
+"tutto": 44,
+"spesa": 19,
+"casa": 83,
+"mezzi": 89,
+"fuori": 28
+},
+"Estonia": {
+"tutto": 4,
+"spesa": 9,
+"casa": 9,
+"mezzi": 17,
+"fuori": -20
+},
+"Finlandia": {
+"tutto": 24,
+"spesa": 6,
+"casa": 36,
+"mezzi": 75,
+"fuori": 10
+},
+"Francia": {
+"tutto": 14,
+"spesa": 6,
+"casa": 32,
+"mezzi": 34,
+"fuori": 5
+},
+"Germania": {
+"tutto": 12,
+"spesa": 1,
+"casa": 25,
+"mezzi": 39,
+"fuori": -2
+},
+"Grecia": {
+"tutto": -10,
+"spesa": 4,
+"casa": -16,
+"mezzi": 18,
+"fuori": -22
+},
+"Irlanda": {
+"tutto": 40,
+"spesa": 14,
+"casa": 108,
+"mezzi": 37,
+"fuori": 7
+},
+"Islanda": {
+"tutto": 79,
+"spesa": 54,
+"casa": 95,
+"mezzi": 111,
+"fuori": 56
+},
+"Lettonia": {
+"tutto": -14,
+"spesa": 6,
+"casa": -39,
+"mezzi": -13,
+"fuori": -21
+},
+"Norvegia": {
+"tutto": 32,
+"spesa": 32,
+"casa": 18,
+"mezzi": 99,
+"fuori": 26
+},
+"Olanda": {
+"tutto": 19,
+"spesa": -2,
+"casa": 47,
+"mezzi": 46,
+"fuori": 8
+},
+"Polonia": {
+"tutto": -25,
+"spesa": -11,
+"casa": -43,
+"mezzi": -18,
+"fuori": -27
+},
+"Portogallo": {
+"tutto": -11,
+"spesa": 1,
+"casa": -11,
+"mezzi": -5,
+"fuori": -34
+},
+"Regno Unito": {
+"tutto": 27
+},
+"Repubblica Ceca": {
+"tutto": -8,
+"spesa": -11,
+"casa": 17,
+"mezzi": -8,
+"fuori": -37
+},
+"Romania": {
+"tutto": -33,
+"spesa": -21,
+"casa": -41,
+"mezzi": -10,
+"fuori": -46
+},
+"Slovacchia": {
+"tutto": -12,
+"spesa": -18,
+"casa": -12,
+"mezzi": 12,
+"fuori": -24
+},
+"Slovenia": {
+"tutto": -8,
+"spesa": 0,
+"casa": -19,
+"mezzi": 19,
+"fuori": -22
+},
+"Spagna": {
+"tutto": -6,
+"spesa": -6,
+"casa": 7,
+"mezzi": -2,
+"fuori": -23
+},
+"Svezia": {
+"tutto": 25,
+"spesa": 9,
+"casa": 33,
+"mezzi": 72,
+"fuori": 11
+},
+"Svizzera": {
+"tutto": 76,
+"spesa": 54,
+"casa": 133,
+"mezzi": 75,
+"fuori": 47
+},
+"Turchia": {
+"tutto": -39,
+"spesa": -24,
+"casa": -58,
+"mezzi": -19,
+"fuori": -29
+},
+"Ungheria": {
+"tutto": -20,
+"spesa": -6,
+"casa": -27,
+"mezzi": -28,
+"fuori": -26
+}
+}

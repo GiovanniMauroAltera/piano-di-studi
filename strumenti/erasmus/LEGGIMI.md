@@ -20,3 +20,13 @@ con il PDF di un altro anno possono indicare un accordo diverso, quindi servirà
 
 La città non è nel PDF: sta in `citta.json`, aggiunta a mano (università, codice, campus citato nel PDF, siti ufficiali per i casi dubbi).
 Se l'accordo non dice la sede e l'università ne ha più di una, la voce ha `true` e la scheda invita a chiedere.
+
+## Costo della vita, borsa, clima e link (erasmus-luoghi.js)
+Da questa cartella: `python prezzi_paesi.py`, `python geo_citta.py`, `python clima_citta.py`, poi `python luoghi.py ../../erasmus.js ../../erasmus-luoghi.js`
+e alzare il numero in `erasmus-luoghi.js?v=` dentro index.html.
+
+- **Prezzi**: Eurostat, livelli dei prezzi 2025 (media del Paese, Italia = 0%). Esce un anno nuovo ogni estate.
+- **Borsa e contributo viaggio**: copiati a mano in `luoghi.py` dalla pagina della Sapienza (2026/2027). Da aggiornare quando esce il bando 2027/2028.
+- **Clima**: Open-Meteo con dati Copernicus ERA5 (CC BY 4.0: la fonte va citata, lo fa la scheda).
+- **Link a erappmus.com**: `erappmus.json`, solo gli indirizzi. Le loro stime di spesa NON sono copiate: il sito permette di citarlo con il link,
+  ma nel robots.txt si riserva la raccolta automatica dei contenuti e blocca gli accessi automatici alle schede città.
