@@ -1474,12 +1474,12 @@
   </div>
 </dialog>
 
-<script src="corsi.js?v=5"></script>
+<script src="corsi.js?v=6"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=4"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
-<script src="lingua-en.js?v=12"></script>
+<script src="lingua-en.js?v=13"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -8311,6 +8311,9 @@ function disegnaDistribuzione(fatti) {
 // - Ca' Foscari (tutte le magistrali, LMR40 compreso): media × 110/30, tesi da 1 a 8,
 //   bonus: esami all'estero riconosciuti 1 punto (12 CFU) o 2 (24 CFU), doppio titolo 2 (non insieme
 //   alla mobilità), tirocinio all'estero 2; niente punti per «in corso» o per le lodi; lode a discrezione.
+// - Facoltà di Economia (Management delle imprese): media pesata × 110/30, punti per la media
+//   (0 sotto 26, 1 da 26 a 27,99, 2 da 28), 1 punto in corso, tesi fino a 7 (per il 7 serve il correlatore);
+//   lode all'unanimità.
 var obiettivoLaurea = 105;
 
 function regoleLaurea(corso) {
@@ -8318,6 +8321,10 @@ function regoleLaurea(corso) {
     return { tipo: "cafoscari", tesiMin: 1, tesiMax: 8, tesiIniziale: 4, fonte: "https://www.unive.it/pag/8329/" };
   }
   var famiglia = famigliaCorso(corso);
+  if (famiglia.indexOf("mi-") === 0) {
+    // Facoltà di Economia: le stesse regole per tutti gli anni
+    return { tipo: "economia", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: "https://economia.web.uniroma1.it/it/esami-di-laurea" };
+  }
   var codice2026 = { ds: "33519", ss: "33518", sma: "33517" }[famiglia.split("-")[0]];
   var fonte = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + codice2026 + "/attendance";
   if (famiglia === "ds") {
@@ -8384,6 +8391,9 @@ function giudizioTesi(regole, punti) {
     }
     return "tesi compilativa: fino a 7";
   }
+  if (regole.tipo === "economia" && punti === 7) {
+    return "per proporre 7 serve il correlatore";
+  }
   if (regole.tipo === "ds" && punti >= 6) {
     return "solo per tesi con forte impatto o pubblicazioni";
   }
@@ -8418,6 +8428,20 @@ function bonusLaurea(regole) {
       '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'estero\', this.checked)"> almeno 3 mesi di studio all\'estero</label>' +
       '<span class="nota-laurea"> · vale 1 punto solo, anche se hai tutte e due</span>',
       punti: (lodi >= 3 || scelte.estero) ? 1 : 0 });
+  }
+  if (regole.tipo === "economia") {
+    var attuale = mediaDi(votiAttuali());
+    var puntiMedia = 0;
+    if (attuale && attuale.media >= 28) {
+      puntiMedia = 2;
+    } else if (attuale && attuale.media >= 26) {
+      puntiMedia = 1;
+    }
+    righe.push({ testo: 'Punti per la media <span class="nota-laurea">(1 da 26 a 27,99, 2 da 28 in su)</span>', punti: puntiMedia });
+    spunta = "";
+    if (scelte.inCorso) { spunta = " checked"; }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'inCorso\', this.checked)"> Laurea in corso</label>',
+      punti: scelte.inCorso ? 1 : 0 });
   }
   if (regole.tipo === "sfa") {
     var puntiLodi = Math.round(lodi * 0.33 * 100) / 100;
@@ -8491,7 +8515,7 @@ function testoLode(regole, base, tesi, arrotondato) {
   if (arrotondato < 110) {
     return "";
   }
-  if (regole.tipo === "ds" || regole.tipo === "sfa") {
+  if (regole.tipo === "ds" || regole.tipo === "sfa" || regole.tipo === "economia") {
     return "La lode la può aggiungere la commissione, all'unanimità.";
   }
   if (regole.tipo === "statistica") {
@@ -8540,6 +8564,9 @@ function disegnaLaurea() {
       giudizio = ' <span class="nota-laurea">(' + giudizio + ')</span>';
     }
     var spiegazioneBonus = "Le lodi le conto dai tuoi voti; le altre voci le spunti tu.";
+    if (regole.tipo === "economia") {
+      spiegazioneBonus = "I punti per la media li conto dai tuoi voti; la laurea in corso la spunti tu.";
+    }
     if (regole.tipo === "cafoscari") {
       spiegazioneBonus = "Qui non ci sono punti per la laurea in corso o per le lodi: i bonus sono solo per estero e doppio titolo.";
     }
@@ -8563,7 +8590,10 @@ function disegnaLaurea() {
       html = html + '<div class="esito-calcolo">🎓 ' + lode + '</div>';
     }
     var chiRegole = 'Regole di chi si è iscritto nel ' + coorteCorso(CORSO);
-    if (!triennale(CORSO) && ateneoDi(CORSO) === "Sapienza" && coorteCorso(CORSO) !== "2026/2027") {
+    if (regole.tipo === "economia") {
+      chiRegole = 'Regole della Facoltà di Economia, uguali per tutti gli anni';
+    }
+    if (!triennale(CORSO) && ateneoDi(CORSO) === "Sapienza" && regole.tipo !== "economia" && coorteCorso(CORSO) !== "2026/2027") {
       chiRegole = 'Regole del regolamento 2026/27 (le pagine degli anni prima non le riportano: chiedi conferma alla segreteria)';
     }
     html = html + '<div class="info" style="margin-top:6px">' + chiRegole + ', dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';

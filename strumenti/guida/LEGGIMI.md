@@ -34,3 +34,11 @@ Paesi arabi (Ca' Foscari) dal 2025/26, perché il corso è nato quell'anno. In c
    (codici diversi dello stesso esame: stesso nome e stessi CFU). Con EQUIVALENTI l'app sposta voti, note e scelte quando
    si cambia anno, e trova la scheda della guida e la difficoltà anche con i codici vecchi.
 4. Alzare il numero in `corsi.js?v=` dentro index.html.
+
+### Management delle imprese (LM-77, aggiunto il 15/12/2026)
+Codici: 31834 (2024/25), 33447 (2025/26 e 2026/27); pagine `2024_31834.html`, `2025_33447.html`, `2026_33447.html`.
+Quattro curricula (famiglie mi-mbs, mi-mkt, mi-ms, mi-dgi). I gruppi non hanno lettere: rifai_coorti.py li chiama A, B, C… nell'ordine
+della pagina e scrive il nome solo quando dice la materia (Diritto, Economia…). Nelle pagine 2024/25 alcuni gruppi hanno i CFU
+sbagliati: CORREZIONI_MANAGEMENT li rimette come dice il regolamento (3 CFU di laboratori, 45 CFU aziendali nel curriculum in inglese,
+24 CFU caratterizzanti al 2° anno). Le regole del voto di laurea sono quelle della Facoltà di Economia
+(https://economia.web.uniroma1.it/it/esami-di-laurea), uguali per tutti gli anni. Niente guida e niente Erasmus finché non c'è il PDF del corso.

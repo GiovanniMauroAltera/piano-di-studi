@@ -2717,6 +2717,1328 @@
    }
   }
  },
+ "2024_31834": {
+  "titolo": "2024 - Management delle imprese - Business Management (31834)",
+  "curricula": {
+   "Management (Percorso valido anche ai fini del conseguimento del doppio titolo italo-tedesco o del doppio titolo italo-statunitense)": {
+    "esami": [
+     {
+      "id": "10596369",
+      "nome": "COMPETITION LAW",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": []
+     },
+     {
+      "id": "10600198",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": [
+       "CORPORATE GOVERNANCE - CASES AND APPLICATIONS",
+       "CORPORATE GOVERNANCE - FOUNDATIONS"
+      ]
+     },
+     {
+      "id": "AAF1574",
+      "nome": "DISSERTATION",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ENG",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "MANAGEMENT 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "10600182",
+        "nome": "STRATEGIC AND INNOVATION MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "1047637",
+        "nome": "LEADERSHIP AND ORGANIZATIONAL CHANGE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - CASES AND APPLICATIONS",
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10612140",
+        "nome": "INTERNATIONAL CORPORATE FINANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616796",
+        "nome": "INTERNATIONAL MARKETING MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "INTERNATIONAL MARKETING MANAGEMENT - CASES AND APPLICATIONS",
+         "INTERNATIONAL MARKETING MANAGEMENT -FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10616788",
+        "nome": "DIGITAL TECHNOLOGIES FOR MANAGERIAL DECISIONS",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "DIGITAL TECHNOLOGIES FOR MANAGERIAL DECISIONS - CASES AND APPLICATIONS",
+         "DIGITAL TECHNOLOGIES FOR MANAGERIAL DECISIONS - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10616797",
+        "nome": "BUSINESS POLICY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616789",
+        "nome": "CORPORATE PERFORMANCE EVALUATION",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "CORPORATE PERFORMANCE EVALUATION - CASES AND APPLICATIONS",
+         "CORPORATE PERFORMANCE EVALUATION - FOUNDATIONS"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "10616792",
+        "nome": "SOCIAL NETWORK AND BUSINESS INTELLIGENCE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616793",
+        "nome": "BUSINESS PROCESS MANAGEMENT",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616794",
+        "nome": "DIGITAL TRANSFORMATION FOR SUSTAINABILITY",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10592557",
+        "nome": "BUSINESS HISTORY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "1044386",
+        "nome": "INDUSTRIAL ECONOMICS AND POLICY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "1044389",
+        "nome": "MANAGERIAL ECONOMICS",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 2: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 2: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10607311",
+        "nome": "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - FOUNDATIONS",
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       },
+       {
+        "id": "10600196",
+        "nome": "STATISTICS FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 4: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 4: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10616790",
+        "nome": "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - CASES AND APPLICATIONS",
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10616791",
+        "nome": "TOTAL QUALITY MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "TOTAL QUALITY MANAGEMENT - FOUNDATIONS",
+         "TOTAL QUALITY MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT 3: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 3: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "AAF2355",
+        "nome": "LABORATORY OF COMPUTER SCIENCE AND EXCEL FOR BUSINESS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF1575",
+        "nome": "FURTHER KNOWLEDGE FOR PLACEMENT ON THE JOB MARKET",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2354",
+        "nome": "LABORATORY OF BUSINESS SPANISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "",
+        "moduli": []
+       },
+       {
+        "id": "AAF2468",
+        "nome": "LABORATORY OF SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2467",
+        "nome": "DATA ANALYSIS LABORATORY FOR BUSINESS DECISION",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Marketing": {
+    "esami": [
+     {
+      "id": "10592540",
+      "nome": "CORPORATE AND MARKETING COMMUNICATION",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": [
+       "CORPORATE AND MARKETING COMMUNICATION - FONDAMENTI",
+       "CORPORATE AND MARKETING COMMUNICATION - CASI E APPLICAZIONI"
+      ]
+     },
+     {
+      "id": "1044459",
+      "nome": "DIGITAL MARKETING",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - Mark: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - Mark: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "AAF2169",
+        "nome": "LABORATORIO PREMIO MARKETING",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MARK 1 - MS 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MARK 1 - MS 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "1018185",
+        "nome": "FINANZA AZIENDALE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018184",
+        "nome": "MARKETING",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10612211",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": [
+         "VALUTAZIONI D'IMPRESA - FONDAMENTI",
+         "VALUTAZIONI D'IMPRESA - CASI E APPLICAZIONI"
+        ]
+       },
+       {
+        "id": "10616822",
+        "nome": "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - CASI E APPLICAZIONI",
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - FONDAMENTI"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M3: Lo studente deve acquisire 30 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3: Lo studente deve acquisire 30 CFU fra i seguenti esami",
+      "cfu": 30,
+      "esami": [
+       {
+        "id": "1055638",
+        "nome": "MARKETING DEL TURISMO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051472",
+        "nome": "MARKETING DISTRIBUTIVO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1044409",
+        "nome": "RICERCHE DI MARKETING",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616826",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035667",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Management e sostenibilità": {
+    "esami": [
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MARK 1 - MS 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MARK 1 - MS 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "1018185",
+        "nome": "FINANZA AZIENDALE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018184",
+        "nome": "MARKETING",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10612211",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": [
+         "VALUTAZIONI D'IMPRESA - FONDAMENTI",
+         "VALUTAZIONI D'IMPRESA - CASI E APPLICAZIONI"
+        ]
+       },
+       {
+        "id": "10616822",
+        "nome": "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - CASI E APPLICAZIONI",
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - FONDAMENTI"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MS 5: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MS 5: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "10612229",
+        "nome": "SVILUPPO SOSTENIBILE DEL TERRITORIO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596403",
+        "nome": "START UP E CREAZIONE D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616826",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616829",
+        "nome": "ECONOMIA CIRCOLARE E SISTEMI INDUSTRIALI",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616827",
+        "nome": "IMPRENDITORIALITA' SOCIALE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616828",
+        "nome": "MANAGEMENT DELLE TECNOLOGIE DIGITALI PER LA SOSTENIBILITA'",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Sostenibilità 2: Lo studente deve acquisire 21 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Sostenibilità 2: Lo studente deve acquisire 21 CFU fra i seguenti esami",
+      "cfu": 21,
+      "esami": [
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2478",
+        "nome": "LABORATORIO DI CERTIFICAZIONE AMBIENTALE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Sostenibilta': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Sostenibilta': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "10596401",
+        "nome": "MANAGEMENT AMBIENTALE PER LA SOSTENIBILITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018064",
+        "nome": "MANAGEMENT DELLA QUALITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616847",
+        "nome": "CORPORATE SOCIAL RESPONSABILITY",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "CORPORATE SOCIAL RESPONSABILITY - CASI E APPLICAZIONI",
+         "CORPORATE SOCIAL RESPONSABILITY - FONDAMENTI"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035667",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Direzione e gestione d'impresa": {
+    "esami": [
+     {
+      "id": "10600305",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": [
+       "CORPORATE GOVERNANCE CASI E APPLICAZIONI",
+       "CORPORATE GOVERNANCE FONDAMENTI"
+      ]
+     },
+     {
+      "id": "1047620",
+      "nome": "Ristrutturazione delle imprese",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": [
+       "Ristrutturazione delle imprese - fondamenti",
+       "Ristrutturazione delle imprese - casi e applicazioni"
+      ]
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "DGI 5: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "DGI 5: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "1038375",
+        "nome": "Finanza internazionale e creazione di valore",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600276",
+        "nome": "STARTUP E CREAZIONE DI IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616825",
+        "nome": "MANAGEMENT E CULTURA D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "DGI 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "DGI 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "1018185",
+        "nome": "FINANZA AZIENDALE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10612211",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": [
+         "VALUTAZIONI D'IMPRESA - FONDAMENTI",
+         "VALUTAZIONI D'IMPRESA - CASI E APPLICAZIONI"
+        ]
+       },
+       {
+        "id": "10616822",
+        "nome": "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - CASI E APPLICAZIONI",
+         "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA - FONDAMENTI"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "Gestione 1: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Gestione 1: Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035667",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "2024_32344": {
   "titolo": "2024 - Data Science (32344)",
   "curricula": {
@@ -3037,6 +4359,1238 @@
         "anno": 1,
         "sem": 2,
         "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "2025_33447": {
+  "titolo": "2025 - Management delle imprese - Business Management (33447)",
+  "curricula": {
+   "Management and Business Strategy (Percorso valido anche ai fini del conseguimento del doppio titolo italo-tedesco o del doppio titolo italo-statunitense)": {
+    "esami": [
+     {
+      "id": "10596369",
+      "nome": "COMPETITION LAW",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": []
+     },
+     {
+      "id": "10600198",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": [
+       "CORPORATE GOVERNANCE - CASES AND APPLICATIONS",
+       "CORPORATE GOVERNANCE - FOUNDATIONS"
+      ]
+     },
+     {
+      "id": "AAF1574",
+      "nome": "DISSERTATION",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ENG",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "MANAGEMENT 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 1: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "10600182",
+        "nome": "STRATEGIC AND INNOVATION MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "1047637",
+        "nome": "LEADERSHIP AND ORGANIZATIONAL CHANGE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - CASES AND APPLICATIONS",
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10616797",
+        "nome": "BUSINESS POLICY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616790",
+        "nome": "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - CASES AND APPLICATIONS",
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10621152",
+        "nome": "CORPORATE PERFORMANCE EVALUATION",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "10616792",
+        "nome": "SOCIAL NETWORK AND BUSINESS INTELLIGENCE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10616793",
+        "nome": "BUSINESS PROCESS MANAGEMENT",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10620980",
+        "nome": "DIGITAL TECHNOLOGIES FOR MANAGERIAL DECISIONS",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10592557",
+        "nome": "BUSINESS HISTORY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "1044389",
+        "nome": "MANAGERIAL ECONOMICS",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10620978",
+        "nome": "INDUSTRIAL ECONOMICS AND POLICY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 2: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 2: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10607311",
+        "nome": "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - FOUNDATIONS",
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       },
+       {
+        "id": "10600196",
+        "nome": "STATISTICS FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "BM 4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BM 4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10616791",
+        "nome": "TOTAL QUALITY MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "TOTAL QUALITY MANAGEMENT - FOUNDATIONS",
+         "TOTAL QUALITY MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       },
+       {
+        "id": "1047727",
+        "nome": "INTERNATIONAL MARKETING MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT 3: Lo studente deve acquisire 3 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT 3: Lo studente deve acquisire 3 CFU fra i seguenti esami",
+      "cfu": 3,
+      "esami": [
+       {
+        "id": "AAF2355",
+        "nome": "LABORATORY OF COMPUTER SCIENCE AND EXCEL FOR BUSINESS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF1575",
+        "nome": "FURTHER KNOWLEDGE FOR PLACEMENT ON THE JOB MARKET",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2354",
+        "nome": "LABORATORY OF BUSINESS SPANISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "",
+        "moduli": []
+       },
+       {
+        "id": "AAF2468",
+        "nome": "LABORATORY OF SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2467",
+        "nome": "DATA ANALYSIS LABORATORY FOR BUSINESS DECISION",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Marketing": {
+    "esami": [
+     {
+      "id": "1038082",
+      "nome": "CORPORATE AND MARKETING COMMUNICATION",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "1044459",
+      "nome": "DIGITAL MARKETING",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - Mark: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - Mark: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF2169",
+        "nome": "LABORATORIO PREMIO MARKETING",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MARKETING 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MARKETING 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10621056",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620903",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1034752",
+        "nome": "MARKET DRIVEN MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1055638",
+        "nome": "MARKETING DEL TURISMO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051472",
+        "nome": "MARKETING DISTRIBUTIVO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1044409",
+        "nome": "RICERCHE DI MARKETING",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616826",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620904",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Management e sostenibilità": {
+    "esami": [
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "GEST/SOST 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "GEST/SOST 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10621056",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620903",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MS 5: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MS 5: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10616826",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616829",
+        "nome": "ECONOMIA CIRCOLARE E SISTEMI INDUSTRIALI",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616827",
+        "nome": "IMPRENDITORIALITA' SOCIALE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620912",
+        "nome": "FILOSOFIA E MANAGEMENT",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620913",
+        "nome": "STRUMENTI E SISTEMI DI MISURAZIONE PER LA GESTIONE SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Sostenibilità 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Sostenibilità 2: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Sostenibilta': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Sostenibilta': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "10596401",
+        "nome": "MANAGEMENT AMBIENTALE PER LA SOSTENIBILITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018064",
+        "nome": "MANAGEMENT DELLA QUALITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620905",
+        "nome": "CORPORATE SOCIAL RESPONSABILITY",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620904",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Direzione e gestione d'impresa": {
+    "esami": [
+     {
+      "id": "1038081",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "1047620",
+      "nome": "Ristrutturazione delle imprese",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": [
+       "Ristrutturazione delle imprese - fondamenti",
+       "Ristrutturazione delle imprese - casi e applicazioni"
+      ]
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M3 - MS3 - DGI3: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1038116",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10592616",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1018154",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616824",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10616896",
+        "nome": "DIRITTO DEI CONTRATTI DI IMPRESA INTERNI ED INTERNAZIONALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "GEST/SOST 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "GEST/SOST 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10612198",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1047612",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "1051491",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10621056",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620903",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M4 - MS4 - DGI4: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "1031420",
+        "nome": "MODELLI STATISTICI PER L'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10600277",
+        "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Gestione 2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Gestione 2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10620912",
+        "nome": "FILOSOFIA E MANAGEMENT",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620914",
+        "nome": "GESTIONE DELLA CONOSCENZA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620915",
+        "nome": "MANAGEMENT E GESTIONE DELLE OPERATIONS",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620916",
+        "nome": "COMPLIANCE E GESTIONE DEL RISCHIO D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620907",
+        "nome": "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Gestione 1: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Gestione 1: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "M2 - MS2 - DGI2: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "1035825",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10596424",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10620904",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
         "moduli": []
        }
       ]
@@ -5677,6 +8231,1127 @@
          "ENI UNIT 2",
          "ENI UNIT 1"
         ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "2026_33447": {
+  "titolo": "2026 - Management delle imprese - Business Management (33447)",
+  "curricula": {
+   "Management and Business Strategy (Percorso valido anche ai fini del conseguimento del doppio titolo italo-tedesco o del doppio titolo italo-statunitense)": {
+    "esami": [
+     {
+      "id": "10626360",
+      "nome": "COMPETITION LAW",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": []
+     },
+     {
+      "id": "10630915",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ENG",
+      "moduli": [
+       "CORPORATE GOVERNANCE - CASES AND APPLICATIONS",
+       "CORPORATE GOVERNANCE - FOUNDATIONS"
+      ]
+     },
+     {
+      "id": "AAF1574",
+      "nome": "DISSERTATION",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ENG",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "BUSINESS STRATEGY: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "BUSINESS STRATEGY: Lo studente deve acquisire 36 CFU fra i seguenti esami",
+      "cfu": 36,
+      "esami": [
+       {
+        "id": "10627531",
+        "nome": "STRATEGIC AND INNOVATION MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10630127",
+        "nome": "LEADERSHIP AND ORGANIZATIONAL CHANGE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - CASES AND APPLICATIONS",
+         "LEADERSHIP AND ORGANIZATIONAL CHANGE - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10629437",
+        "nome": "BUSINESS POLICY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10631144",
+        "nome": "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - CASES AND APPLICATIONS",
+         "ENVIRONMENTAL MANAGEMENT AND SUSTAINABILITY - FOUNDATIONS"
+        ]
+       },
+       {
+        "id": "10629146",
+        "nome": "CORPORATE PERFORMANCE EVALUATION",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "INFO: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "INFO: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "10629131",
+        "nome": "SOCIAL NETWORK AND BUSINESS INTELLIGENCE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10628849",
+        "nome": "BUSINESS PROCESS MANAGEMENT",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ECONOMICS: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ECONOMICS: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10628676",
+        "nome": "BUSINESS HISTORY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10629392",
+        "nome": "MANAGERIAL ECONOMICS",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "10627294",
+        "nome": "INDUSTRIAL ECONOMICS AND POLICY",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "STATISTICS: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "STATISTICS: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10630218",
+        "nome": "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": [
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - FOUNDATIONS",
+         "QUANTITATIVE PORTFOLIO SELECTION FOR MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       },
+       {
+        "id": "10628036",
+        "nome": "STATISTICS FOR MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT I: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT I: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10631134",
+        "nome": "TOTAL QUALITY MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "TOTAL QUALITY MANAGEMENT - FOUNDATIONS",
+         "TOTAL QUALITY MANAGEMENT - CASES AND APPLICATIONS"
+        ]
+       },
+       {
+        "id": "10632735",
+        "nome": "INTERNATIONAL MARKETING MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ENG",
+        "moduli": [
+         "INTERNATIONAL MARKETING MANAGEMENT - CASES AND APPLICATIONS",
+         "INTERNATIONAL MARKETING MANAGEMENT -FOUNDATIONS"
+        ]
+       }
+      ]
+     },
+     {
+      "titolo": "FURTHER KNOWLEDGE: Lo studente deve acquisire 3 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "FURTHER KNOWLEDGE: Lo studente deve acquisire 3 CFU fra i seguenti esami",
+      "cfu": 3,
+      "esami": [
+       {
+        "id": "AAF2355",
+        "nome": "LABORATORY OF COMPUTER SCIENCE AND EXCEL FOR BUSINESS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF1575",
+        "nome": "FURTHER KNOWLEDGE FOR PLACEMENT ON THE JOB MARKET",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2354",
+        "nome": "LABORATORY OF BUSINESS SPANISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "",
+        "moduli": []
+       },
+       {
+        "id": "AAF2468",
+        "nome": "LABORATORY OF SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2467",
+        "nome": "DATA ANALYSIS LABORATORY FOR BUSINESS DECISION",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Marketing": {
+    "esami": [
+     {
+      "id": "10626379",
+      "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+      "cfu": 9,
+      "anno": 1,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "10629311",
+      "nome": "CORPORATE AND MARKETING COMMUNICATION",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "10626158",
+      "nome": "DIGITAL MARKETING",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10626100",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627901",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628195",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629441",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - MARK: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "Altre conoscenze utili per l'inserimento nel mondo del lavoro - MARK: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF2169",
+        "nome": "LABORATORIO PREMIO MARKETING",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MARKETING 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MARKETING 1: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10631062",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10629760",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627489",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629594",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10625771",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628546",
+        "nome": "MARKET DRIVEN MANAGEMENT",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MARKETING II: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MARKETING II: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10625798",
+        "nome": "MARKETING DEL TURISMO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628627",
+        "nome": "MARKETING DISTRIBUTIVO",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628271",
+        "nome": "RICERCHE DI MARKETING",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628980",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10629415",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627523",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628871",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Management e sostenibilità": {
+    "esami": [
+     {
+      "id": "10626379",
+      "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+      "cfu": 9,
+      "anno": 1,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10626100",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627901",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628195",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629441",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10629760",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10625771",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10631062",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10627489",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629594",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "SOSTENIBILITA': Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "SOSTENIBILITA': Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10628980",
+        "nome": "MARKETING SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629026",
+        "nome": "IMPRENDITORIALITA' SOCIALE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629087",
+        "nome": "STRUMENTI E SISTEMI DI MISURAZIONE PER LA GESTIONE SOSTENIBILE",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ALTRE ATTIVITA' FORMATIVE: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ALTRE ATTIVITA' FORMATIVE: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT E SOSTENIBILITA': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT E SOSTENIBILITA': Lo studente deve acquisire 18 CFU fra i seguenti esami",
+      "cfu": 18,
+      "esami": [
+       {
+        "id": "10626125",
+        "nome": "MANAGEMENT AMBIENTALE PER LA SOSTENIBILITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10625823",
+        "nome": "MANAGEMENT DELLA QUALITA'",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628872",
+        "nome": "CORPORATE SOCIAL RESPONSABILITY",
+        "cfu": 9,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10629415",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627523",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628871",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     }
+    ]
+   },
+   "Direzione e gestione d'impresa": {
+    "esami": [
+     {
+      "id": "10626379",
+      "nome": "STATISTICA PER LE DECISIONI D'IMPRESA",
+      "cfu": 9,
+      "anno": 1,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "10627779",
+      "nome": "CORPORATE GOVERNANCE",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 1,
+      "lingua": "ITA",
+      "moduli": []
+     },
+     {
+      "id": "10630164",
+      "nome": "Ristrutturazione delle imprese",
+      "cfu": 9,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": [
+       "Ristrutturazione delle imprese - fondamenti",
+       "Ristrutturazione delle imprese - casi e applicazioni"
+      ]
+     },
+     {
+      "id": "AAF1016",
+      "nome": "PROVA FINALE",
+      "cfu": 18,
+      "anno": 2,
+      "sem": 2,
+      "lingua": "ITA",
+      "moduli": []
+     }
+    ],
+    "liberi": 9,
+    "gruppi": [
+     {
+      "titolo": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "DIRITTO: Lo studente deve acquisire 9 CFU fra i seguenti esami",
+      "cfu": 9,
+      "esami": [
+       {
+        "id": "10626100",
+        "nome": "DIRITTO DEL LAVORO E DELLE RELAZIONI INDUSTRIALI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627901",
+        "nome": "DIRITTO DELLE OPERAZIONI STRAORDINARIE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628195",
+        "nome": "DIRITTO TRIBUTARIO D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629441",
+        "nome": "DIRITTO DEI CONSUMATORI",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "MANAGEMENT: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "MANAGEMENT: Lo studente deve acquisire 27 CFU fra i seguenti esami",
+      "cfu": 27,
+      "esami": [
+       {
+        "id": "10629760",
+        "nome": "MANAGEMENT DELLE PERFORMANCE",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10625771",
+        "nome": "ORGANIZZAZIONE E SVILUPPO DELLE RISORSE UMANE CORSO AVANZATO",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10631062",
+        "nome": "STRATEGIE D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": [
+         "STRATEGIA D'IMPRESA - CASI E APPLICAZIONI",
+         "STATEGIA D'IMPRESA - FONDAMENTI"
+        ]
+       },
+       {
+        "id": "10627489",
+        "nome": "IMPRENDITORIALITÀ E STARTUP",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629594",
+        "nome": "VALUTAZIONI D'IMPRESA",
+        "cfu": 9,
+        "anno": 1,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "GESTIONE D'IMPRESA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "GESTIONE D'IMPRESA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10628140",
+        "nome": "MANAGEMENT E GESTIONE DELLE OPERATIONS",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10629954",
+        "nome": "COMPLIANCE E GESTIONE DEL RISCHIO D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628118",
+        "nome": "TECNOLOGIE DIGITALI PER LE DECISIONI D'IMPRESA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10631401",
+        "nome": "MANAGEMENT E FILOSOFIA",
+        "cfu": 6,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ALTRE ATTIVITA' FORMATIVE: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ALTRE ATTIVITA' FORMATIVE: Lo studente deve acquisire 6 CFU fra i seguenti esami",
+      "cfu": 6,
+      "esami": [
+       {
+        "id": "AAF1981",
+        "nome": "LABORATORIO DI BUSINESS ENGLISH",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ENG",
+        "moduli": []
+       },
+       {
+        "id": "AAF2167",
+        "nome": "LABORATORIO DI SOFT SKILLS",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2168",
+        "nome": "LABORATORIO DI INFORMATICA ED EXCEL PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF2476",
+        "nome": "LABORATORIO DI FINANZA AGEVOLATA PER LE IMPRESE",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "AAF1149",
+        "nome": "altre conoscenze utili per l'inserimento nel mondo del lavoro",
+        "cfu": 3,
+        "anno": 2,
+        "sem": 1,
+        "lingua": "ITA",
+        "moduli": []
+       }
+      ]
+     },
+     {
+      "titolo": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "lettera": "",
+      "regola": "ECONOMIA: Lo studente deve acquisire 12 CFU fra i seguenti esami",
+      "cfu": 12,
+      "esami": [
+       {
+        "id": "10629415",
+        "nome": "ECONOMIA INTERNAZIONALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10627523",
+        "nome": "STORIA ED EVOLUZIONE DEI MODELLI D'IMPRESA",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
+       },
+       {
+        "id": "10628871",
+        "nome": "ECONOMIA E POLITICA INDUSTRIALE CORSO AVANZATO",
+        "cfu": 6,
+        "anno": 1,
+        "sem": 2,
+        "lingua": "ITA",
+        "moduli": []
        }
       ]
      }

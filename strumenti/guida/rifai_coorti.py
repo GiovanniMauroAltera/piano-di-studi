@@ -53,6 +53,25 @@ PAGINE_TRIENNALE = {"2024": "2024_28678", "2025": "2025_33458", "2026": "2026_33
 # errore della pagina del catalogo: il regolamento di Data Science 2024/25 dice 6 CFU nell'area giuridico-economica (gruppo C)
 CORREZIONI_GRUPPI = {("ds", "2024", "C"): 6}
 
+# Management delle imprese (LM-77, Facoltà di Economia): 4 curricula, anche il 2026/27 (codice 33447; nel 2024/25 era 31834).
+# I gruppi non hanno lettere: si danno in ordine (A, B, C...) e il testo dice di che gruppo si tratta.
+MANAGEMENT = {
+    "mi-mbs": ("Management", "ENG"),
+    "mi-mkt": ("Marketing", "ITA"),
+    "mi-ms": ("Management e sostenibilit", "ITA"),
+    "mi-dgi": ("Direzione e gestione", "ITA"),
+}
+# i nomi dei gruppi che dicono di che materie si tratta (gli altri sono sigle come «M3 - MS3 - DGI3» e si lasciano fuori)
+NOMI_GRUPPI_MANAGEMENT = {"DIRITTO": "Diritto", "ECONOMIA": "Economia", "ECONOMICS": "Economics", "STATISTICS": "Statistics", "MANAGEMENT": "Management",
+                          "MANAGEMENT I": "Management", "BUSINESS STRATEGY": "Business strategy", "INFO": "Informatica", "MARKETING 1": "Marketing",
+                          "MARKETING II": "Marketing", "SOSTENIBILITA'": "Sostenibilità", "SOSTENIBILTA'": "Sostenibilità",
+                          "MANAGEMENT E SOSTENIBILITA'": "Management e sostenibilità", "GESTIONE D'IMPRESA": "Gestione d'impresa"}
+PAGINE_MANAGEMENT = {"2024": "2024_31834", "2025": "2025_33447", "2026": "2026_33447"}
+# pagine 2024/25 con i CFU dei gruppi sbagliati: il regolamento dice 3 CFU di ulteriori attività formative (i laboratori da 3),
+# 45 CFU aziendali nel curriculum in inglese (36 + 9 di «BM 4») e 24 CFU caratterizzanti al 2° anno (Marketing: 18 obbligatori + 6 di «M3»)
+CORREZIONI_MANAGEMENT = {("2024", "MANAGEMENT 3"): 3, ("2024", "BM 4"): 9, ("2024", "M3"): 6, ("2024", "Altre conoscenze utili per l'inserimento nel mondo del lavoro - Mark"): 3,
+                         ("2024", "Sostenibilità 2"): 3, ("2024", "Gestione 1"): 3}
+
 
 def norm(testo):
     testo = testo.lower().replace("'", "").replace("’", "")
@@ -135,12 +154,24 @@ def blocco(id_corso, famiglia, nome, laurea, codice, coorte, fonte, cur, lingua_
     gruppi = []
     lettere = 0
     for g in sorted(cur["gruppi"], key=lambda x: x["lettera"]):
-        lettera = g["lettera"] or "A"
+        lettera = g["lettera"] or "ABCDEFGHIJ"[lettere]
         lettere = lettere + 1
-        cfu = correzioni.get(lettera, g["cfu"])
+        nome_gruppo = g["titolo"].split(":")[0].strip()
+        cfu = correzioni.get(lettera, correzioni.get(nome_gruppo, g["cfu"]))
         testo = testo_gruppo(cfu, g["esami"], lettera)
         if famiglia.startswith("sfa"):
             testo = str(cfu) + " CFU tra gli insegnamenti opzionali"
+        if famiglia.startswith("mi-"):
+            testo = testo_gruppo(cfu, g["esami"], "")
+            tutti_aaf = True
+            for e in g["esami"]:
+                if not e["id"].startswith("AAF"):
+                    tutti_aaf = False
+            if tutti_aaf:
+                testo = str(cfu) + " CFU a scelta tra laboratori e altre attività"
+            elif nome_gruppo.upper() in NOMI_GRUPPI_MANAGEMENT:
+                parola = NOMI_GRUPPI_MANAGEMENT[nome_gruppo.upper()]
+                testo = parola + ": " + testo[:1].lower() + testo[1:]
         gruppi.append('      { tipo: "' + lettera + '", cfu: ' + str(cfu) + ", testo: " + json.dumps(testo, ensure_ascii=False) + " }")
         for e in g["esami"]:
             righe.append(riga_esame(e, lettera, lingua_corso))
@@ -173,6 +204,26 @@ for anno in ["2024", "2025"]:
                 correzioni[l] = CORREZIONI_GRUPPI[(f, a, l)]
         testo, totale = blocco(famiglia + "-" + anno, famiglia, nome, laurea, codice, coorte, SAPIENZA + anno + "/" + codice + "/study-plan",
                                curriculum(pagina, inizio), lingua, [], correzioni)
+        if totale != 120:
+            raise SystemExit("i CFU non tornano")
+        blocchi.append(testo)
+for anno in ["2024", "2025", "2026"]:
+    coorte = anno + "/" + str(int(anno) + 1)
+    pagina = PAGINE_MANAGEMENT[anno]
+    codice = pagina.split("_")[1]
+    for famiglia in MANAGEMENT:
+        inizio, lingua = MANAGEMENT[famiglia]
+        cur = curriculum(pagina, inizio)
+        nome = ""
+        for n in coorti[pagina]["curricula"]:
+            if nome == "" and norm(n).startswith(norm(inizio)):
+                nome = n.split("(")[0].strip()
+        correzioni = {}
+        for (a, g) in CORREZIONI_MANAGEMENT:
+            if a == anno:
+                correzioni[g] = CORREZIONI_MANAGEMENT[(a, g)]
+        testo, totale = blocco(famiglia + "-" + anno, famiglia, nome, "Management delle imprese", codice, coorte, SAPIENZA + anno + "/" + codice + "/study-plan",
+                               cur, lingua, ["    senzaErasmus: true,", "    senzaGuida: true,"], correzioni)
         if totale != 120:
             raise SystemExit("i CFU non tornano")
         blocchi.append(testo)
