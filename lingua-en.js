@@ -121,6 +121,13 @@ var DIZIONARIO_EN = {
   "{n}° anno, {n}° sem": "Year {n}, sem {n}",
 
   // ---------- triennale ----------
+  "Anno di immatricolazione": "Year of enrolment",
+  "Regole di chi si è iscritto nel {n}/{n}, dal": "Rules for students who enrolled in {n}/{n}, from the",
+  "È l'anno in cui ti sei iscritto al corso: il piano di studi cambia da un anno all'altro.": "It's the year you enrolled in the degree: the study plan changes from one year to another.",
+  "Scegli l'anno in cui ti sei iscritto e il tuo corso. Puoi cambiarli quando vuoi.": "Choose the year you enrolled and your degree. You can change them whenever you want.",
+  "Laurea triennale": "Bachelor's degree",
+  "Curriculum di Scienze farmaceutiche applicate (triennale)": "Curriculum of Scienze farmaceutiche applicate (bachelor's)",
+  "Regole del regolamento {n}/{n} (le pagine degli anni prima non le riportano: chiedi conferma alla segreteria), dal": "Rules from the {n}/{n} regulations (the pages of earlier years don't list them: check with the student office), from the",
   "Media dei voti": "Average grade",
   "Laurea in corso": "Graduating on time",
   "Spuntala solo se ti laurei entro la sessione di marzo del {n}° anno dalla prima iscrizione: per chi si è iscritto nel {n}/{n} vuol dire entro marzo {n}. Gli anni si contano dalla prima iscrizione a questo corso, oppure a un altro corso di laurea se ti hanno convalidato esami di quella carriera quando ti sei iscritto.": "Tick it only if you graduate by the March session of year {n} from your first enrolment: for students who enrolled in {n}/{n} this means by March {n}. Years count from your first enrolment in this degree, or in another degree if exams from that career were recognised when you enrolled.",
@@ -845,6 +852,7 @@ var DIZIONARIO_EN = {
 
 // Frasi con dentro un nome (esame, gruppo): espressioni regolari
 var REGOLE_EN = [
+  [/^Curriculum di (.+) \(triennale\) · (Sapienza|Ca' Foscari)$/, "Curriculum of $1 (bachelor's) · $2"],
   [/^✓ Aggiunto al piano \(gruppo (.+)\)$/, "✓ Added to the plan (group $1)"],
   [/^Aggiunto al piano: il gruppo (.+) è già pieno, quindi va nella scelta libera$/, "Added to the plan: group $1 is already full, so it goes into the free choice"],
   [/^Spiegami l'esame «(.+)»: di cosa parla, cosa si fa in pratica e com'è l'esame\.$/, "Explain the exam «$1» to me: what it's about, what you actually do and what the exam is like."],
@@ -880,6 +888,7 @@ var REGOLE_EN = [
   }],
   [/^Laurea magistrale in (.+) · (Sapienza|Ca' Foscari) · coorte (\d+)\/(\d+)$/, "Master's degree in $1 · $2 · cohort $3/$4"],
   [/^Curriculum di (.+) · (Sapienza|Ca' Foscari)$/, "Curriculum of $1 · $2"],
+  [/^Per chi si è iscritto nel (\d{4}\/\d{4}) non ci sono: (.+)\.$/, "For students who enrolled in $1 there are no: $2."],
   [/^(.+) · (Sapienza|Ca' Foscari)$/, function (tutto, nome, ateneo) { return traduciTesto(nome) + " · " + ateneo; }],
   [/^altro corso \((.+)\)$/, "other degree ($1)"],
   [/^da (.+)$/, "by $1"],

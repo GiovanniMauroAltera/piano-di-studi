@@ -761,6 +761,8 @@
   #scelta-corso.aperta { display: block; }
   .scelta-dentro { max-width: 760px; margin: 0 auto; }
   .scelta-dentro h1 { font-size: 26px; margin-bottom: 6px; }
+  .scelta-anno { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 4px; font-weight: 700; font-size: 15px; }
+  .scelta-anno select { width: auto; padding: 8px 10px; font-size: 15px; border: 2px solid var(--blu); border-radius: 9px; }
   .scelta-laurea { margin: 22px 0 8px; font-size: 13px; font-weight: 700; color: var(--grigio); text-transform: uppercase; letter-spacing: .04em; }
   .scelte { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
   .scelta {
@@ -1281,7 +1283,7 @@
 <div id="scelta-corso">
   <div class="scelta-dentro">
     <h1>Qual è il tuo corso?</h1>
-    <div class="info">Lauree magistrali, iscritti nel 2026/2027 (e una triennale, iscritti nel 2023/2024). Puoi cambiarlo quando vuoi.</div>
+    <div class="info">Scegli l'anno in cui ti sei iscritto e il tuo corso. Puoi cambiarli quando vuoi.</div>
     <div id="elenco-corsi"></div>
     <div class="riquadro" style="margin-top:22px">
       <b style="display:block;margin-top:8px">Hai già un account?</b>
@@ -1472,12 +1474,12 @@
   </div>
 </dialog>
 
-<script src="corsi.js?v=4"></script>
+<script src="corsi.js?v=5"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=4"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
-<script src="lingua-en.js?v=10"></script>
+<script src="lingua-en.js?v=12"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -1585,6 +1587,17 @@ function cfuTotaliCorso() {
   return 120;
 }
 
+// lo stesso corso (o curriculum) in anni di immatricolazione diversi ha la stessa famiglia
+function famigliaCorso(corso) {
+  if (corso && corso.famiglia) {
+    return corso.famiglia;
+  }
+  if (corso) {
+    return corso.id;
+  }
+  return "";
+}
+
 function coorteCorso(corso) {
   if (corso && corso.coorte) {
     return corso.coorte;
@@ -1654,6 +1667,7 @@ function completaDati(letti) {
   // i piani fatti prima della scelta del corso sono di Data Science
   if (letti.corso === undefined) { letti.corso = "ds"; }
   migraCodiciEsami(letti);
+  allineaCodiciAlCorso(letti);
   return letti;
 }
 
@@ -1664,7 +1678,18 @@ function migraCodiciEsami(letti) {
     return;
   }
   var campi = ["scelti", "note", "esiti", "consigli", "coloriEsami"];
+  // con un piano di un anno precedente i codici vecchi possono essere proprio quelli giusti
+  var nelPiano = {};
+  var corso = trovaCorso(letti.corso);
+  if (corso) {
+    for (var p = 0; p < corso.esami.length; p++) {
+      nelPiano[corso.esami[p].id] = true;
+    }
+  }
   for (var vecchio in MIGRAZIONE_ESAMI) {
+    if (nelPiano[vecchio]) {
+      continue;
+    }
     var nuovo = MIGRAZIONE_ESAMI[vecchio];
     for (var c = 0; c < campi.length; c++) {
       var campo = letti[campi[c]];
@@ -1677,15 +1702,84 @@ function migraCodiciEsami(letti) {
     }
   }
   for (var i = 0; i < letti.impegni.length; i++) {
-    if (MIGRAZIONE_ESAMI[letti.impegni[i].esame]) {
+    if (MIGRAZIONE_ESAMI[letti.impegni[i].esame] && !nelPiano[letti.impegni[i].esame]) {
       letti.impegni[i].esame = MIGRAZIONE_ESAMI[letti.impegni[i].esame];
     }
   }
   for (var semestre in letti.orari) {
     var lezioni = letti.orari[semestre];
     for (var l = 0; l < lezioni.length; l++) {
-      if (MIGRAZIONE_ESAMI[lezioni[l].esame]) {
+      if (MIGRAZIONE_ESAMI[lezioni[l].esame] && !nelPiano[lezioni[l].esame]) {
         lezioni[l].esame = MIGRAZIONE_ESAMI[lezioni[l].esame];
+      }
+    }
+  }
+}
+
+// i codici equivalenti di un esame (lui compreso)
+function equivalentiDi(id) {
+  if (typeof EQUIVALENTI === "undefined") {
+    return [id];
+  }
+  for (var i = 0; i < EQUIVALENTI.length; i++) {
+    if (EQUIVALENTI[i].indexOf(id) >= 0) {
+      return EQUIVALENTI[i];
+    }
+  }
+  return [id];
+}
+
+// Con un anno di immatricolazione diverso lo stesso esame può avere un altro codice:
+// voti, note, scelte, consigli, colori, date del diario e lezioni passano al codice del piano scelto.
+function allineaCodiciAlCorso(letti) {
+  var corso = trovaCorso(letti.corso);
+  if (!corso || typeof EQUIVALENTI === "undefined") {
+    return;
+  }
+  var nelPiano = {};
+  for (var e = 0; e < corso.esami.length; e++) {
+    nelPiano[corso.esami[e].id] = true;
+  }
+  var verso = {};
+  for (var g = 0; g < EQUIVALENTI.length; g++) {
+    var destinazione = "";
+    for (var k = 0; k < EQUIVALENTI[g].length; k++) {
+      if (nelPiano[EQUIVALENTI[g][k]]) {
+        destinazione = EQUIVALENTI[g][k];
+      }
+    }
+    if (destinazione) {
+      for (var m = 0; m < EQUIVALENTI[g].length; m++) {
+        // un esame che c'è nel piano tiene i suoi dati
+        if (!nelPiano[EQUIVALENTI[g][m]]) {
+          verso[EQUIVALENTI[g][m]] = destinazione;
+        }
+      }
+    }
+  }
+  var campi = ["scelti", "note", "esiti", "consigli", "coloriEsami"];
+  for (var vecchio in verso) {
+    var nuovo = verso[vecchio];
+    for (var c = 0; c < campi.length; c++) {
+      var campo = letti[campi[c]];
+      if (campo && campo[vecchio] !== undefined) {
+        if (campo[nuovo] === undefined) {
+          campo[nuovo] = campo[vecchio];
+        }
+        delete campo[vecchio];
+      }
+    }
+  }
+  for (var i = 0; i < letti.impegni.length; i++) {
+    if (verso[letti.impegni[i].esame]) {
+      letti.impegni[i].esame = verso[letti.impegni[i].esame];
+    }
+  }
+  for (var semestre in letti.orari) {
+    var lezioni = letti.orari[semestre];
+    for (var l = 0; l < lezioni.length; l++) {
+      if (verso[lezioni[l].esame]) {
+        lezioni[l].esame = verso[lezioni[l].esame];
       }
     }
   }
@@ -2567,7 +2661,7 @@ function esamiDegliAltriCorsi() {
   var lista = [];
   var perCodice = {};
   for (var c = 0; c < CORSI.length; c++) {
-    if (CORSI[c].id === CORSO.id || ateneoDi(CORSI[c]) !== ateneoDi(CORSO) || triennale(CORSI[c]) !== triennale(CORSO)) {
+    if (CORSI[c].id === CORSO.id || ateneoDi(CORSI[c]) !== ateneoDi(CORSO) || triennale(CORSI[c]) !== triennale(CORSO) || coorteCorso(CORSI[c]) !== coorteCorso(CORSO)) {
       continue;
     }
     for (var e = 0; e < CORSI[c].esami.length; e++) {
@@ -5819,6 +5913,12 @@ function voceGuida(id) {
   if (GUIDA[id]) {
     return GUIDA[id];
   }
+  var uguali = equivalentiDi(id);
+  for (var i = 0; i < uguali.length; i++) {
+    if (GUIDA[uguali[i]]) {
+      return GUIDA[uguali[i]];
+    }
+  }
   return null;
 }
 
@@ -6211,7 +6311,7 @@ var DIPARTIMENTI_ERASMUS = {
   DSS: "Scienze Statistiche"
 };
 // codice del corso dell'app -> corso tra i «CdS consigliati» del PDF
-var CDS_DEL_CORSO = { "33519": "ds-lm", "33518": "statistiche-lm", "33517": "sma-lm" };
+var CDS_DEL_CORSO = { "33519": "ds-lm", "32344": "ds-lm", "33518": "statistiche-lm", "29940": "statistiche-lm", "33517": "sma-lm", "29939": "sma-lm" };
 var corsoFiltriErasmus = null;
 
 function erasmusDisponibile() {
@@ -7596,6 +7696,12 @@ function difficoltaDi(id) {
   if (DIFFICOLTA.esami[id]) {
     return DIFFICOLTA.esami[id];
   }
+  var uguali = equivalentiDi(id);
+  for (var i = 0; i < uguali.length; i++) {
+    if (DIFFICOLTA.esami[uguali[i]]) {
+      return DIFFICOLTA.esami[uguali[i]];
+    }
+  }
   return null;
 }
 
@@ -8211,11 +8317,13 @@ function regoleLaurea(corso) {
   if (ateneoDi(corso) === "Ca' Foscari") {
     return { tipo: "cafoscari", tesiMin: 1, tesiMax: 8, tesiIniziale: 4, fonte: "https://www.unive.it/pag/8329/" };
   }
-  var fonte = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + corso.codice + "/attendance";
-  if (corso.codice === "33519") {
+  var famiglia = famigliaCorso(corso);
+  var codice2026 = { ds: "33519", ss: "33518", sma: "33517" }[famiglia.split("-")[0]];
+  var fonte = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + codice2026 + "/attendance";
+  if (famiglia === "ds") {
     return { tipo: "ds", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: fonte };
   }
-  if (corso.codice === "28678") {
+  if (famiglia.indexOf("sfa") === 0) {
     // tesi compilativa fino a 7 punti, sperimentale fino a 11
     var tesiMax = 7;
     if (dati.laurea.tesiSperimentale) {
@@ -8454,7 +8562,11 @@ function disegnaLaurea() {
     if (lode) {
       html = html + '<div class="esito-calcolo">🎓 ' + lode + '</div>';
     }
-    html = html + '<div class="info" style="margin-top:6px">Regole di chi si è iscritto nel ' + coorteCorso(CORSO) + ', dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';
+    var chiRegole = 'Regole di chi si è iscritto nel ' + coorteCorso(CORSO);
+    if (!triennale(CORSO) && ateneoDi(CORSO) === "Sapienza" && coorteCorso(CORSO) !== "2026/2027") {
+      chiRegole = 'Regole del regolamento 2026/27 (le pagine degli anni prima non le riportano: chiedi conferma alla segreteria)';
+    }
+    html = html + '<div class="info" style="margin-top:6px">' + chiRegole + ', dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';
   }
 
   // che media serve negli esami che mancano per arrivare a un certo voto di partenza
@@ -8765,19 +8877,66 @@ function disegnaTestiCorso() {
     ", coorte 2026/2027 (<a href=\"" + indirizzo + "\" target=\"_blank\">" + (inglese() ? "course list" : "Insegnamenti") + "</a>).";
 }
 
-function mostraSceltaCorso(puoAnnullare) {
-  var lauree = [];
+var coorteScelta = "";
+var sceltaAnnullabile = false;
+
+// gli anni di immatricolazione dei corsi, dal più recente
+function coortiDisponibili() {
+  var anni = [];
   for (var i = 0; i < CORSI.length; i++) {
+    if (anni.indexOf(coorteCorso(CORSI[i])) < 0) {
+      anni.push(coorteCorso(CORSI[i]));
+    }
+  }
+  anni.sort();
+  anni.reverse();
+  return anni;
+}
+
+function cambiaCoorteScelta(valore) {
+  coorteScelta = valore;
+  mostraSceltaCorso(sceltaAnnullabile);
+}
+
+function mostraSceltaCorso(puoAnnullare) {
+  sceltaAnnullabile = puoAnnullare;
+  if (!coorteScelta) {
+    coorteScelta = "2026/2027";
+    if (trovaCorso(dati.corso)) {
+      coorteScelta = coorteCorso(trovaCorso(dati.corso));
+    }
+  }
+  var anni = coortiDisponibili();
+  var opzioniAnni = "";
+  for (var a = 0; a < anni.length; a++) {
+    opzioniAnni = opzioniAnni + opzione(anni[a], anni[a], coorteScelta);
+  }
+  var lauree = [];
+  var mancano = [];
+  for (var i = 0; i < CORSI.length; i++) {
+    if (coorteCorso(CORSI[i]) !== coorteScelta) {
+      if (mancano.indexOf(CORSI[i].laurea) < 0) {
+        mancano.push(CORSI[i].laurea);
+      }
+      continue;
+    }
     if (lauree.indexOf(CORSI[i].laurea) < 0) {
       lauree.push(CORSI[i].laurea);
     }
   }
-  var html = "";
+  var assenti = [];
+  for (var m = 0; m < mancano.length; m++) {
+    if (lauree.indexOf(mancano[m]) < 0) {
+      assenti.push(mancano[m]);
+    }
+  }
+  var html = '<label class="scelta-anno">Anno di immatricolazione <select onchange="cambiaCoorteScelta(this.value)">' + opzioniAnni + '</select></label>' +
+    '<div class="info">È l\'anno in cui ti sei iscritto al corso: il piano di studi cambia da un anno all\'altro.</div>';
   for (var l = 0; l < lauree.length; l++) {
     var bottoni = "";
     for (var c = 0; c < CORSI.length; c++) {
       var corso = CORSI[c];
-      if (corso.laurea !== lauree[l]) {
+      if (corso.laurea !== lauree[l] || coorteCorso(corso) !== coorteScelta) {
         continue;
       }
       var classe = "scelta";
@@ -8786,12 +8945,12 @@ function mostraSceltaCorso(puoAnnullare) {
       }
       var sotto = "Laurea magistrale";
       if (triennale(corso)) {
-        sotto = "Laurea triennale · iscritti " + coorteCorso(corso);
+        sotto = "Laurea triennale";
       }
       if (corso.laurea !== corso.nome) {
         sotto = "Curriculum di " + corso.laurea;
         if (triennale(corso)) {
-          sotto = sotto + " (triennale, iscritti " + coorteCorso(corso) + ")";
+          sotto = sotto + " (triennale)";
         }
       }
       sotto = sotto + " · " + ateneoDi(corso);
@@ -8799,6 +8958,9 @@ function mostraSceltaCorso(puoAnnullare) {
     }
     var ateneo = ateneoDi(trovaCorsoDellaLaurea(lauree[l]));
     html = html + '<div class="scelta-laurea">' + proteggi(lauree[l]) + ' · ' + proteggi(ateneo) + '</div><div class="scelte">' + bottoni + '</div>';
+  }
+  if (assenti.length > 0) {
+    html = html + '<div class="info" style="margin-top:14px">Per chi si è iscritto nel ' + coorteScelta + ' non ci sono: ' + proteggi(assenti.join(", ")) + '.</div>';
   }
   document.getElementById("elenco-corsi").innerHTML = html;
   if (puoAnnullare) {
@@ -8828,6 +8990,7 @@ function scegliCorso(id) {
   var primaVolta = !dati.corso;
   if (dati.corso !== id) {
     dati.corso = id;
+    allineaCodiciAlCorso(dati);
     salvaDati();
   }
   disegnaTutto();

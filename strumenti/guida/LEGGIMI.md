@@ -17,3 +17,20 @@ NON dalla pagina «Insegnamenti» (che mostra gli esami erogati nell'anno, cioè
 2. `python leggi_piani.py` → piani.json; `python rifai_corsi.py ../../corsi.js` riscrive i corsi Sapienza e `MIGRAZIONE_ESAMI` (codice vecchio → nuovo).
 3. `python rimappa_guida.py` porta guida.js, valutazioni.json e motivi.json sui codici nuovi (con esami_extra.json), poi `python difficolta.py`.
 4. Alzare i numeri `?v=` di corsi.js, guida.js e difficolta.js in index.html.
+
+## Anni di immatricolazione (aggiunti il 15/12/2026)
+Ogni corso c'è per più anni di immatricolazione: magistrali 2024/25, 2025/26, 2026/27; Scienze farmaceutiche applicate dal 2023/24;
+Paesi arabi (Ca' Foscari) dal 2025/26, perché il corso è nato quell'anno. In corsi.js ogni corso ha `coorte` e `famiglia`
+(lo stesso corso in anni diversi). I corsi 2026/27 delle magistrali restano quelli di rifai_corsi.py.
+1. Scaricare le pagine dei piani in una cartella con nome ANNO_CODICE.html, per esempio
+   `curl -sL "https://corsidilaurea.uniroma1.it/it/archive/2024/32344/study-plan" -o pagine/2024_32344.html`
+   Codici: Data Science 32344 (2024), 33519 (2025 e 2026); Scienze statistiche 29940 / 33518; SMA 29939 / 33517;
+   Scienze farmaceutiche applicate 28678 (2023 e 2024), 33458 (2025 e 2026). Il menu «Seleziona l'anno di riferimento» della pagina li elenca.
+2. `python leggi_coorti.py pagine` → coorti.json. Controlla che ogni curriculum faccia 120 (o 180) CFU.
+   Nelle pagine 2024/25 la frase «deve acquisire N CFU» dei gruppi a volte è sbagliata: vale il numero nel titolo
+   («Gruppo opzionale F per 9 CFU», «Optional group B for 18 CFU/ECTS»). Data Science 2024/25, gruppo C: la pagina dice 18,
+   il regolamento dice 6 (correzione in rifai_coorti.py).
+3. `python rifai_coorti.py ../../corsi.js coorti.json` riscrive il blocco degli anni precedenti e la tabella EQUIVALENTI
+   (codici diversi dello stesso esame: stesso nome e stessi CFU). Con EQUIVALENTI l'app sposta voti, note e scelte quando
+   si cambia anno, e trova la scheda della guida e la difficoltà anche con i codici vecchi.
+4. Alzare il numero in `corsi.js?v=` dentro index.html.
