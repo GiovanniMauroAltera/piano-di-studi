@@ -97,6 +97,20 @@
 "mezzi": -13,
 "fuori": -21
 },
+"Lituania": {
+"tutto": -15,
+"spesa": 2,
+"casa": -34,
+"mezzi": -3,
+"fuori": -25
+},
+"Lussemburgo": {
+"tutto": 35,
+"spesa": 21,
+"casa": 99,
+"mezzi": 18,
+"fuori": 7
+},
 "Norvegia": {
 "tutto": 32,
 "spesa": 32,

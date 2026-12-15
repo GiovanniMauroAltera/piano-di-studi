@@ -5,14 +5,15 @@ Dati di partenza (in questa cartella):
     geo.json, clima.json   Open-Meteo: coordinate, distanza da Roma e temperature medie (geo_citta.py, clima_citta.py)
     erappmus.json          le pagine di erappmus.com delle nostre città (solo i link)
     borsa e contributo viaggio: pagina della Sapienza, qui sotto
-Uso: python luoghi.py ../../erasmus.js ../../erasmus-luoghi.js
+Uso: python luoghi.py ../../erasmus.js ../../erasmus-economia.js ../../erasmus-luoghi.js
+(i file delle destinazioni possono essere più di uno: l'ultimo è quello da scrivere)
 """
 import json
 import sys
 
 # https://www.uniroma1.it/it/pagina/contributi-mobilita-erasmus-studio-paesi-ue-svizzera-e-regno-unito (a.a. 2026/2027)
-GRUPPO_1 = ["Austria", "Belgio", "Danimarca", "Finlandia", "Francia", "Germania", "Irlanda", "Islanda", "Norvegia", "Olanda", "Svezia", "Regno Unito", "Svizzera"]
-GRUPPO_2 = ["Bulgaria", "Cipro", "Croazia", "Estonia", "Grecia", "Lettonia", "Polonia", "Portogallo", "Repubblica Ceca", "Romania", "Slovacchia", "Slovenia", "Spagna", "Turchia", "Ungheria"]
+GRUPPO_1 = ["Austria", "Belgio", "Danimarca", "Finlandia", "Francia", "Germania", "Irlanda", "Islanda", "Lussemburgo", "Norvegia", "Olanda", "Svezia", "Regno Unito", "Svizzera"]
+GRUPPO_2 = ["Bulgaria", "Cipro", "Croazia", "Estonia", "Grecia", "Lettonia", "Lituania", "Polonia", "Portogallo", "Repubblica Ceca", "Romania", "Slovacchia", "Slovenia", "Spagna", "Turchia", "Ungheria"]
 FASCE_VIAGGIO = [[10, 28], [100, 211], [500, 309], [2000, 395], [3000, 580], [4000, 1188]]
 
 
@@ -34,8 +35,10 @@ def viaggio(km):
 
 
 def main():
-    testo = open(sys.argv[1], encoding="utf-8").read()
-    destinazioni = json.loads(testo[testo.index("{"):testo.rindex("}") + 1])["destinazioni"]
+    destinazioni = []
+    for nome in sys.argv[1:-1]:
+        testo = open(nome, encoding="utf-8").read()
+        destinazioni = destinazioni + json.loads(testo[testo.index("{"):testo.rindex("}") + 1])["destinazioni"]
     prezzi = leggi("prezzi.json")
     geo = leggi("geo.json")
     clima = leggi("clima.json")
@@ -78,7 +81,7 @@ def main():
         pezzi.append(json.dumps(c, ensure_ascii=False) + ": " + json.dumps(citta[c], ensure_ascii=False))
     righe.append(",\n".join(pezzi) + "\n};")
     righe.append("var ERASMUS_SEDI_LINK = " + json.dumps(sedi, ensure_ascii=False) + ";")
-    open(sys.argv[2], "w", encoding="utf-8", newline="\n").write("\n".join(righe) + "\n")
+    open(sys.argv[-1], "w", encoding="utf-8", newline="\n").write("\n".join(righe) + "\n")
     print("paesi", len(paesi), "citta", len(citta), "con link", len(citta) - len(senza), "sedi", sedi)
     print("senza pagina:", ", ".join(senza).encode("ascii", "replace").decode())
     for c in citta:

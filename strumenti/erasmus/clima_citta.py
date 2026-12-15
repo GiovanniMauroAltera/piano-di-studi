@@ -1,5 +1,6 @@
 """Massima e minima media di ottobre, gennaio e maggio (Open-Meteo, dati ERA5, anni pari 2016-2024). Scrive clima.json.
-Fa pause tra le richieste per restare nei limiti gratuiti: ci mette una decina di minuti."""
+Fa pause tra le richieste per restare nei limiti gratuiti: ci mette una decina di minuti.
+Cerca solo le città che non sono ancora in clima.json (con --rifai tutte)."""
 import json
 import sys
 import time
@@ -8,7 +9,12 @@ import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
 geo = json.load(open("geo.json", encoding="utf-8"))
-citta = list(geo)
+vecchio = json.load(open("clima.json", encoding="utf-8"))
+citta = []
+for c in geo:
+    if c not in vecchio or "--rifai" in sys.argv:
+        citta.append(c)
+print("città da cercare:", len(citta))
 somme = {}
 for c in citta:
     somme[c] = {"10": [[], []], "01": [[], []], "05": [[], []]}
@@ -29,12 +35,12 @@ for anno in range(2016, 2026):
                 somme[c][mese][1] += [v for v in x["daily"]["temperature_2m_min"] if v is not None]
             time.sleep(12)
     print(anno, "ok", flush=True)
-uscita = {}
+uscita = vecchio
 for c in citta:
     uscita[c] = {}
     for mese in somme[c]:
         mas, minime = somme[c][mese]
         uscita[c][mese] = [round(sum(mas) / len(mas)), round(sum(minime) / len(minime)), len(mas)]
 json.dump(uscita, open("clima.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-for c in ["Innsbruck", "Madrid", "Helsinki", "Atene", "Istanbul", "Cracovia", "Lisbona", "Reykjavík", "Berlino", "Siviglia", "Heraklion"]:
+for c in citta:
     print(c, uscita[c])

@@ -18,8 +18,9 @@ import sys
 import numpy as np
 from PIL import Image
 
-LAVORO = sys.argv[1]
-USCITA = sys.argv[2]
+# la cartella di lavoro e il file da scrivere (si danno quando lo script parte da solo; leggi_economia.py usa solo le funzioni)
+LAVORO = ""
+USCITA = ""
 
 # bordi delle colonne in punti, uguali in tutte le pagine
 BORDI = [51, 112, 184, 270, 327, 429, 492, 587, 636, 685, 734, 795, 902, 1075]
@@ -377,4 +378,8 @@ def main():
     print("destinazioni:", len(destinazioni), "· byte:", len(uscita.encode("utf-8")))
 
 
-main()
+
+if __name__ == "__main__":
+    LAVORO = sys.argv[1]
+    USCITA = sys.argv[2]
+    main()

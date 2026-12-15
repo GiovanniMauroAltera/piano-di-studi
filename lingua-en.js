@@ -130,6 +130,13 @@ var DIZIONARIO_EN = {
   "Regole del regolamento {n}/{n} (le pagine degli anni prima non le riportano: chiedi conferma alla segreteria), dal": "Rules from the {n}/{n} regulations (the pages of earlier years don't list them: check with the student office), from the",
   "Media dei voti": "Average grade",
   // ---------- Management delle imprese ----------
+  // ---------- Erasmus della Facoltà di Economia ----------
+  "Destinazioni Erasmus+ {n}/{n} dal PDF ufficiale della Facoltà di Economia della Sapienza. Scegline da {n} a {n}: le trovi nel piano di studi in ordine di preferenza. Il PDF non dice per quali corsi è consigliata ogni destinazione: guarda l'area di studio (codice ISCED) e le informazioni, e chiedi al docente promotore. Le lingue vanno controllate sul sito dell'università. La città non è nel PDF: l'abbiamo aggiunta noi.": "Erasmus+ {n}/{n} destinations from the official PDF of Sapienza's Faculty of Economics. Choose from {n} to {n}: you find them in the study plan in order of preference. The PDF doesn't say which degrees each destination is recommended for: look at the field of study (ISCED code) and the information, and ask the promoting professor. Check the languages on the university website. The city is not in the PDF: we added it.",
+  "greco": "Greek", "sloveno": "Slovenian", "polacco": "Polish", "norvegese": "Norwegian", "olandese": "Dutch", "ceco": "Czech", "croato": "Croatian",
+  "ungherese": "Hungarian", "romeno": "Romanian", "svedese": "Swedish", "finlandese": "Finnish", "slovacco": "Slovak",
+  "Lituania": "Lithuania", "Lussemburgo": "Luxembourg",
+  "Gand": "Ghent", "Augusta": "Augsburg", "Dresda": "Dresden", "Magonza": "Mainz", "Cordova": "Córdoba", "Friburgo": "Fribourg", "Capodistria": "Koper",
+  "Ciudad Real, Albacete, Cuenca o Toledo": "Ciudad Real, Albacete, Cuenca or Toledo", "Växjö o Kalmar": "Växjö or Kalmar",
   "Punti per la media": "Points for your average",
   "Nessun esame. Aggiungili dall'elenco a sinistra.": "No exams. Add them from the list on the left.",
   "({n} da {n} a {n}, {n} da {n} in su)": "({n} from {n} to {n}, {n} from {n} up)",

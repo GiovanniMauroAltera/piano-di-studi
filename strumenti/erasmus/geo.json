@@ -772,5 +772,239 @@
 "lon": 19.474,
 "quota": 214.0,
 "km": 1217
+},
+"Almería": {
+"lat": 36.838,
+"lon": -2.46,
+"quota": 21.0,
+"km": 1403
+},
+"Angers": {
+"lat": 47.472,
+"lon": -0.552,
+"quota": 42.0,
+"km": 1202
+},
+"Bielefeld": {
+"lat": 52.033,
+"lon": 8.533,
+"quota": 111.0,
+"km": 1166
+},
+"Bodø": {
+"lat": 67.283,
+"lon": 14.375,
+"quota": 13.0,
+"km": 2824
+},
+"Brno": {
+"lat": 49.195,
+"lon": 16.608,
+"quota": 226.0,
+"km": 871
+},
+"Burgas": {
+"lat": 42.507,
+"lon": 27.469,
+"quota": 36.0,
+"km": 1232
+},
+"Capodistria": {
+"lat": 45.548,
+"lon": 13.73,
+"quota": 12.0,
+"km": 417
+},
+"Cartagena": {
+"lat": 37.602,
+"lon": -0.984,
+"quota": 1.0,
+"km": 1247
+},
+"Ciudad Real": {
+"lat": 38.986,
+"lon": -3.929,
+"quota": 633.0,
+"km": 1426
+},
+"Cordova": {
+"lat": 37.892,
+"lon": -4.773,
+"quota": 117.0,
+"km": 1538
+},
+"Covilhã": {
+"lat": 40.281,
+"lon": -7.505,
+"quota": 700.0,
+"km": 1684
+},
+"Dresda": {
+"lat": 51.051,
+"lon": 13.738,
+"quota": 116.0,
+"km": 1021
+},
+"Dubrovnik": {
+"lat": 42.641,
+"lon": 18.109,
+"quota": 9.0,
+"km": 467
+},
+"Ede": {
+"lat": 52.033,
+"lon": 5.658,
+"quota": 20.0,
+"km": 1239
+},
+"Elche": {
+"lat": 38.262,
+"lon": -0.701,
+"quota": 96.0,
+"km": 1194
+},
+"Friburgo": {
+"lat": 46.802,
+"lon": 7.151,
+"quota": 610.0,
+"km": 692
+},
+"Gand": {
+"lat": 51.05,
+"lon": 3.717,
+"quota": 10.0,
+"km": 1218
+},
+"Heidelberg": {
+"lat": 49.408,
+"lon": 8.691,
+"quota": 115.0,
+"km": 886
+},
+"Iași": {
+"lat": 47.167,
+"lon": 27.6,
+"quota": 66.0,
+"km": 1328
+},
+"Jaén": {
+"lat": 37.769,
+"lon": -3.79,
+"quota": 558.0,
+"km": 1463
+},
+"Jyväskylä": {
+"lat": 62.241,
+"lon": 25.721,
+"quota": 109.0,
+"km": 2424
+},
+"Kaiserslautern": {
+"lat": 49.443,
+"lon": 7.772,
+"quota": 240.0,
+"km": 915
+},
+"Kaunas": {
+"lat": 54.902,
+"lon": 23.909,
+"quota": 96.0,
+"km": 1668
+},
+"Lleida": {
+"lat": 41.617,
+"lon": 0.622,
+"quota": 155.0,
+"km": 986
+},
+"Lussemburgo": {
+"lat": 49.61,
+"lon": 6.133,
+"quota": 259.0,
+"km": 989
+},
+"Magonza": {
+"lat": 49.982,
+"lon": 8.28,
+"quota": 125.0,
+"km": 956
+},
+"Mannheim": {
+"lat": 49.489,
+"lon": 8.467,
+"quota": 100.0,
+"km": 900
+},
+"Montpellier": {
+"lat": 43.611,
+"lon": 3.876,
+"quota": 55.0,
+"km": 730
+},
+"Nürtingen": {
+"lat": 48.626,
+"lon": 9.342,
+"quota": 284.0,
+"km": 788
+},
+"Ravensburg": {
+"lat": 47.782,
+"lon": 9.611,
+"quota": 447.0,
+"km": 693
+},
+"Rosenheim": {
+"lat": 47.856,
+"lon": 12.122,
+"quota": 448.0,
+"km": 663
+},
+"San Cristóbal de La Laguna": {
+"lat": 28.485,
+"lon": -16.32,
+"quota": 558.0,
+"km": 2994
+},
+"Tampere": {
+"lat": 61.499,
+"lon": 23.787,
+"quota": 114.0,
+"km": 2306
+},
+"Troyes": {
+"lat": 48.301,
+"lon": 4.085,
+"quota": 106.0,
+"km": 970
+},
+"Växjö": {
+"lat": 56.878,
+"lon": 14.809,
+"quota": 169.0,
+"km": 1673
+},
+"Wageningen": {
+"lat": 51.97,
+"lon": 5.667,
+"quota": 12.0,
+"km": 1233
+},
+"Witten": {
+"lat": 51.444,
+"lon": 7.353,
+"quota": 119.0,
+"km": 1131
+},
+"Wuppertal": {
+"lat": 51.256,
+"lon": 7.148,
+"quota": 150.0,
+"km": 1117
+},
+"Augusta": {
+"lat": 48.372,
+"lon": 10.899,
+"quota": 489.0,
+"km": 730
 }
 }

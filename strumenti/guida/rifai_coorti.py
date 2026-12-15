@@ -223,7 +223,7 @@ for anno in ["2024", "2025", "2026"]:
             if a == anno:
                 correzioni[g] = CORREZIONI_MANAGEMENT[(a, g)]
         testo, totale = blocco(famiglia + "-" + anno, famiglia, nome, "Management delle imprese", codice, coorte, SAPIENZA + anno + "/" + codice + "/study-plan",
-                               cur, lingua, ["    senzaErasmus: true,", "    senzaGuida: true,"], correzioni)
+                               cur, lingua, ["    senzaGuida: true,"], correzioni)
         if totale != 120:
             raise SystemExit("i CFU non tornano")
         blocchi.append(testo)

@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?format=JSON&lang=EN&indic_ppp=PLI_EU27_2020&lastTimePeriod=1"
 VOCI = {"tutto": "E011", "spesa": "A0101", "casa": "A0104", "mezzi": "A010703", "fuori": "A0111"}
 PAESI = {"Austria": "AT", "Belgio": "BE", "Bulgaria": "BG", "Cipro": "CY", "Croazia": "HR", "Danimarca": "DK", "Estonia": "EE", "Finlandia": "FI", "Francia": "FR",
-         "Germania": "DE", "Grecia": "EL", "Irlanda": "IE", "Islanda": "IS", "Lettonia": "LV", "Norvegia": "NO", "Olanda": "NL", "Polonia": "PL", "Portogallo": "PT",
+         "Germania": "DE", "Grecia": "EL", "Irlanda": "IE", "Islanda": "IS", "Lettonia": "LV", "Lituania": "LT", "Lussemburgo": "LU", "Norvegia": "NO", "Olanda": "NL", "Polonia": "PL", "Portogallo": "PT",
          "Regno Unito": "UK", "Repubblica Ceca": "CZ", "Romania": "RO", "Slovacchia": "SK", "Slovenia": "SI", "Spagna": "ES", "Svezia": "SE", "Svizzera": "CH",
          "Turchia": "TR", "Ungheria": "HU"}
 indici = {}
