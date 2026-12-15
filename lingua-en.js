@@ -122,8 +122,8 @@ var DIZIONARIO_EN = {
 
   // ---------- triennale ----------
   "Media dei voti": "Average grade",
-  "Laurea in {n} anni": "Graduating in {n} years",
-  "(entro la sessione di marzo {n}: tempo scaduto)": "(by the March {n} session: time is up)",
+  "Laurea in corso": "Graduating on time",
+  "Spuntala solo se ti laurei entro la sessione di marzo del {n}° anno dalla prima iscrizione: per chi si è iscritto nel {n}/{n} vuol dire entro marzo {n}. Gli anni si contano dalla prima iscrizione a questo corso, oppure a un altro corso di laurea se ti hanno convalidato esami di quella carriera quando ti sei iscritto.": "Tick it only if you graduate by the March session of year {n} from your first enrolment: for students who enrolled in {n}/{n} this means by March {n}. Years count from your first enrolment in this degree, or in another degree if exams from that career were recognised when you enrolled.",
   "Lauree magistrali, iscritti nel {n}/{n} (e una triennale, iscritti nel {n}/{n}). Puoi cambiarlo quando vuoi.": "Master's degrees, enrolled in {n}/{n} (and one bachelor's degree, enrolled in {n}/{n}). You can change it whenever you want.",
   "Laurea triennale · iscritti {n}/{n}": "Bachelor's degree · enrolled {n}/{n}",
   "su {n}, dalla media": "out of {n}, from the average",

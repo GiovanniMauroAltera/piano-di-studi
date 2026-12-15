@@ -1477,7 +1477,7 @@
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=4"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
-<script src="lingua-en.js?v=9"></script>
+<script src="lingua-en.js?v=10"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -8314,16 +8314,15 @@ function bonusLaurea(regole) {
   if (regole.tipo === "sfa") {
     var puntiLodi = Math.round(lodi * 0.33 * 100) / 100;
     righe.push({ testo: '0,33 per ogni esame con la lode <span class="nota-laurea">(ne hai ' + lodi + ')</span>', punti: puntiLodi });
-    // il punto vale fino alla sessione di marzo del terzo anno (per chi si è iscritto nel 2023/24: marzo 2026)
-    var fineInCorso = new Date(parseInt(coorteCorso(CORSO), 10) + 3, 3, 30);
-    if (new Date() > fineInCorso) {
-      righe.push({ testo: 'Laurea in 3 anni <span class="nota-laurea">(entro la sessione di marzo ' + fineInCorso.getFullYear() + ': tempo scaduto)</span>', punti: 0 });
-    } else {
-      spunta = "";
-      if (scelte.inCorso) { spunta = " checked"; }
-      righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'inCorso\', this.checked)"> Laurea in 3 anni (entro la sessione di marzo del 3° anno)</label>',
-        punti: scelte.inCorso ? 1 : 0 });
-    }
+    // il punto vale se ci si laurea entro la sessione di marzo del terzo anno dalla prima iscrizione;
+    // la casella parte vuota (è una scelta solo di questo corso: inCorsoSfa)
+    var annoMarzo = parseInt(coorteCorso(CORSO), 10) + 3;
+    spunta = "";
+    if (scelte.inCorsoSfa) { spunta = " checked"; }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'inCorsoSfa\', this.checked)"> Laurea in corso</label>' +
+      '<div class="nota-laurea">Spuntala solo se ti laurei entro la sessione di marzo del 3° anno dalla prima iscrizione: per chi si è iscritto nel ' + coorteCorso(CORSO) +
+      ' vuol dire entro marzo ' + annoMarzo + '. Gli anni si contano dalla prima iscrizione a questo corso, oppure a un altro corso di laurea se ti hanno convalidato esami di quella carriera quando ti sei iscritto.</div>',
+      punti: scelte.inCorsoSfa ? 1 : 0 });
     spunta = "";
     if (scelte.estero) { spunta = " checked"; }
     righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'estero\', this.checked)"> Periodo all\'estero con l\'Erasmus</label>',
