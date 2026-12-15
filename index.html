@@ -1050,7 +1050,7 @@
       <div class="testa-piano-numeri">
         <div class="voti" id="voti"></div>
         <div class="totale">
-          <div class="totale-numeri"><span>CFU nel piano</span><span><b id="cfu-totali">0</b> / 120</span></div>
+          <div class="totale-numeri"><span>CFU nel piano</span><span><b id="cfu-totali">0</b> / <i id="cfu-del-corso" style="font-style:normal">120</i></span></div>
           <div class="barra" id="barra-totale"></div>
         </div>
       </div>
@@ -1281,7 +1281,7 @@
 <div id="scelta-corso">
   <div class="scelta-dentro">
     <h1>Qual è il tuo corso?</h1>
-    <div class="info">Lauree magistrali, iscritti nel 2026/2027. Puoi cambiarlo quando vuoi.</div>
+    <div class="info">Lauree magistrali, iscritti nel 2026/2027 (e una triennale, iscritti nel 2023/2024). Puoi cambiarlo quando vuoi.</div>
     <div id="elenco-corsi"></div>
     <div class="riquadro" style="margin-top:22px">
       <b style="display:block;margin-top:8px">Hai già un account?</b>
@@ -1472,12 +1472,12 @@
   </div>
 </dialog>
 
-<script src="corsi.js?v=3"></script>
+<script src="corsi.js?v=4"></script>
 <script src="guida.js?v=3"></script>
 <script src="difficolta.js?v=4"></script>
 <script src="erasmus.js?v=4"></script>
 <script src="erasmus-luoghi.js?v=1"></script>
-<script src="lingua-en.js?v=8"></script>
+<script src="lingua-en.js?v=9"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -1568,6 +1568,44 @@ function dellAteneo(corso) {
     return "della Sapienza";
   }
   return "di " + ateneo;
+}
+
+// i corsi magistrali sono di 2 anni e 120 CFU; una triennale lo scrive in corsi.js (anni, cfuTotali)
+function anniCorso() {
+  if (CORSO && CORSO.anni) {
+    return CORSO.anni;
+  }
+  return 2;
+}
+
+function cfuTotaliCorso() {
+  if (CORSO && CORSO.cfuTotali) {
+    return CORSO.cfuTotali;
+  }
+  return 120;
+}
+
+function coorteCorso(corso) {
+  if (corso && corso.coorte) {
+    return corso.coorte;
+  }
+  return "2026/2027";
+}
+
+function triennale(corso) {
+  return corso && corso.tipoLaurea === "triennale";
+}
+
+// la media che conta per la laurea: pesata sui CFU, oppure semplice (Scienze farmaceutiche applicate)
+function mediaAritmetica() {
+  return CORSO && CORSO.mediaAritmetica;
+}
+
+function pesoVoto(esame) {
+  if (mediaAritmetica()) {
+    return 1;
+  }
+  return esame.cfu;
 }
 
 function nomeCorso(corso) {
@@ -1890,6 +1928,9 @@ function calcolaVoti() {
     risultato.media = sommaVoti / esamiConVoto;
     risultato.mediaPesata = sommaPesata / cfuConVoto;
     risultato.base = risultato.mediaPesata * 110 / 30;
+    if (mediaAritmetica()) {
+      risultato.base = risultato.media * 110 / 30;
+    }
   }
   return risultato;
 }
@@ -2129,7 +2170,7 @@ function disegnaPiano() {
   var totaleVerde = 0;
   var totaleViola = 0;
 
-  for (var anno = 1; anno <= 2; anno++) {
+  for (var anno = 1; anno <= anniCorso(); anno++) {
     var semestri = "";
     var cfuAnno = 0;
     for (var sem = 1; sem <= 2; sem++) {
@@ -2187,8 +2228,8 @@ function disegnaPiano() {
 
   document.getElementById("cfu-totali").textContent = totale;
   var base = totale;
-  if (base < 120) {
-    base = 120;
+  if (base < cfuTotaliCorso()) {
+    base = cfuTotaliCorso();
   }
   document.getElementById("barra-totale").innerHTML =
     '<span style="width:' + (totaleRosso * 100 / base) + '%;background:var(--rosso)"></span>' +
@@ -2209,8 +2250,8 @@ function disegnaVoti() {
   document.getElementById("voti").innerHTML =
     '<div><b>' + v.cfuFatti + '</b>CFU fatti</div>' +
     '<div><b>' + media + '</b>media</div>' +
-    '<div title="Media pesata sui CFU: è quella che conta per la laurea"><b>' + mediaPesata + '</b>media pesata</div>' +
-    '<div title="Media pesata × 110 / 30"><b>' + base + '</b>base in 110</div>';
+    '<div title="Media pesata sui CFU"><b>' + mediaPesata + '</b>media pesata</div>' +
+    '<div title="' + (mediaAritmetica() ? "Media × 110 / 30" : "Media pesata × 110 / 30") + '"><b>' + base + '</b>base in 110</div>';
 }
 
 function disegnaTutto() {
@@ -2256,6 +2297,14 @@ function disegnaTutto() {
 // ------------------------------------------------------------------
 // Finestra di una materia (note, come conta, togli)
 // ------------------------------------------------------------------
+function opzioniAnni(scelto) {
+  var html = "";
+  for (var a = 1; a <= anniCorso(); a++) {
+    html = html + opzione(a, a + "° anno", scelto);
+  }
+  return html;
+}
+
 function opzione(valore, testo, scelto) {
   var sel = "";
   if (String(valore) === String(scelto)) {
@@ -2283,7 +2332,7 @@ function apriEsame(id) {
   if (esame.tipo === "mio") {
     modifica = '<label for="fe-nome-mio">Nome</label><input type="text" id="fe-nome-mio" value="' + proteggi(esame.nome).replace(/"/g, "&quot;") + '">' +
       '<div class="due"><div><label for="fe-cfu">CFU</label><input type="number" id="fe-cfu" min="1" max="30" value="' + esame.cfu + '"></div>' +
-      '<div><label for="fe-anno">Anno</label><select id="fe-anno">' + opzione(1, "1° anno", esame.anno) + opzione(2, "2° anno", esame.anno) + '</select></div>' +
+      '<div><label for="fe-anno">Anno</label><select id="fe-anno">' + opzioniAnni(esame.anno) + '</select></div>' +
       '<div><label for="fe-sem">Semestre</label><select id="fe-sem">' + opzione(1, "1° semestre", esame.sem) + opzione(2, "2° semestre", esame.sem) + '</select></div></div>';
   }
   if (esame.dubbio) {
@@ -2518,7 +2567,7 @@ function esamiDegliAltriCorsi() {
   var lista = [];
   var perCodice = {};
   for (var c = 0; c < CORSI.length; c++) {
-    if (CORSI[c].id === CORSO.id || ateneoDi(CORSI[c]) !== ateneoDi(CORSO)) {
+    if (CORSI[c].id === CORSO.id || ateneoDi(CORSI[c]) !== ateneoDi(CORSO) || triennale(CORSI[c]) !== triennale(CORSO)) {
       continue;
     }
     for (var e = 0; e < CORSI[c].esami.length; e++) {
@@ -2903,7 +2952,7 @@ function creaPdf() {
     base = scriviNumero(v.base);
   }
   var caselle = [
-    ["CFU nel piano", totale + " / 120"],
+    ["CFU nel piano", totale + " / " + cfuTotaliCorso()],
     ["CFU fatti", String(v.cfuFatti)],
     [inglese() ? "Average" : "Media", media],
     ["Media pesata", mediaPesata],
@@ -2968,9 +3017,9 @@ function creaPdf() {
     lx = lx + doc.getTextWidth(legenda[l][0]) + 10;
   }
 
-  // i due anni
+  // gli anni del corso
   var y = 62;
-  for (var anno = 1; anno <= 2; anno++) {
+  for (var anno = 1; anno <= anniCorso(); anno++) {
     var x1 = margine;
     var x2 = margine + colonna + 6;
     var fine1 = semestrePdf(doc, anno, 1, x1, y + 7, colonna, false);
@@ -3030,6 +3079,9 @@ function avviso(testo) {
 var vistaAttuale = "home";
 
 function mostraVista(quale) {
+  if (quale === "guida" && CORSO && CORSO.senzaGuida) {
+    quale = "piano";
+  }
   vistaAttuale = quale;
   var tutte = ["home", "piano", "esami", "calendario", "orario", "statistiche", "guida", "erasmus"];
   for (var t = 0; t < tutte.length; t++) {
@@ -5242,12 +5294,16 @@ if (inglese()) {
   GIORNI_ORARIO = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   GIORNI_ORARIO_CORTI = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 }
-var SEMESTRI_ORARIO = [
-  { chiave: "1-1", nome: "1° anno · 1° semestre" },
-  { chiave: "1-2", nome: "1° anno · 2° semestre" },
-  { chiave: "2-1", nome: "2° anno · 1° semestre" },
-  { chiave: "2-2", nome: "2° anno · 2° semestre" }
-];
+var SEMESTRI_ORARIO = [];
+
+function preparaSemestriOrario() {
+  SEMESTRI_ORARIO = [];
+  for (var anno = 1; anno <= anniCorso(); anno++) {
+    SEMESTRI_ORARIO.push({ chiave: anno + "-1", nome: anno + "° anno · 1° semestre" });
+    SEMESTRI_ORARIO.push({ chiave: anno + "-2", nome: anno + "° anno · 2° semestre" });
+  }
+}
+preparaSemestriOrario();
 var PALETTE_ORARIO = ["#822433", "#d23f3f", "#23935a", "#a21caf", "#ea580c", "#0891b2", "#ca8a04", "#7a4cc9", "#db2777", "#475569", "#65a30d", "#0f766e"];
 
 var lezioneAperta = null;
@@ -5260,12 +5316,25 @@ function semestreOrario() {
   if (dati.semestreOrario) {
     return dati.semestreOrario;
   }
-  // da settembre a gennaio è il primo semestre, da febbraio ad agosto il secondo
-  var mese = new Date().getMonth();
-  if (mese >= 1 && mese <= 7) {
-    return "1-2";
+  // da settembre a gennaio è il primo semestre, da febbraio ad agosto il secondo;
+  // l'anno di corso viene dall'anno di iscrizione (coorte), al massimo l'ultimo
+  var oggi = new Date();
+  var mese = oggi.getMonth();
+  var annoAccademico = oggi.getFullYear();
+  if (mese < 8) {
+    annoAccademico = annoAccademico - 1;
   }
-  return "1-1";
+  var anno = annoAccademico - parseInt(coorteCorso(CORSO), 10) + 1;
+  if (anno < 1) {
+    anno = 1;
+  }
+  if (anno > anniCorso()) {
+    anno = anniCorso();
+  }
+  if (mese >= 1 && mese <= 7) {
+    return anno + "-2";
+  }
+  return anno + "-1";
 }
 
 function scegliSemestreOrario(chiave) {
@@ -6146,7 +6215,7 @@ var CDS_DEL_CORSO = { "33519": "ds-lm", "33518": "statistiche-lm", "33517": "sma
 var corsoFiltriErasmus = null;
 
 function erasmusDisponibile() {
-  return typeof ERASMUS !== "undefined" && CORSO && ateneoDi(CORSO) === "Sapienza";
+  return typeof ERASMUS !== "undefined" && CORSO && ateneoDi(CORSO) === "Sapienza" && !CORSO.senzaErasmus;
 }
 
 function cdsMio() {
@@ -7071,9 +7140,9 @@ var PASSI_GIRO = [
     frase: "Ciao, sono la civetta! Ti mostro l'app in 10 passi. Qui c'è il tuo **piano di studi**: gli esami divisi per anno e semestre e le regole dei gruppi da rispettare." },
   { vista: "piano", tasto: function () { return document.querySelector("#parte-piano .bottone-grande"); },
     frase: "Da qui scegli gli **esami a scelta**: quelli dei gruppi e i CFU liberi. In «Regole del piano» vedi quanti CFU ti mancano." },
-  { vista: "piano", tasto: function () { return document.querySelector(".bottone-guida"); },
+  { vista: "piano", guida: true, tasto: function () { return document.querySelector(".bottone-guida"); },
     frase: "Non sai cosa scegliere? Nella **Guida agli esami** trovi di cosa parla ogni esame, com'è l'esame e quanto è difficile, con i filtri per semestre, lingua e modalità." },
-  { vista: "guida", tasto: function () { return document.querySelector(".bottone-assistente"); },
+  { vista: "guida", guida: true, tasto: function () { return document.querySelector(".bottone-assistente"); },
     frase: "Se hai dubbi chiedi all'**assistente**: risponde usando solo le informazioni della guida. Serve l'account (gratis), fino a 25 domande al giorno." },
   { vista: "piano", tasto: primaCartaEsame,
     frase: "Tocca un esame per aprirlo: puoi scrivere **note**, segnare il **voto** quando lo passi e mettere la **★** se te l'ha consigliato un amico." },
@@ -7157,13 +7226,30 @@ function mostraPassoGiro(numero) {
     fineGiro();
     return;
   }
+  // senza guida agli esami i due passi della guida si saltano
+  if (PASSI_GIRO[numero].guida && CORSO && CORSO.senzaGuida) {
+    if (numero < giroPasso) {
+      mostraPassoGiro(numero - 1);
+    } else {
+      mostraPassoGiro(numero + 1);
+    }
+    return;
+  }
   giroPasso = numero;
   var passo = PASSI_GIRO[numero];
   if (vistaAttuale !== passo.vista) {
     mostraVista(passo.vista);
   }
-  document.getElementById("giro-passo").textContent = (numero + 1) + " di " + PASSI_GIRO.length;
-  document.getElementById("giro-frase").innerHTML = fraseCivetta(passo.frase);
+  var quanti = PASSI_GIRO.length;
+  var questo = numero + 1;
+  if (CORSO && CORSO.senzaGuida) {
+    quanti = quanti - 2;
+    if (numero > 3) {
+      questo = questo - 2;
+    }
+  }
+  document.getElementById("giro-passo").textContent = questo + " di " + quanti;
+  document.getElementById("giro-frase").innerHTML = fraseCivetta(passo.frase).replace(/\b10 (passi|steps)\b/, quanti + " $1");
   var tasti = '<button class="link-piccolo giro-salta" onclick="chiudiGiro()">Salta il giro</button>';
   if (numero > 0) {
     tasti = tasti + '<button class="bottone" onclick="mostraPassoGiro(' + (numero - 1) + ')">‹ Indietro</button>';
@@ -7309,7 +7395,7 @@ function contestoGuida() {
     testoGruppi.push("gruppo " + GRUPPI[g].tipo + ": " + GRUPPI[g].testo);
   }
   var parti = [
-    "CORSO: laurea magistrale in " + nomeCorso(CORSO) + " (" + ateneoDi(CORSO) + "), iscritti 2026/2027.",
+    "CORSO: laurea " + (triennale(CORSO) ? "triennale" : "magistrale") + " in " + nomeCorso(CORSO) + " (" + ateneoDi(CORSO) + "), iscritti " + coorteCorso(CORSO) + ".",
     "Regole del piano: esami obbligatori; " + testoGruppi.join("; ") + "; " + CFU_LIBERI + " CFU a scelta libera tra gli esami " + dellAteneo(CORSO) + ".",
     "Difficoltà: stima dell'app da 1 a 10 = tipologia " + percentuale(pesi.tipologia) + " + contenuto " + percentuale(pesi.contenuto) + " + CFU/difficoltà " + percentuale(pesi.cfu_difficolta) +
       " + CFU/grandezza " + percentuale(pesi.cfu_grandezza) + " + CFU " + percentuale(pesi.cfu) + "; facile sotto " + numeroBreve(DIFFICOLTA.soglie[0]) + ", difficile da " + numeroBreve(DIFFICOLTA.soglie[1]) + ".",
@@ -7697,8 +7783,8 @@ function casellaNumero(titolo, numero, sotto, extra) {
 }
 
 function barraCfu(fatti, nelPiano) {
-  var verde = Math.min(100, fatti * 100 / 120);
-  var azzurro = Math.max(0, Math.min(100 - verde, (nelPiano - fatti) * 100 / 120));
+  var verde = Math.min(100, fatti * 100 / cfuTotaliCorso());
+  var azzurro = Math.max(0, Math.min(100 - verde, (nelPiano - fatti) * 100 / cfuTotaliCorso()));
   return '<div class="barra kpi-barra"><span style="width:' + verde + '%;background:var(--verde)"></span>' +
     '<span style="width:' + azzurro + '%;background:#e6c3c9"></span></div>';
 }
@@ -7726,9 +7812,20 @@ function disegnaHome() {
     media = "media semplice " + scriviNumero(v.media);
     base = scriviNumero(v.base);
   }
-  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / 120</span>', "nel piano " + nelPiano + " CFU", barraCfu(v.cfuFatti, nelPiano));
-  html = html + casellaNumero("Media pesata", mediaPesata, media, "");
-  html = html + casellaNumero("Voto di partenza", base, "su 110, dalla media pesata", "");
+  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / ' + cfuTotaliCorso() + '</span>', "nel piano " + nelPiano + " CFU", barraCfu(v.cfuFatti, nelPiano));
+  if (mediaAritmetica()) {
+    var pesata = "nessun voto ancora";
+    var semplice = "–";
+    if (v.esami > 0) {
+      pesata = "media pesata " + scriviNumero(v.mediaPesata);
+      semplice = scriviNumero(v.media);
+    }
+    html = html + casellaNumero("Media dei voti", semplice, pesata, "");
+    html = html + casellaNumero("Voto di partenza", base, "su 110, dalla media", "");
+  } else {
+    html = html + casellaNumero("Media pesata", mediaPesata, media, "");
+    html = html + casellaNumero("Voto di partenza", base, "su 110, dalla media pesata", "");
+  }
   var esame = prossimoEsameDelDiario();
   if (esame) {
     var giorni = giorniDaOggi(esame.data);
@@ -7764,7 +7861,7 @@ function disegnaAvvisiPiano() {
   var nelPiano = cfuNelPiano();
   var html = '<div class="riga-titolo"><h2>📋 Il piano di studi</h2><button class="link-piccolo" onclick="mostraVista(\'piano\')">Apri il piano</button></div>';
   if (avvisi.length === 0) {
-    html = html + '<div class="avviso-ok">✓ Il piano è completo: ' + nelPiano + ' CFU su 120.</div>';
+    html = html + '<div class="avviso-ok">✓ Il piano è completo: ' + nelPiano + ' CFU su ' + cfuTotaliCorso() + '.</div>';
   } else {
     html = html + '<div class="info" style="margin-bottom:6px">Ti mancano ancora delle scelte:</div>';
     for (var a = 0; a < avvisi.length; a++) {
@@ -7875,7 +7972,7 @@ function cfuConVotoNelPiano() {
   var somma = 0;
   for (var i = 0; i < lista.length; i++) {
     if (eNelPiano(lista[i]) && !lista[i].senzaVoto) {
-      somma = somma + lista[i].cfu;
+      somma = somma + pesoVoto(lista[i]);
     }
   }
   return somma;
@@ -7912,7 +8009,7 @@ function votiAttuali() {
   var fatti = esamiConVoto();
   var lista = [];
   for (var i = 0; i < fatti.length; i++) {
-    lista.push({ cfu: fatti[i].esame.cfu, voto: fatti[i].esito.voto });
+    lista.push({ cfu: pesoVoto(fatti[i].esame), voto: fatti[i].esito.voto });
   }
   return lista;
 }
@@ -7966,20 +8063,25 @@ function disegnaStatistiche() {
       }
     }
   }
-  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / 120</span>', "ne mancano " + Math.max(0, 120 - v.cfuFatti), barraCfu(v.cfuFatti, nelPiano));
+  var totaleCorso = cfuTotaliCorso();
+  var html = casellaNumero("CFU fatti", v.cfuFatti + '<span> / ' + totaleCorso + '</span>', "ne mancano " + Math.max(0, totaleCorso - v.cfuFatti), barraCfu(v.cfuFatti, nelPiano));
   html = html + casellaNumero("Esami superati", esamiFatti + '<span> / ' + esamiPiano + '</span>', "nel piano", "");
-  html = html + casellaNumero("Media pesata", mediaPesata, "media semplice " + media, "");
+  if (mediaAritmetica()) {
+    html = html + casellaNumero("Media dei voti", media, "media pesata " + mediaPesata, "");
+  } else {
+    html = html + casellaNumero("Media pesata", mediaPesata, "media semplice " + media, "");
+  }
   html = html + casellaNumero("Voto di partenza", base, "su 110", "");
   html = html + casellaNumero("Lodi", String(lodi), "30 e lode", "");
   document.getElementById("st-kpi").innerHTML = html;
 
   // CFU: fatti, nel piano ancora da fare, non ancora scelti
   var daFare = Math.max(0, nelPiano - v.cfuFatti);
-  var nonScelti = Math.max(0, 120 - nelPiano);
+  var nonScelti = Math.max(0, totaleCorso - nelPiano);
   document.getElementById("st-cfu").innerHTML =
-    '<div class="barra barra-grande"><span style="width:' + (v.cfuFatti * 100 / 120) + '%;background:var(--verde)"></span>' +
-    '<span style="width:' + (daFare * 100 / 120) + '%;background:#e6c3c9"></span>' +
-    '<span style="width:' + (nonScelti * 100 / 120) + '%;background:#e5e7eb"></span></div>' +
+    '<div class="barra barra-grande"><span style="width:' + (v.cfuFatti * 100 / totaleCorso) + '%;background:var(--verde)"></span>' +
+    '<span style="width:' + (daFare * 100 / totaleCorso) + '%;background:#e6c3c9"></span>' +
+    '<span style="width:' + (nonScelti * 100 / totaleCorso) + '%;background:#e5e7eb"></span></div>' +
     '<div class="legenda-cfu"><span><i class="pallino" style="background:var(--verde)"></i> fatti <b>' + v.cfuFatti + '</b></span>' +
     '<span><i class="pallino" style="background:#e6c3c9"></i> nel piano, da fare <b>' + daFare + '</b></span>' +
     '<span><i class="pallino" style="background:#e5e7eb"></i> ancora da scegliere <b>' + nonScelti + '</b></span></div>';
@@ -8113,6 +8215,14 @@ function regoleLaurea(corso) {
   if (corso.codice === "33519") {
     return { tipo: "ds", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: fonte };
   }
+  if (corso.codice === "28678") {
+    // tesi compilativa fino a 7 punti, sperimentale fino a 11
+    var tesiMax = 7;
+    if (dati.laurea.tesiSperimentale) {
+      tesiMax = 11;
+    }
+    return { tipo: "sfa", tesiMin: 0, tesiMax: tesiMax, tesiIniziale: 4, fonte: "https://corsidilaurea.uniroma1.it/it/archive/2023/28678/organization" };
+  }
   return { tipo: "statistica", tesiMin: 0, tesiMax: 7, tesiIniziale: 4, fonte: fonte };
 }
 
@@ -8160,6 +8270,12 @@ function giudizioTesi(regole, punti) {
     if (punti <= 6) { return "ottima"; }
     return "eccellente";
   }
+  if (regole.tipo === "sfa") {
+    if (regole.tesiMax === 11) {
+      return "tesi sperimentale: fino a 11";
+    }
+    return "tesi compilativa: fino a 7";
+  }
   if (regole.tipo === "ds" && punti >= 6) {
     return "solo per tesi con forte impatto o pubblicazioni";
   }
@@ -8194,6 +8310,31 @@ function bonusLaurea(regole) {
       '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'estero\', this.checked)"> almeno 3 mesi di studio all\'estero</label>' +
       '<span class="nota-laurea"> · vale 1 punto solo, anche se hai tutte e due</span>',
       punti: (lodi >= 3 || scelte.estero) ? 1 : 0 });
+  }
+  if (regole.tipo === "sfa") {
+    var puntiLodi = Math.round(lodi * 0.33 * 100) / 100;
+    righe.push({ testo: '0,33 per ogni esame con la lode <span class="nota-laurea">(ne hai ' + lodi + ')</span>', punti: puntiLodi });
+    // il punto vale fino alla sessione di marzo del terzo anno (per chi si è iscritto nel 2023/24: marzo 2026)
+    var fineInCorso = new Date(parseInt(coorteCorso(CORSO), 10) + 3, 3, 30);
+    if (new Date() > fineInCorso) {
+      righe.push({ testo: 'Laurea in 3 anni <span class="nota-laurea">(entro la sessione di marzo ' + fineInCorso.getFullYear() + ': tempo scaduto)</span>', punti: 0 });
+    } else {
+      spunta = "";
+      if (scelte.inCorso) { spunta = " checked"; }
+      righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'inCorso\', this.checked)"> Laurea in 3 anni (entro la sessione di marzo del 3° anno)</label>',
+        punti: scelte.inCorso ? 1 : 0 });
+    }
+    spunta = "";
+    if (scelte.estero) { spunta = " checked"; }
+    righe.push({ testo: '<label class="spunta-laurea"><input type="checkbox"' + spunta + ' onchange="cambiaSceltaLaurea(\'estero\', this.checked)"> Periodo all\'estero con l\'Erasmus</label>',
+      punti: scelte.estero ? 1 : 0 });
+    var esamiErasmus = scelte.esamiErasmus || 0;
+    var scelteEsami = "";
+    for (var n = 0; n <= 10; n++) {
+      scelteEsami = scelteEsami + opzione(n, String(n), esamiErasmus);
+    }
+    righe.push({ testo: 'Esami riconosciuti dall\'Erasmus <select class="input-piccolo" style="width:auto !important" onchange="cambiaSceltaLaurea(\'esamiErasmus\', parseInt(this.value, 10))">' + scelteEsami + '</select> <span class="nota-laurea">· 0,5 ciascuno</span>',
+      punti: esamiErasmus * 0.5 });
   }
   if (regole.tipo === "cafoscari") {
     var mobilita = 0;
@@ -8243,7 +8384,7 @@ function testoLode(regole, base, tesi, arrotondato) {
   if (arrotondato < 110) {
     return "";
   }
-  if (regole.tipo === "ds") {
+  if (regole.tipo === "ds" || regole.tipo === "sfa") {
     return "La lode la può aggiungere la commissione, all'unanimità.";
   }
   if (regole.tipo === "statistica") {
@@ -8280,8 +8421,9 @@ function disegnaLaurea() {
     var htmlBonus = "";
     for (var r = 0; r < righe.length; r++) {
       bonus = bonus + righe[r].punti;
-      htmlBonus = htmlBonus + '<div class="laurea-riga"><span>' + righe[r].testo + '</span><b>+ ' + righe[r].punti + '</b></div>';
+      htmlBonus = htmlBonus + '<div class="laurea-riga"><span>' + righe[r].testo + '</span><b>+ ' + numeroBreve(righe[r].punti) + '</b></div>';
     }
+    bonus = Math.round(bonus * 100) / 100;
     var finale = attuale.base + bonus + tesi;
     var arrotondato = Math.round(finale);
     var testoFinale = String(Math.min(arrotondato, 110));
@@ -8298,21 +8440,29 @@ function disegnaLaurea() {
     if (regole.tipo === "ds") {
       formula = "media pesata × 11 / 3";
     }
+    if (mediaAritmetica()) {
+      formula = "media × 110 / 30";
+    }
+    var tipoTesi = "";
+    if (regole.tipo === "sfa") {
+      tipoTesi = '<div class="laurea-riga"><span>Tipo di tesi <select class="input-piccolo" style="width:auto !important" onchange="cambiaSceltaLaurea(\'tesiSperimentale\', this.value === \'1\')">' +
+        opzione("0", "compilativa (fino a 7)", dati.laurea.tesiSperimentale ? "1" : "0") + opzione("1", "sperimentale (fino a 11)", dati.laurea.tesiSperimentale ? "1" : "0") + '</select></span></div>';
+    }
     html = '<div class="laurea-riga"><span>Voto di partenza (' + formula + ')</span><b>' + scriviNumero(attuale.base) + '</b></div>' +
-      htmlBonus +
+      htmlBonus + tipoTesi +
       '<div class="laurea-riga"><span>Tesi <input type="number" min="' + regole.tesiMin + '" max="' + regole.tesiMax + '" step="1" value="' + tesi + '" onchange="cambiaPuntiTesi(this.value)" class="input-piccolo"> da ' + regole.tesiMin + ' a ' + regole.tesiMax + giudizio + '</span><b>+ ' + tesi + '</b></div>' +
       '<div class="laurea-riga laurea-totale"><span>Possibile voto di laurea</span><b>' + testoFinale + '</b></div>';
     if (lode) {
       html = html + '<div class="esito-calcolo">🎓 ' + lode + '</div>';
     }
-    html = html + '<div class="info" style="margin-top:6px">Regole di chi si iscrive nel 2026/27, dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';
+    html = html + '<div class="info" style="margin-top:6px">Regole di chi si è iscritto nel ' + coorteCorso(CORSO) + ', dal <a href="' + regole.fonte + '" target="_blank">sito ufficiale ' + proteggi(dellAteneo(CORSO)) + '</a>. ' + spiegazioneBonus + '</div>';
   }
 
   // che media serve negli esami che mancano per arrivare a un certo voto di partenza
   var daFare = esamiDaFare();
   var cfuDaFare = 0;
   for (var i = 0; i < daFare.length; i++) {
-    cfuDaFare = cfuDaFare + daFare[i].cfu;
+    cfuDaFare = cfuDaFare + pesoVoto(daFare[i]);
   }
   html = html + '<div class="riquadro" style="margin-top:12px"><b class="titolo-riquadro">🎯 Che media mi serve?</b>' +
     '<div class="laurea-riga"><span>Voglio un voto di partenza di <input type="number" min="66" max="110" step="1" value="' + obiettivoLaurea + '" onchange="cambiaObiettivo(this.value)" class="input-piccolo"> su 110</span></div>';
@@ -8333,6 +8483,9 @@ function disegnaLaurea() {
       testo = 'Ci sei già: basta passare gli esami che mancano.';
     } else {
       testo = 'Negli esami che mancano (' + daFare.length + ' esami, ' + cfuDaFare + ' CFU) ti serve una media pesata di almeno <b>' + scriviNumero(serve) + '</b>.';
+      if (mediaAritmetica()) {
+        testo = 'Negli esami che mancano (' + daFare.length + ' esami) ti serve una media di almeno <b>' + scriviNumero(serve) + '</b>.';
+      }
     }
     html = html + '<div class="esito-calcolo">' + testo + '</div>';
   }
@@ -8366,7 +8519,7 @@ function disegnaRifiuto() {
   var offerto = Math.min(rifiutoOfferto, 30);
   var sperato = Math.min(rifiutoSperato, 30);
   // quanto cambia il voto di partenza alla laurea (su 110)
-  var differenza = (sperato - offerto) * esame.cfu / totale * 110 / 30;
+  var differenza = (sperato - offerto) * pesoVoto(esame) / totale * 110 / 30;
   var html = '<div class="info" style="margin-bottom:8px">Ti propongono un voto e pensi di poter fare meglio rifiutando? Ecco quanto cambia il voto di partenza alla laurea.</div>' +
     '<label for="rif-esame">Esame</label><select id="rif-esame" onchange="cambiaRifiuto()">' + opzioniEsamiDaFare(rifiutoEsame) + '</select>' +
     '<div class="due due-2"><div><label for="rif-offerto">Voto proposto</label><select id="rif-offerto" onchange="cambiaRifiuto()">' + opzioniVoto(rifiutoOfferto, false) + '</select></div>' +
@@ -8382,8 +8535,15 @@ function disegnaRifiuto() {
     consiglio = "Più di un punto: se sei abbastanza sicuro, rifiutare può valere la pena.";
   }
   html = html + '<div class="esito-calcolo">Rifiutando ' + offerto + ' e prendendo ' + sperato + ', il voto di partenza alla laurea sale di <b>' + scriviNumero(differenza) + ' punti</b> su 110.<br>' + consiglio + '</div>' +
-    '<div class="info" style="margin-top:6px">Calcolo: (' + sperato + ' − ' + offerto + ') × ' + esame.cfu + ' CFU ÷ ' + totale + ' CFU con voto nel piano × 110 / 30. La lode conta come 30.</div>';
+    '<div class="info" style="margin-top:6px">' + calcoloRifiuto(sperato, offerto, esame, totale) + '</div>';
   document.getElementById("st-rifiuto").innerHTML = html;
+}
+
+function calcoloRifiuto(sperato, offerto, esame, totale) {
+  if (mediaAritmetica()) {
+    return "Calcolo: (" + sperato + " − " + offerto + ") ÷ " + totale + " esami con voto nel piano × 110 / 30 (qui conta la media semplice). La lode conta come 30.";
+  }
+  return "Calcolo: (" + sperato + " − " + offerto + ") × " + esame.cfu + " CFU ÷ " + totale + " CFU con voto nel piano × 110 / 30. La lode conta come 30.";
 }
 
 // ---------- simulazione ----------
@@ -8443,7 +8603,7 @@ function disegnaSimulazione() {
       testo = "30 e lode";
     }
     html = html + '<div class="riga-simulata">🧪 ' + proteggi(esame.nome) + ' · ' + esame.cfu + ' CFU · <b>' + testo + '</b><button class="link-piccolo" onclick="togliSimulazione(' + i + ')">togli</button></div>';
-    conSimulazioni.push({ cfu: esame.cfu, voto: simulazioni[i].voto });
+    conSimulazioni.push({ cfu: pesoVoto(esame), voto: simulazioni[i].voto });
   }
   var prima = mediaDi(votiAttuali());
   var dopo = mediaDi(conSimulazioni);
@@ -8571,12 +8731,24 @@ function ripristinaCopiaPrecedente() {
 }
 
 function testoSottotitolo() {
-  return "Laurea magistrale in " + nomeCorso(CORSO) + " · " + ateneoDi(CORSO) + " · coorte 2026/2027";
+  var tipo = "Laurea magistrale in ";
+  if (triennale(CORSO)) {
+    tipo = "Laurea in ";
+  }
+  return tipo + nomeCorso(CORSO) + " · " + ateneoDi(CORSO) + " · coorte " + coorteCorso(CORSO);
 }
 
 function disegnaTestiCorso() {
   document.getElementById("sottotitolo").textContent = testoSottotitolo();
   document.getElementById("legenda-liberi").textContent = String(CFU_LIBERI);
+  document.getElementById("cfu-del-corso").textContent = String(cfuTotaliCorso());
+  document.getElementById("fn-anno").innerHTML = opzioniAnni(1);
+  preparaSemestriOrario();
+  var guida = document.querySelector(".bottone-guida");
+  guida.style.display = "";
+  if (CORSO.senzaGuida) {
+    guida.style.display = "none";
+  }
   var avviso = "";
   if (CORSO.avviso) {
     avviso = '<div class="avviso-corso">⚠ ' + proteggi(CORSO.avviso) + '</div>';
@@ -8586,7 +8758,7 @@ function disegnaTestiCorso() {
   document.getElementById("fn-ateneo").textContent = dellAteneo(CORSO);
   if (CORSO.fonte) {
     document.getElementById("fonti").innerHTML = "Esami, CFU, anno, semestre e gruppi dal sito ufficiale " + proteggi(dellAteneo(CORSO)) + ", corso " + CORSO.codice +
-      ", immatricolati 2026/2027 (<a href=\"" + CORSO.fonte + "\" target=\"_blank\">Piano di studio</a>).";
+      ", immatricolati " + coorteCorso(CORSO) + " (<a href=\"" + CORSO.fonte + "\" target=\"_blank\">Piano di studio</a>).";
     return;
   }
   var indirizzo = "https://corsidilaurea.uniroma1.it/it/timeview/2026/" + CORSO.codice + "/attendance/lessons-plan";
@@ -8614,8 +8786,14 @@ function mostraSceltaCorso(puoAnnullare) {
         classe = classe + " attuale";
       }
       var sotto = "Laurea magistrale";
+      if (triennale(corso)) {
+        sotto = "Laurea triennale · iscritti " + coorteCorso(corso);
+      }
       if (corso.laurea !== corso.nome) {
         sotto = "Curriculum di " + corso.laurea;
+        if (triennale(corso)) {
+          sotto = sotto + " (triennale, iscritti " + coorteCorso(corso) + ")";
+        }
       }
       sotto = sotto + " · " + ateneoDi(corso);
       bottoni = bottoni + '<button class="' + classe + '" onclick="scegliCorso(\'' + corso.id + '\')"><b>' + proteggi(corso.nome) + '</b><span>' + proteggi(sotto) + '</span></button>';
