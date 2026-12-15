@@ -607,6 +607,12 @@
   .impegno-info { font-size: 12.5px; color: #4b5563; margin-top: 3px; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .impegno input { width: 18px; height: 18px; margin-top: 4px; cursor: pointer; }
   .bottoni-tipi { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip-avviso { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 5px 11px; font: inherit; font-size: 13px; color: var(--testo); cursor: pointer; }
+  .chip-avviso.acceso { background: #f6e9eb; border-color: #822433; color: #6a1d2a; font-weight: 600; }
+  .notifiche-stato { border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; background: #f0f2f7; }
+  .notifiche-stato.si { background: #e7f6ec; color: #166534; }
+  .notifiche-stato.no { background: #fdf3d7; color: #7a4b00; }
+  .notifiche-elenco { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
   .bottone.piccolo { padding: 4px 9px; font-size: 13px; }
   .tipi { display: flex; flex-wrap: wrap; gap: 6px; }
   .due-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -985,6 +991,7 @@
         <button id="bottone-sync" onclick="dalMenu('account')">👤 Accedi o registrati</button>
         <button onclick="dalMenu('corso')">🎓 Cambia corso</button>
         <button onclick="dalMenu('pdf')">📄 Piano di studi in PDF</button>
+        <button onclick="dalMenu('notifiche')">🔔 Notifiche</button>
         <button onclick="dalMenu('giro')">🧭 Tutorial dell'app</button>
         <button onclick="dalMenu('condividi')">📤 Condividi l'app</button>
         <button onclick="dalMenu('salva')">💾 Salva copia</button>
@@ -1346,7 +1353,7 @@
       <label for="fi-esame">Esame (se c'entra)</label>
       <select id="fi-esame"></select>
     </div>
-    <label class="spunta" style="margin-top:12px"><input type="checkbox" id="fi-piu-giorni" onchange="aggiornaDurata()"> Dura più giorni (data di inizio e di fine)</label>
+    <label class="spunta" style="margin-top:12px"><input type="checkbox" id="fi-piu-giorni" onchange="aggiornaDurata(); disegnaAvvisiModulo()"> Dura più giorni (data di inizio e di fine)</label>
     <div class="due due-2">
       <div>
         <label for="fi-data" id="fi-etichetta-data">Data</label>
@@ -1354,7 +1361,7 @@
       </div>
       <div id="fi-riga-ora">
         <label for="fi-ora">Ora (se c'è)</label>
-        <input type="time" id="fi-ora">
+        <input type="time" id="fi-ora" onchange="disegnaAvvisiModulo()">
       </div>
       <div id="fi-riga-fine">
         <label for="fi-fine" id="fi-etichetta-fine">Fine</label>
@@ -1372,6 +1379,7 @@
     <label class="spunta"><input type="checkbox" id="fi-stella"> ⭐ In evidenza nella Home (anche se è lontano)</label>
     <label class="spunta" id="fi-riga-fatto"><input type="checkbox" id="fi-fatto"> Fatto</label>
     <div class="avviso" id="fi-riga-nascosto">🙈 Non si vede più nell'elenco sotto il calendario. <button class="link-piccolo" onclick="rimettiNellElenco()">Rimettilo nell'elenco</button></div>
+    <div class="riquadro" id="fi-avvisi"></div>
     <div class="riquadro" id="fi-telefono"></div>
     <div id="fi-messaggio" style="color:#9a5b00;font-size:13px;margin-top:6px"></div>
   </div>
@@ -1418,6 +1426,18 @@
 </dialog>
 
 <!-- finestra dell'account -->
+<!-- notifiche degli impegni: stato su questo dispositivo, attiva/disattiva, prova -->
+<dialog id="finestra-notifiche">
+  <div class="finestra-testa">
+    <h3>🔔 Notifiche</h3>
+    <div class="info">Un avviso sul telefono o sul computer prima di un impegno, anche con l'app chiusa.</div>
+  </div>
+  <div class="finestra-corpo" id="fn-corpo"></div>
+  <div class="finestra-piede">
+    <button class="bottone pieno" onclick="document.getElementById('finestra-notifiche').close()">Chiudi</button>
+  </div>
+</dialog>
+
 <dialog id="finestra-account">
   <div class="finestra-testa">
     <h3>👤 Il tuo account</h3>
@@ -1482,7 +1502,7 @@
 <script src="erasmus.js?v=4"></script>
 <script src="erasmus-economia.js?v=1"></script>
 <script src="erasmus-luoghi.js?v=2"></script>
-<script src="lingua-en.js?v=14"></script>
+<script src="lingua-en.js?v=15"></script>
 <script src="guida-en.js?v=1"></script>
 <script>
 // Lingua dell'app: "it" (italiano) oppure "en" (inglese), scelta dal ☰ Menu e salvata su questo dispositivo
@@ -1805,6 +1825,7 @@ function salvaDati() {
   dati.aggiornato = Date.now();
   salvaInLocale();
   programmaInvio();
+  programmaPromemoria();
 }
 
 function salvaInLocale() {
@@ -3638,6 +3659,7 @@ function dalMenu(cosa) {
   if (cosa === "materia") { apriNuovaMateria(); }
   if (cosa === "guida") { mostraVista("guida"); }
   if (cosa === "giro") { iniziaGiro(); }
+  if (cosa === "notifiche") { apriNotifiche(); }
   if (cosa === "corso") { mostraSceltaCorso(true); }
   if (cosa === "condividi") { condividiApp(); }
   if (cosa === "privacy") { window.open(inglese() ? "privacy-en.html" : "privacy.html", "_blank", "noopener"); }
@@ -4542,6 +4564,13 @@ function apriImpegno(idImpegno, esameId, tipo, data, daEsame) {
   disegnaTipi();
   aggiornaDurata();
   disegnaTappeModulo();
+  avvisiInModifica = [];
+  if (impegno && impegno.avvisi) {
+    for (var v = 0; v < impegno.avvisi.length; v++) {
+      avvisiInModifica.push(impegno.avvisi[v]);
+    }
+  }
+  disegnaAvvisiModulo();
   disegnaBottoniTelefono();
   document.getElementById("finestra-impegno").showModal();
 }
@@ -4803,6 +4832,7 @@ function salvaImpegno() {
     impegno.ora = "";
   }
   impegno.tappe = tappe;
+  impegno.avvisi = avvisiValidi(avvisiInModifica, impegno.ora !== "");
   impegno.info = document.getElementById("fi-info").value.trim();
   if (impegnoAperto) {
     impegno.fatto = document.getElementById("fi-fatto").checked;
@@ -9167,6 +9197,14 @@ function controllaAggiornamentoSeVisibile() {
 
 // dopo un aggiornamento: tolgo ?v= dall'indirizzo e torno nella pagina dove eri
 function dopoAggiornamento() {
+  // un tocco su una notifica apre l'app con ?vista=calendario
+  if (location.search.indexOf("vista=calendario") >= 0) {
+    history.replaceState(null, "", location.pathname);
+    if (dati.corso) {
+      mostraVista("calendario");
+    }
+    return;
+  }
   if (location.search.indexOf("v=") >= 0) {
     history.replaceState(null, "", location.pathname);
   }
@@ -9353,6 +9391,8 @@ function cambioAccount(evento, sessione) {
       disegnaTutto();
     }
     setTimeout(sincronizza, 0);
+    setTimeout(riagganciaDispositivo, 3000);
+    setTimeout(programmaPromemoria, 4000);
   }
   aggiornaBottoneSync();
   if (accountVisibile()) {
@@ -9770,6 +9810,7 @@ async function salvaNuovaPassword() {
 }
 
 async function esciDallAccount() {
+  await togliQuestoDispositivo();
   await statoAccount.client.auth.signOut({ scope: "local" });
   avviso("Sei uscito: il piano resta su questo dispositivo");
 }
@@ -9781,6 +9822,7 @@ async function esciECancella() {
     disegnaAccount();
     return;
   }
+  await togliQuestoDispositivo();
   await statoAccount.client.auth.signOut({ scope: "local" });
   localStorage.removeItem(CHIAVE);
   localStorage.removeItem(CHIAVE_SYNC);
@@ -9809,6 +9851,507 @@ function apriCodiceDaAccount() {
   apriSincronizzazione();
 }
 
+// ------------------------------------------------------------------
+// Notifiche degli impegni (Web Push). Ogni impegno può avere degli avvisi (impegno.avvisi, es. ["1h", "1g"]).
+// L'app calcola l'ora di ogni promemoria e manda l'elenco al server (salva_miei_promemoria, vedi notifiche.sql);
+// la funzione «notifiche» di Supabase li manda all'ora giusta a tutti i dispositivi dell'account che le hanno attivate.
+// Su iPhone e iPad le notifiche arrivano solo se l'app è aperta dall'icona della schermata Home.
+// ------------------------------------------------------------------
+var CHIAVE_NOTIFICHE = "universita_notifiche";
+var CHIAVE_PROMEMORIA_MANDATI = "universita_promemoria_mandati";
+var AVVISI_CON_ORA = [["0", "All'ora dell'impegno"], ["15m", "15 minuti prima"], ["1h", "1 ora prima"], ["2h", "2 ore prima"], ["1g", "1 giorno prima"], ["7g", "1 settimana prima"]];
+var AVVISI_GIORNO = [["0", "Il giorno stesso alle 9"], ["1g", "Il giorno prima alle 9"], ["2g", "2 giorni prima alle 9"], ["7g", "1 settimana prima alle 9"]];
+var MINUTI_AVVISO = { "0": 0, "15m": 15, "1h": 60, "2h": 120 };
+var GIORNI_AVVISO = { "1g": 1, "2g": 2, "7g": 7 };
+var avvisiInModifica = [];
+var timerPromemoria = null;
+
+function avvisiPossibili(conOra) {
+  if (conOra) {
+    return AVVISI_CON_ORA;
+  }
+  return AVVISI_GIORNO;
+}
+
+// tiene solo gli avvisi che vanno bene per l'impegno (con l'ora o per tutto il giorno)
+function avvisiValidi(avvisi, conOra) {
+  var possibili = avvisiPossibili(conOra);
+  var validi = [];
+  for (var i = 0; i < possibili.length; i++) {
+    if (avvisi.indexOf(possibili[i][0]) >= 0) {
+      validi.push(possibili[i][0]);
+    }
+  }
+  return validi;
+}
+
+function oraNelModulo() {
+  if (document.getElementById("fi-piu-giorni").checked) {
+    return "";
+  }
+  return document.getElementById("fi-ora").value;
+}
+
+function disegnaAvvisiModulo() {
+  var possibili = avvisiPossibili(oraNelModulo() !== "");
+  var html = '<b class="titolo-riquadro">🔔 Avvisami</b><div class="bottoni-tipi" style="margin-top:0">';
+  for (var i = 0; i < possibili.length; i++) {
+    var acceso = avvisiInModifica.indexOf(possibili[i][0]) >= 0;
+    var classe = "chip-avviso";
+    var segno = "";
+    if (acceso) {
+      classe = classe + " acceso";
+      segno = "✓ ";
+    }
+    html = html + '<button type="button" class="' + classe + '" onclick="cambiaAvviso(\'' + possibili[i][0] + '\')">' + segno + possibili[i][1] + '</button>';
+  }
+  html = html + '</div><div class="info" style="margin-top:6px">' + statoAvvisiModulo() + '</div>';
+  document.getElementById("fi-avvisi").innerHTML = html;
+}
+
+function statoAvvisiModulo() {
+  var scelti = avvisiValidi(avvisiInModifica, oraNelModulo() !== "");
+  if (scelti.length === 0) {
+    return "Una notifica sul telefono o sul computer, anche con l'app chiusa.";
+  }
+  if (!statoAccount.utente) {
+    return "⚠️ Per ricevere le notifiche serve l'account: ☰ Menu → 👤.";
+  }
+  if (!questoDispositivoAttivo()) {
+    return "⚠️ Su questo dispositivo le notifiche non sono attive. <button class=\"link-piccolo\" onclick=\"attivaDalModulo()\">Attivale qui</button>";
+  }
+  return "✓ Arriverà su questo dispositivo e sugli altri dove hai attivato le notifiche.";
+}
+
+function cambiaAvviso(codice) {
+  var posto = avvisiInModifica.indexOf(codice);
+  if (posto >= 0) {
+    avvisiInModifica.splice(posto, 1);
+    disegnaAvvisiModulo();
+    return;
+  }
+  avvisiInModifica.push(codice);
+  disegnaAvvisiModulo();
+  // la prima volta il dispositivo chiede il permesso: va chiesto subito, dentro il tocco
+  if (statoAccount.utente && !questoDispositivoAttivo() && permessoNotifiche() === "default" && !problemaNotifiche()) {
+    attivaNotifiche().then(disegnaAvvisiModulo);
+  }
+}
+
+function attivaDalModulo() {
+  attivaNotifiche().then(disegnaAvvisiModulo);
+}
+
+// ---------- il dispositivo ----------
+function eIphoneOIpad() {
+  var agente = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/.test(agente)) {
+    return true;
+  }
+  // gli iPad recenti si presentano come un Mac con lo schermo touch
+  return /Macintosh/.test(agente) && navigator.maxTouchPoints > 1;
+}
+
+function apertaDallaHome() {
+  if (navigator.standalone === true) {
+    return true;
+  }
+  return window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+}
+
+// perché qui le notifiche non possono funzionare ("" = possono)
+function problemaNotifiche() {
+  if (eIphoneOIpad() && !apertaDallaHome()) {
+    return "Su iPhone e iPad le notifiche arrivano solo se apri l'app dall'icona della schermata Home: in Safari tocca Condividi → «Aggiungi alla schermata Home», poi apri «Pazienza» da lì.";
+  }
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    if (eIphoneOIpad()) {
+      return "Per le notifiche serve iOS o iPadOS 16.4 o più recente: aggiorna il dispositivo da Impostazioni → Generali → Aggiornamento software.";
+    }
+    return "Questo browser non può ricevere notifiche: prova con Chrome, Edge, Firefox o Safari aggiornati.";
+  }
+  return "";
+}
+
+function permessoNotifiche() {
+  if (!("Notification" in window)) {
+    return "denied";
+  }
+  return Notification.permission;
+}
+
+function questoDispositivoAttivo() {
+  return localStorage.getItem(CHIAVE_NOTIFICHE) === "si" && permessoNotifiche() === "granted";
+}
+
+function daBase64url(stringa) {
+  var normale = stringa.replace(/-/g, "+").replace(/_/g, "/");
+  while (normale.length % 4 !== 0) {
+    normale = normale + "=";
+  }
+  var binario = atob(normale);
+  var byte = new Uint8Array(binario.length);
+  for (var i = 0; i < binario.length; i++) {
+    byte[i] = binario.charCodeAt(i);
+  }
+  return byte;
+}
+
+function registraServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+  if (location.protocol !== "https:" && location.hostname !== "localhost") {
+    return;
+  }
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+  // la notifica toccata con l'app già aperta: si va al calendario
+  navigator.serviceWorker.addEventListener("message", function (evento) {
+    if (evento.data && evento.data.vista === "calendario" && dati.corso) {
+      mostraVista("calendario");
+    }
+  });
+}
+
+async function iscrizioneDelDispositivo(chiavePubblica) {
+  var registrazione = await navigator.serviceWorker.register("sw.js");
+  registrazione = await navigator.serviceWorker.ready;
+  var iscrizione = await registrazione.pushManager.getSubscription();
+  if (iscrizione && chiavePubblica) {
+    // un'iscrizione fatta con un'altra chiave non funziona più: se ne fa una nuova
+    var vecchia = iscrizione.options && iscrizione.options.applicationServerKey;
+    if (vecchia) {
+      var nuova = daBase64url(chiavePubblica);
+      var uguale = vecchia.byteLength === nuova.length;
+      var vista = new Uint8Array(vecchia);
+      for (var i = 0; uguale && i < nuova.length; i++) {
+        if (vista[i] !== nuova[i]) {
+          uguale = false;
+        }
+      }
+      if (!uguale) {
+        await iscrizione.unsubscribe();
+        iscrizione = null;
+      }
+    }
+  }
+  if (!iscrizione && chiavePubblica) {
+    iscrizione = await registrazione.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: daBase64url(chiavePubblica) });
+  }
+  return iscrizione;
+}
+
+// accende le notifiche su questo dispositivo. Va chiamata da un tocco: il permesso si chiede per primo.
+async function attivaNotifiche() {
+  var problema = problemaNotifiche();
+  if (problema) {
+    avviso(problema);
+    return false;
+  }
+  if (!statoAccount.client || !statoAccount.utente) {
+    avviso("Per le notifiche serve l'account: ☰ Menu → 👤 Accedi o registrati");
+    return false;
+  }
+  var permesso = await Notification.requestPermission();
+  if (permesso !== "granted") {
+    avviso("Le notifiche sono bloccate: puoi riattivarle dalle impostazioni del browser o del telefono");
+    disegnaNotifiche();
+    return false;
+  }
+  try {
+    var chiave = await statoAccount.client.rpc("chiave_notifiche");
+    if (chiave.error || !chiave.data) {
+      avviso("Le notifiche non sono ancora pronte: riprova tra qualche minuto");
+      return false;
+    }
+    var iscrizione = await iscrizioneDelDispositivo(chiave.data);
+    var dettagli = iscrizione.toJSON();
+    var risposta = await statoAccount.client.rpc("iscrivi_dispositivo_notifiche", {
+      p_endpoint: dettagli.endpoint, p_p256dh: dettagli.keys.p256dh, p_auth: dettagli.keys.auth
+    });
+    if (risposta.error) {
+      throw risposta.error;
+    }
+  } catch (errore) {
+    avviso("Non sono riuscito ad attivare le notifiche: riprova");
+    return false;
+  }
+  localStorage.setItem(CHIAVE_NOTIFICHE, "si");
+  programmaPromemoria();
+  avviso("🔔 Notifiche attive su questo dispositivo");
+  disegnaNotifiche();
+  return true;
+}
+
+// spegne le notifiche su questo dispositivo (gli avvisi degli impegni restano per gli altri dispositivi)
+async function disattivaNotifiche() {
+  await togliQuestoDispositivo();
+  avviso("Notifiche spente su questo dispositivo");
+  disegnaNotifiche();
+}
+
+async function togliQuestoDispositivo() {
+  if (localStorage.getItem(CHIAVE_NOTIFICHE) !== "si") {
+    return;
+  }
+  localStorage.removeItem(CHIAVE_NOTIFICHE);
+  try {
+    var registrazione = await navigator.serviceWorker.getRegistration();
+    var iscrizione = null;
+    if (registrazione) {
+      iscrizione = await registrazione.pushManager.getSubscription();
+    }
+    if (iscrizione) {
+      if (statoAccount.client && statoAccount.utente) {
+        await statoAccount.client.rpc("togli_dispositivo_notifiche", { p_endpoint: iscrizione.endpoint });
+      }
+      await iscrizione.unsubscribe();
+    }
+  } catch (errore) {
+    // senza rete: il server lo toglierà da solo quando il servizio risponderà che l'iscrizione non c'è più
+  }
+}
+
+// dopo un accesso (o all'avvio) il dispositivo con le notifiche attive si riaggancia all'account, senza chiedere niente
+async function riagganciaDispositivo() {
+  if (!questoDispositivoAttivo() || !statoAccount.client || !statoAccount.utente || problemaNotifiche()) {
+    return;
+  }
+  try {
+    var chiave = await statoAccount.client.rpc("chiave_notifiche");
+    if (chiave.error || !chiave.data) {
+      return;
+    }
+    var iscrizione = await iscrizioneDelDispositivo(chiave.data);
+    if (!iscrizione) {
+      return;
+    }
+    var dettagli = iscrizione.toJSON();
+    await statoAccount.client.rpc("iscrivi_dispositivo_notifiche", {
+      p_endpoint: dettagli.endpoint, p_p256dh: dettagli.keys.p256dh, p_auth: dettagli.keys.auth
+    });
+  } catch (errore) {
+    // ci si riprova al prossimo avvio
+  }
+}
+
+// ---------- i promemoria ----------
+function nomeGiornoSettimana(data) {
+  var nomi = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  if (inglese()) {
+    nomi = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  }
+  return nomi[data.getDay()];
+}
+
+function titoloNotifica(impegno) {
+  var titolo = tipoImpegno(impegno.tipo).icona + " " + traduciTesto(nomeImpegno(impegno));
+  if (impegno.esame) {
+    titolo = titolo + " – " + nomeEsameDaId(impegno.esame);
+  }
+  return titolo;
+}
+
+// «Domani alle 10:00», «Oggi», «Giovedì 24 dicembre (per più giorni)»: quando c'è l'impegno, visto dal giorno della notifica
+function testoNotifica(impegno, giorno, quando, conOra) {
+  var differenza = Math.round((Date.UTC(giorno.getFullYear(), giorno.getMonth(), giorno.getDate()) -
+    Date.UTC(quando.getFullYear(), quando.getMonth(), quando.getDate())) / 86400000);
+  var testo = "";
+  if (differenza === 0) {
+    testo = inglese() ? "Today" : "Oggi";
+  } else if (differenza === 1) {
+    testo = inglese() ? "Tomorrow" : "Domani";
+  } else if (inglese()) {
+    testo = nomeGiornoSettimana(giorno) + " " + giorno.getDate() + " " + MESI[giorno.getMonth()];
+  } else {
+    var nome = nomeGiornoSettimana(giorno);
+    testo = nome.charAt(0).toUpperCase() + nome.substring(1) + " " + giorno.getDate() + " " + MESI[giorno.getMonth()];
+  }
+  if (conOra) {
+    testo = testo + (inglese() ? " at " : " alle ") + impegno.ora;
+  }
+  if (impegno.dataFine) {
+    testo = testo + (inglese() ? " (several days)" : " (per più giorni)");
+  }
+  return testo;
+}
+
+function promemoriaInOrdine(a, b) {
+  if (a.quando < b.quando) {
+    return -1;
+  }
+  if (a.quando > b.quando) {
+    return 1;
+  }
+  return a.chiave < b.chiave ? -1 : 1;
+}
+
+// tutti i promemoria futuri degli impegni non ancora fatti
+function elencoPromemoria() {
+  var lista = [];
+  var adesso = Date.now();
+  for (var i = 0; i < dati.impegni.length; i++) {
+    var impegno = dati.impegni[i];
+    if (impegno.fatto || !impegno.avvisi || impegno.avvisi.length === 0 || !impegno.data) {
+      continue;
+    }
+    var conOra = impegno.ora && !impegno.dataFine ? true : false;
+    var giorno = leggiData(impegno.data);
+    var ore = 9;
+    var minuti = 0;
+    if (conOra) {
+      var parti = impegno.ora.split(":");
+      ore = parseInt(parti[0], 10);
+      minuti = parseInt(parti[1], 10);
+    }
+    var avvisi = avvisiValidi(impegno.avvisi, conOra);
+    for (var a = 0; a < avvisi.length; a++) {
+      var codice = avvisi[a];
+      var quando = null;
+      if (GIORNI_AVVISO[codice]) {
+        quando = new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate() - GIORNI_AVVISO[codice], ore, minuti);
+      } else {
+        quando = new Date(new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate(), ore, minuti).getTime() - MINUTI_AVVISO[codice] * 60000);
+      }
+      if (quando.getTime() <= adesso) {
+        continue;
+      }
+      lista.push({ chiave: impegno.id + "|" + codice, quando: quando.toISOString(), titolo: titoloNotifica(impegno), testo: testoNotifica(impegno, giorno, quando, conOra) });
+    }
+  }
+  lista.sort(promemoriaInOrdine);
+  return lista.slice(0, 500);
+}
+
+function programmaPromemoria() {
+  clearTimeout(timerPromemoria);
+  timerPromemoria = setTimeout(mandaPromemoria, 2000);
+}
+
+// manda l'elenco al server solo se è cambiato dall'ultima volta
+async function mandaPromemoria() {
+  if (!statoAccount.client || !statoAccount.utente) {
+    return;
+  }
+  var lista = elencoPromemoria();
+  var firma = statoAccount.utente.id + "|" + JSON.stringify(lista);
+  var ultima = localStorage.getItem(CHIAVE_PROMEMORIA_MANDATI);
+  if (ultima === firma) {
+    return;
+  }
+  // niente promemoria e niente mandato prima da qui: non serve chiamare
+  if (lista.length === 0 && !ultima) {
+    return;
+  }
+  try {
+    var risposta = await statoAccount.client.rpc("salva_miei_promemoria", { p_lista: lista });
+    if (!risposta.error) {
+      localStorage.setItem(CHIAVE_PROMEMORIA_MANDATI, firma);
+    }
+  } catch (errore) {
+    // senza rete: si riprova alla prossima modifica o al prossimo avvio
+  }
+}
+
+function promemoriaSeVisibile() {
+  if (document.visibilityState === "visible") {
+    programmaPromemoria();
+  }
+}
+
+// ---------- la finestra «Notifiche» (☰ Menu) ----------
+function apriNotifiche() {
+  disegnaNotifiche();
+  document.getElementById("finestra-notifiche").showModal();
+  contaDispositiviNotifiche();
+}
+
+function quandoBreve(iso) {
+  var data = new Date(iso);
+  return data.getDate() + " " + MESI_CORTI[data.getMonth()] + " " + dueCifre(data.getHours()) + ":" + dueCifre(data.getMinutes());
+}
+
+function disegnaNotifiche() {
+  var corpo = document.getElementById("fn-corpo");
+  if (!corpo) {
+    return;
+  }
+  var html = "";
+  var problema = problemaNotifiche();
+  if (!statoAccount.utente) {
+    html = html + '<div class="notifiche-stato no">Per le notifiche serve l\'account: i promemoria partono dal server anche quando l\'app è chiusa.</div>' +
+      '<button class="bottone pieno" onclick="document.getElementById(\'finestra-notifiche\').close(); apriAccount()">👤 Accedi o registrati</button>';
+  } else if (problema) {
+    html = html + '<div class="notifiche-stato no">' + problema + '</div>';
+  } else if (questoDispositivoAttivo()) {
+    html = html + '<div class="notifiche-stato si">✓ Su questo dispositivo le notifiche sono attive.</div>' +
+      '<div class="bottoni-tipi"><button class="bottone piccolo pieno" onclick="provaNotifica()">Manda una notifica di prova</button>' +
+      '<button class="bottone piccolo" onclick="disattivaNotifiche()">Spegnile su questo dispositivo</button></div>';
+  } else if (permessoNotifiche() === "denied") {
+    html = html + '<div class="notifiche-stato no">Le notifiche sono bloccate su questo dispositivo. Per riattivarle: sul telefono Impostazioni → Notifiche → Pazienza; sul computer il lucchetto accanto all\'indirizzo → Notifiche → Consenti. Poi torna qui.</div>' +
+      '<button class="bottone pieno" onclick="attivaNotifiche()">Riprova</button>';
+  } else {
+    html = html + '<div class="notifiche-stato">Su questo dispositivo le notifiche non sono attive.</div>' +
+      '<button class="bottone pieno" onclick="attivaNotifiche()">🔔 Attiva le notifiche qui</button>';
+  }
+  html = html + '<div class="info" id="fn-dispositivi" style="margin-top:10px"></div>';
+  var lista = elencoPromemoria();
+  html = html + '<b class="titolo-riquadro" style="margin-top:14px">Prossimi promemoria</b>';
+  if (lista.length === 0) {
+    html = html + '<div class="info">Nessuno. Apri un impegno del calendario e scegli quando avvisarti in «🔔 Avvisami».</div>';
+  } else {
+    html = html + '<ul class="notifiche-elenco">';
+    for (var i = 0; i < lista.length && i < 8; i++) {
+      html = html + '<li><b>' + quandoBreve(lista[i].quando) + '</b> · ' + proteggi(lista[i].titolo) + '</li>';
+    }
+    html = html + '</ul>';
+    if (lista.length > 8) {
+      html = html + '<div class="info">e altri ' + (lista.length - 8) + '</div>';
+    }
+  }
+  html = html + '<div class="info" style="margin-top:12px">Le notifiche partono dal server dell\'app (Supabase) e passano dal servizio di Apple, Google o Mozilla del tuo dispositivo, cifrate. Possono arrivare con un minuto o due di ritardo.</div>';
+  corpo.innerHTML = html;
+}
+
+async function contaDispositiviNotifiche() {
+  if (!statoAccount.client || !statoAccount.utente) {
+    return;
+  }
+  try {
+    var risposta = await statoAccount.client.rpc("dispositivi_notifiche_miei");
+    var casella = document.getElementById("fn-dispositivi");
+    if (!risposta.error && casella) {
+      if (risposta.data === 1) {
+        casella.textContent = "Nel tuo account le notifiche sono attive su 1 dispositivo.";
+      } else {
+        casella.textContent = "Nel tuo account le notifiche sono attive su " + risposta.data + " dispositivi.";
+      }
+    }
+  } catch (errore) {
+    // niente rete: non si mostra il numero
+  }
+}
+
+async function provaNotifica() {
+  try {
+    var risposta = await statoAccount.client.rpc("prova_notifica", {
+      p_titolo: inglese() ? "🔔 Test" : "🔔 Prova",
+      p_testo: inglese() ? "Notifications work on this account." : "Le notifiche funzionano su questo account."
+    });
+    if (risposta.error) {
+      if ((risposta.error.message || "").indexOf("minuto") >= 0) {
+        avviso("Ne hai appena mandata una: aspetta un minuto");
+      } else {
+        avviso("Non sono riuscito a mandare la prova: riprova");
+      }
+      return;
+    }
+    avviso("Prova mandata: arriva entro un minuto o due, anche con l'app chiusa");
+  } catch (errore) {
+    avviso("Non sono riuscito a mandare la prova: riprova");
+  }
+}
+
 // ---------- avvio ----------
 caricaCodice();
 disegnaTutto();
@@ -9832,6 +10375,11 @@ if (inglese()) {
 avviaTraduzione();
 // la visita si conta dopo qualche secondo, quando si sa già se c'è un account
 setTimeout(contaVisita, 5000);
+// notifiche: il service worker, il dispositivo riagganciato all'account e i promemoria aggiornati
+registraServiceWorker();
+setTimeout(riagganciaDispositivo, 6000);
+setTimeout(programmaPromemoria, 7000);
+document.addEventListener("visibilitychange", promemoriaSeVisibile);
 </script>
 </body>
 </html>
